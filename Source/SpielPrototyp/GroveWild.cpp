@@ -43,7 +43,7 @@ void AGroveGameMode::Wildlife(AGroveRunner* player,double dt)
     const V at=player->GetActorLocation(),before=Pig;
     if(alive)
     {
-        if(Hog.Health>0)FightKeiler(player,dt);
+        if(Hog.Health>0){if(Hetzer())JageRaubtier(player,dt);else FightKeiler(player,dt);}
         else {Charge=ECharge::Rest;Clock=1.;HogPace=0.;Dazed=false;}
     }
     else
@@ -180,7 +180,7 @@ void AGroveGameMode::Wildlife(AGroveRunner* player,double dt)
         m.Rod(base,base+V(-27,0,warn?52.:29.),13,.5,edge);
     }
     m.Oval(V(103,0,112-dip),V(37,39,14),plate);
-    if(!Beast(1))m.Commit(Boar,false,true);
+    if(!Hetzer() && !Beast(1))m.Commit(Boar,false,true);
     ShowBody(1,Boar,FTransform(FRotator(alive?HogPitch:0.,Yaw,Hog.Health<=0?81.:alive?HogRoll:0.),Pig));
-    PoseKeiler(dt);
+    if(Hetzer())PoseRaubtier(dt);else PoseKeiler(dt);
 }

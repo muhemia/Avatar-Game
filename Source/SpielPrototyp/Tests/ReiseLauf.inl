@@ -85,6 +85,17 @@ else if(stage==Path)
                 if(act==5)tap(EKeys::Q);
                 ++mark;stuck=0;
             }
+            // Stands still although the keys say run: name what is in the way, then do what a player would do under a low gate: duck.
+            static int duck=0;if(duck && !--duck)key(EKeys::C,false);
+            stuck=move->Velocity.Size()<5. && !swing && !climb?stuck+1:0;
+            if(stuck==hz)
+            {
+                FHitResult wall;const V ahead=FRotator(0,pc->GetControlRotation().Yaw,0).Vector()*60.;
+                float wide=0,tall=0;runner->GetSimpleCollisionCylinder(wide,tall);
+                const bool hit=GetWorld()->SweepSingleByChannel(wall,pos+Up*2.,pos+Up*2.+ahead,FQuat::Identity,ECC_Pawn,FCollisionShape::MakeCapsule(wide,tall),FCollisionQueryParams(NAME_None,false,runner));
+                UE_LOG(LogTemp,Display,TEXT("REISE HAENGT %d mark=%d pos=%s geduckt=%d mode=%d w=%d hit=%d start=%d %s n=%s bei=%s"),++jams,mark,*pos.ToCompactString(),int(runner->IsCrouched()),int(move->MovementMode),int(pc->IsInputKeyDown(EKeys::W)),int(hit),int(wall.bStartPenetrating),*GetNameSafe(wall.GetActor()),*wall.ImpactNormal.ToCompactString(),*wall.ImpactPoint.ToCompactString());
+                key(EKeys::C,true);duck=hz*3/2;stuck=0;
+            }
             if(swing){++grips;if(move->Angle()>.37 && move->Velocity.Z>0.)tap(EKeys::SpaceBar);}
             if(gripping && grips && move->IsMovingOnGround()){gripping=false;key(EKeys::E,false);}
             if(mark<way.Num())
@@ -96,12 +107,12 @@ else if(stage==Path)
         }
     }
     if(mark>=way.Num()){key(EKeys::W,false);key(EKeys::LeftShift,false);}
-    if(Reise->LessonIndex()==7 && move->IsMovingOnGround() && mark>=way.Num())go(Repeat);
+    if(Reise->LessonIndex()==Reise->LessonCount()-1 && move->IsMovingOnGround() && mark>=way.Num())go(Repeat);
 }
 else if(stage==Repeat)
 {
     if(held==hz)tap(EKeys::R);
-    if(held==hz*2){if(Reise->LessonIndex()==7 && V::Dist2D(pos,Biom::Of(GetWorld()).Lektion[7].Stand)<60. && pos.Z>1200.)flags|=1024;go(Bow);}
+    if(held==hz*2){if(Reise->LessonIndex()==Reise->LessonCount()-1 && V::Dist2D(pos,Biom::Of(GetWorld()).Lektion[Reise->LessonCount()-1].Stand)<60.)flags|=1024;go(Bow);}
 }
 else if(stage==Bow)
 {

@@ -3,7 +3,8 @@
 
 namespace Biom
 {
-const FBiom& Of(const UWorld* world)
+const FBiom& Of(const UWorld* world) {return Von(world?world->GetMapName():FString());}
+const FBiom& Von(const FString& map)
 {
     // The forest first. Lessons follow the middle line of each map, see Plan.py in Tools/Leuchtwald and Tools/Wueste.
     static const FBiom All[]={
@@ -38,37 +39,35 @@ const FBiom& Of(const UWorld* world)
         TEXT("Auf dem Ast"),
         TEXT("Weitere Tiere im Wald"),
         {{TEXT("Laufvogel"),TEXT("Laufvögel")},{TEXT("Federhase"),TEXT("Federhasen")},{TEXT("Schleierfuchs"),TEXT("Schleierfüchse")}}},
-    {TEXT("Wueste"),TEXT("Glutsenke"),{-9000,-1500},5,
+    {TEXT("Wueste"),TEXT("Glutsenke"),{-21000,-10500},0,
         {
-        {TEXT("Maus"),TEXT("Sieh dich um"),TEXT("Unter der Sonne bleibt nichts lange verborgen"),TEXT("Gut"),{-10900,-1950,38},11,{}},
-        {TEXT("W + Shift"),TEXT("Lauf die alte Rampe hinauf"),TEXT("Shift gedrückt halten, mit der Maus lenken"),TEXT("Schnell wie der Wind"),{-10900,-1950,38},11,{-8002,-1381,258}},
-        {TEXT("C"),TEXT("Rutsch unter dem Steinbogen durch"),TEXT("Im vollen Lauf kurz vor dem Bogen antippen"),TEXT("Sauber durch"),{-8464,-1436,159},5,{-7037,-1299,415}},
-        {TEXT("Leertaste"),TEXT("Spring an der Kante mit den Agaven"),TEXT("Shift halten. In der Luft geht ein zweiter Sprung"),TEXT("Guter Sprung"),{-7112,-1303,373},5,{-5514,-1191,471}},
-        {TEXT("Leertaste, dann W + Shift"),TEXT("Lauf an der Ziegelwand entlang"),TEXT("An der Kante abspringen und nah an der Wand bleiben"),TEXT("Die Wand trägt dich"),{-4993,-1124,397},5,{-3222,-994,560}},
-        {TEXT("E halten"),TEXT("Greif im Sprung die Ranke"),TEXT("Im Aufschwung nach vorn mit der Leertaste abspringen"),TEXT("Weit geflogen"),{-2352,-904,384},5,{-751,-778,650}},
-        {TEXT("Q, dann W"),TEXT("Kletter auf den Felsturm"),TEXT("Anlaufen, am Fels Q drücken und W halten"),TEXT("Jetzt bist du auf dem Hochweg"),{812,-675,373},5,{2197,-520,1010}},
-        {TEXT("Maus rechts, dann links"),TEXT("Triff die leuchtende Blüte"),TEXT("Rechts zielen, links gedrückt halten, bei voller Spannung loslassen"),TEXT("Ruhige Hand"),{2356,-506,1150},63,{}}},
-        {3080,943,1259},
+        {TEXT("Maus"),TEXT("Sieh dich um"),TEXT("Unter der Sonne bleibt nichts lange verborgen"),TEXT("Gut"),{-21000,-10500,43},0,{},0},
+        {TEXT("W + Shift"),TEXT("Lauf durch den Felsbogen"),TEXT("Shift gedrückt halten, mit der Maus lenken"),TEXT("Schnell wie der Wind"),{-21000,-10500,43},0,{-18700,-10500,205},8},
+        {TEXT("C"),TEXT("Rutsch unter dem Steinbogen durch"),TEXT("Im vollen Lauf kurz vor dem Bogen antippen"),TEXT("Sauber durch"),{-17400,-10500,19},0,{-14800,-10500,144},9},
+        {TEXT("Leertaste"),TEXT("Spring über die Mauer"),TEXT("Shift halten und kurz vor der Mauer abspringen"),TEXT("Guter Sprung"),{-13900,-10500,38},0,{-11600,-10500,188},10},
+        {TEXT("Shift halten"),TEXT("Lauf dich auf volles Tempo"),TEXT("Geradeaus durch das Aquädukt. Niemand rennt so schnell wie der Gelbe"),TEXT("Dich holt kaum einer ein"),{-11100,-10500,50},0,{-3300,-10500,232},11},
+        {TEXT("Maus rechts, dann links"),TEXT("Triff die leuchtende Blüte"),TEXT("Rechts zielen, links gedrückt halten, bei voller Spannung loslassen"),TEXT("Ruhige Hand"),{-2300,-9000,48},65,{},7}},
+        {-1500,-7300,148},
         {
-        {{-6200,2300,310},{-5900,2500,334},{-3,24,0},{-3,30,0},74,17},
-        {{4600,-5200,278},{4400,-4900,290},{8,166,0},{9,172,0},78,15},
-        {{-11500,-5200,2300},{-11000,-5000,2200},{-13,26,0},{-12,22,0},80,17},
-        {{-7300,6500,240},{-7450,6700,262},{5,128,0},{6,134,0},76,14}},
-        {-11500,-5200,2500},{60,35,-55},{-2600,600,420},
+        {{-24500,-10900,259},{-23300,-10700,289},{-2,4,0},{-2,-3,0},74,17},
+        {{-39000,-15500,6200},{-36500,-15000,5900},{-15,28,0},{-14,24,0},80,17},
+        {{-6300,-3300,505},{-5900,-3500,519},{3,118,0},{4,112,0},76,15},
+        {{33200,2600,302},{32700,3600,308},{2,150,0},{2,157,0},76,14}},
+        {-38000,-17500,7000},{140,60,-150},{-3000,0,300},
         TEXT("Wenn die Sonne hoch steht, flirrt die Glutsenke."),
         TEXT("Die Glutsenke kennt jetzt deinen Schritt, Ashen."),
-        TEXT("Die Wüste gibt, wer ihr folgt, bekommt."),
+        TEXT("Die Savanne gibt, wer ihr folgt, bekommt."),
         {
-            {TEXT("Sahir"),TEXT("Sahir"),TEXT("Sahir zieht zwischen den Dünen."),TEXT("Sahir   ·   Zieht seine Runde um die Oase, ruhig nähern, danach der Fährte folgen"),TEXT("Zieht eine weite Runde um die Oase und flieht weit. Seine Fährte bleibt im Sand stehen.")},
-            {TEXT("Dornpanzer"),TEXT("der Dornpanzer"),TEXT("Der Dornpanzer wühlt in der Salzpfanne."),TEXT("Dornpanzer   ·   Wühlt im Südosten. Vor einen Reibestein locken, ausweichen, dann in die Flanke"),TEXT("Wühlt in der Salzpfanne. Prallt er gegen einen Fels, öffnet sich sein Panzer.")},
-            {TEXT("Glutgeier"),TEXT("der Glutgeier"),TEXT("Der Glutgeier kreist über den Felsnadeln."),TEXT("Glutgeier   ·   Rastet auf den Felsnadeln. Langsam gehen, im Flug weit vorhalten"),TEXT("Rastet auf hohen Felsnadeln und ruft nach der Landung. Verliert glühende Federn.")}},
-        TEXT("Finde Sahir bei der Oase   ·   Die Raute oben zeigt die Richtung"),
-        TEXT("Er flieht   ·   Dranbleiben, über die Felsbrücken den Weg abschneiden"),
-        TEXT("Stell dich vor einen Felsen   ·   Wenn er losstürmt, zur Seite springen"),
-        TEXT("Dornpanzer   ·   Seitlich ausweichen"),
+            {TEXT("Sahir"),TEXT("Sahir"),TEXT("Sahir läuft seine Runden um die Oase."),TEXT("Sahir   ·   Läuft die große Runde. Ruhig nähern oder ihn einholen"),TEXT("Läuft die große Runde um die Oase. Nur ein sehr schneller Jäger holt ihn ein.")},
+            {TEXT("Glutmähne"),TEXT("die Glutmähne"),TEXT("Die Glutmähne wittert jeden, der ihr zu nahe kommt."),TEXT("Glutmähne   ·   Ruht im Osten. Sie jagt dich: Haken schlagen, werfen, wenn sie keucht"),TEXT("Ruht im Schatten der Felsen im Osten. Sie wittert weit und sprintet schneller als du, aber nur kurz.")},
+            {TEXT("Glutgeier"),TEXT("der Glutgeier"),TEXT("Der Glutgeier kreist über den Felsnadeln."),TEXT("Glutgeier   ·   Rastet auf den Felsnadeln der Insel. Langsam gehen, im Flug weit vorhalten"),TEXT("Rastet auf den hohen Felsnadeln der Insel und ruft nach der Landung. Verliert glühende Federn.")}},
+        TEXT("Folge Sahir auf der Strecke   ·   Die Raute oben zeigt die Richtung"),
+        TEXT("Er flieht   ·   Shift halten und einholen, die Pässe über die Insel kürzen ab"),
+        TEXT("Sie jagt dich   ·   Haken schlagen, wenn sie springt   ·   Werfen, wenn sie keucht"),
+        TEXT("Glutmähne   ·   Gleich springt sie"),
         TEXT("Auf der Felsnadel"),
-        TEXT("Weitere Tiere der Wüste"),
-        {{TEXT("Sandlaeufer"),TEXT("Sandläufer")},{TEXT("Sandfuchs"),TEXT("Sandfüchse")}}},
+        TEXT("Weitere Tiere der Savanne"),
+        {{TEXT("Kronengnu"),TEXT("Kronengnus")},{TEXT("Sandlaeufer"),TEXT("Sandläufer")},{TEXT("Sandfuchs"),TEXT("Sandfüchse")}},{},6},
     {TEXT("Violettgrat"),TEXT("Violettgrat"),{-10905,-887},-75,
         {
         {TEXT("Maus"),TEXT("Sieh dich um"),TEXT("Dort oben auf dem Gipfel endet der Pfad"),TEXT("Gut"),{-14300,300,81},-19,{}},
@@ -102,7 +101,6 @@ const FBiom& Of(const UWorld* world)
         {{TEXT("Gratbock"),TEXT("Gratböcke")},{TEXT("Schneeluchs"),TEXT("Schneeluchse")},{TEXT("Pfeifmurmel"),TEXT("Pfeifmurmel")}},
         {{-10905,-887,-62},{-9928,-3178,391},{-9629,-3698,391},{-8668,-5336,556},{-8001,-6272,556},{-6819,-7559,658},{-5894,-8313,658},{-3880,-9376,875}}}
     };
-    const FString map=world?world->GetMapName():FString();
     for(const auto& b:All)if(map.EndsWith(b.Karte))return b;
     return All[0];
 }

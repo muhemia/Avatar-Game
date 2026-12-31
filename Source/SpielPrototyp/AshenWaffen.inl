@@ -42,10 +42,13 @@ if(blades)
     goal=FMath::Lerp(goal,shoulder+V(-8.,s*36.,40.),F.Leap*(1.-F.Slash));
     pole=FMath::Lerp(pole,V(-.55,s*.9,-.25),armed);
     handled=armed;
-    const double out=1.-busy;
+    const double hooks=F.Climb*(1.-FMath::Clamp(F.PullUp*3.,0.,1.)),out=FMath::Max(1.-busy,hooks);
     // Relaxed the hooks hang forward along the leg, armed they stand up from the fist.
     const V rest=V(.80,s*.12,.10+.25*F.Run);
     shaft=FMath::Lerp(rest,V(.42,s*.10,.92),armed).GetSafeNormal(1.e-6,X);
     if(F.Slash>.01 && mine)shaft=FMath::Lerp(shaft,V(FMath::Lerp(-.2,.9,u),-s*FMath::Lerp(-.3,.8,u),FMath::Lerp(.95,-.1,u)),F.Slash).GetSafeNormal(1.e-6,X);
+    // Climbing: fists close to the rock, the hooks bite into it above them.
+    goal-=X*(9.*hooks);
+    shaft=FMath::Lerp(shaft,V(.62,s*.06,.78),hooks).GetSafeNormal(1.e-6,X);
     holding=fist=out;
 }

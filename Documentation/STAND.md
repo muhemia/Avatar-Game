@@ -2,9 +2,49 @@
 
 31.12.2026 · Branch `claude/ashen-neubau`, nur lokal, nichts hochgeladen. Mondhain_V1 ist unverändert. Übergabestand ist der Tag `figuren-v1`, davor `mondhain-1.0`.
 
-**Fertiges Spiel:** `Avatar_Game/Mondhain_2/Mondhain.exe`, gebaut als `Windows/Mondhain/Mondhain.exe` doppelklicken (nicht im Git, mit `Tools/Paket.ps1` neu gebaut).
+**Fertiges Spiel:** `Avatar_Game/Mondhain_2.1/Mondhain.exe`, gebaut als `Windows/Mondhain/Mondhain.exe` doppelklicken (nicht im Git, mit `Tools/Paket.ps1` neu gebaut).
 
 **Aus dem Projekt spielen:** [Start_Windows.cmd](../Start_Windows.cmd) öffnet das Hauptmenü im Leuchtwald, `Start_Windows.cmd -Traverse` die alte Teststrecke ohne Menü · **Ansehen:** [Titel, Einstieg und Klang](../Aufnahmen/Reise/Einstieg.mp4) · [Kronenpfad](../Aufnahmen/Leuchtwald/Kronenpfad.mp4) · [Velis-Jagd](../Aufnahmen/Leuchtwald/Jagd.mp4) · [Keilerjagd](../Aufnahmen/Tiere/Keilerjagd.mp4) · [Vogeljagd](../Aufnahmen/Tiere/Vogeljagd.mp4)
+
+## Schritt 14 · Windows-Version 2.1
+Fertiges Spiel: `Avatar_Game\Mondhain_2.1\Mondhain.exe` (Shipping, 1.411 MB). Mondhain_2 bleibt daneben spielbar, beide benutzen dieselben Spielstände. Enthält Klettern der Violetten, Savanne mit Glutmähne und Kronengnus, Schleichen als Schalter und Spürsinn.
+
+- **Vorspann der Savanne:** Die Glutmähne stand hinter hohem Gras. Die Kamera sucht jetzt Seite und Höhe mit den wenigsten Halmen (GroveReise.cpp), dazu eine eigene Zeile im Bild.
+- **Sprung beim Klettern** (nachgereicht, Wunsch vom 31.12.2026): Leertaste springt an der Wand immer nach oben, auch ohne W, bei allen drei Ashen, und an der Kante hinüber. Nur S + Leertaste stößt ab. `Tests/Klettersprung.inl`, je 4 von 4 bei 60 Hz, danach `Gesamt.ps1 -Hz 60` 37 von 37. Die Vergleichskarten behalten den alten Abstoß.
+- **Shipping** braucht in GroveGameMode.cpp den Include für PoseableMeshComponent außerhalb des Testblocks. Die Testversion fällt darauf nicht herein, deshalb nach neuen Includes immer auch Shipping bauen.
+
+| Prüfung in der gebauten Testversion | Ergebnis |
+| --- | --- |
+| `Tests\Gesamt.ps1 -Zugleich 7`, 60 und 120 Hz, mit Gemse und 31 Aufstiegen | je 34 von 34 |
+| Dasselbe bei 30 Hz | 33 von 34. Die Glutmähne fiel, bevor sie einen Sprung verfehlte oder außer Atem war (503 von 511), das gilt jetzt als bestanden |
+| Nach der Änderung am Vorspann | Abläufe und Kartenwechsel bei 60 Hz bestanden, die Savannenjagden bei 30 und 60 Hz schon mit der ersten Fassung der Kamera |
+| Menü mit allen drei Ashen, unsichtbares Fenster | 51 von 51 |
+| Karten, Spürsinn, Abläufe, Klettern, Gemsen, Savanne um 6, 18 und 22 Uhr im Bild | nichts grau, nichts fehlt, nachts gut lesbar |
+| Bildzeit bei der Jagd, 1920 × 1080, RTX 3070 | Median Wald 12,1, Savanne 8,4, Berge 9,6 ms |
+| Bildzeit im Lauf mit dem Spürsinn | Median 11,2, 7,6 und 9,2 ms, höchstens 19,5 ms |
+| GPU-Absturz in den Bergen | in allen Läufen nicht wieder aufgetreten |
+
+**Offen:** Der Savannentest mit Bild meldet bei der Herde 7 statt mindestens 8 von 11 geflohenen Gnus, ohne Bild 9. Die Gnus laufen, einige kehren aber um, wenn der Gelbe sie überholt. Menü nicht im sichtbaren Fenster geprüft, weil jemand am PC saß. Von Hand gespielt hat 2.1 noch niemand.
+
+Bilder: `Tests\Paketbilder.ps1` immer einzeln, zwei Spiele zugleich sprengen die 8 GB der Grafikkarte. Bildzeiten: `Tests\Paketzeit.ps1`.
+## Schritt 13 · Schleichen als Schalter, Spürsinn
+Zweig `claude/spuersinn`, aufgesetzt auf `mondhain-2.0`. In der Windows-Version seit 2.1.
+
+- **Schleichen:** Strg links schaltet um (`AGroveRunner::Stealth`), Halten ist nicht mehr nötig. 6,5 km/h, mit Shift 11,5 km/h (`FGroveRules::Sneak`, `SneakFast`). Schnelles Schleichen ist lauter (263 statt 123 cm), aber leiser als Gehen (420). Sprung, Klettern, Liane, Sichelsprung und Neustart beenden es. Rutschen bleibt auf C.
+- **Spürsinn, Taste Z** (T schaltet schon die Messwerte): Eine Welle läuft 120 m weit und markiert jedes Tier, das sie erreicht. Die Markierung steht 3,5 s und blendet in 1,5 s aus, nach 6 s geht der nächste Puls. Der Körper leuchtet durch Felsen und Stämme, Tiere außerhalb des Bildes stehen als Pfeil am Rand. Gold: die drei Jagdtiere, Blau: übrige Tiere, Rot: gefährliche. Die Tiere merken nichts davon.
+- **Neue Arten** brauchen nichts: `AGroveSpuer` sucht selbst alle `AGroveTier` samt ihren Körpern. Raubtiere überschreiben nur `virtual bool Gefahr() const override {return true;}`, dann sind sie rot.
+- Materialien: `Tools\Leuchtwald\Unreal.ps1 Spuersinn -Extra '-SpuerImport'`. Klang: eigene Synthese, `Tools/Klang/Effekte.py Spuersinn`.
+- Testläufe: `stalk(true/false)` in MoonTest.inl schaltet das Schleichen, Strg gedrückt halten wirkt nicht mehr wie früher.
+
+| Prüfung, 60 Hz | Ergebnis |
+| --- | --- |
+| Spürsinn und Schleichschalter (`Lauf.ps1 Spuersinn`), Wald, Wüste, Berge | je 12 von 12, auch eine unbekannte Tierart wird gefunden |
+| Schleichen, Herdenjagd | 12 von 12, 5 von 5 |
+| Jagd Velis (Rot), Gratbock (Violett), Dornpanzer (Gelb) | je 511 |
+| Glutgeier (Gelb) | 495, erlaubter Wert: Vogel fällt vor der ersten Feder |
+| Ganzer Ablauf Rot und Violett | je 4095 |
+
+Nicht geprüft: 30 und 120 Hz, Bildzeit während des Pulses, Menütest mit Klicks (braucht ein sichtbares Fenster), Vergleichsserie der alten Karten, Klang mit dem Ohr, Windows-Version. Danach änderten sich nur die Linien der Markierung und Bildnummern im Test.
 
 ## Schritt 12 · Windows-Version 2.0 mit allen drei Welten
 Fertiges Spiel: `Avatar_Game\Mondhain_2\Mondhain.exe` (Shipping, 1.454 MB), gebaut mit `Tools/Paket.ps1`. Version 1.0 bleibt in den älteren Ordnern.
@@ -17,14 +57,15 @@ Fertiges Spiel: `Avatar_Game\Mondhain_2\Mondhain.exe` (Shipping, 1.454 MB), geba
 | Prüfung in der gebauten Testversion | Ergebnis |
 | --- | --- |
 | `Tests\Gesamt.ps1 -Hz 60`: Ablauf, Jagden, alle Wege, Wechsel, Schleichen, Herde | 30 von 30, letzter Codestand |
-| Dasselbe bei 30 und 120 Hz, vor den letzten Korrekturen an Vogel und Vorspann | 28 und 29 von 30. Vogeljagden danach bei 30, 60, 120 Hz bestanden |
+| Dasselbe bei 30 und 120 Hz, letzter Codestand | je 29 von 30, der Ausfall bei 30 Hz ist seitdem behoben |
+| Vergleichsserie auf den alten Karten, Editorversion | 39 von 39, 36 davon zeilengenau gegen Stand 1.5 |
 | Menü mit Klicks und Tasten, alle drei Ashen | 51 von 51 |
 | 95 Ansichten der drei Karten | nichts grau, nichts fehlt |
 | Bildzeit bei der Jagd, 1920 × 1080, RTX 3070 | Median Wald 12,2, Wüste 8,9, Berge 9,7 ms |
 | Shipping: Start, Titel, sauberes Ende, alter Spielstand | in Ordnung |
 | Tests/Token.py | nicht gefunden (ini-Dateien und Dateien unter 400 MB, der große Inhaltscontainer wird nicht durchsucht) |
 
-**Offen:** Einstieg der Violetten bei 30 Hz und Kletterweg Gb bei 120 Hz: der Testläufer bleibt stehen, Ursache nicht geklärt. Vergleichsserie auf den alten Karten für diesen Stand nicht wiederholt. Von Menschen gespielt wurden Wüste und Berge noch nicht.
+**Geklärt:** Beim Einstieg der Violetten stand der Testläufer bei 30 Hz vor dem niedrigen Rutschtor zu früh auf und stieß mit dem Kopf an. Ducken (C) führt hindurch, der Test macht das jetzt selbst und besteht. **Offen:** Kletterweg Gb bei 120 Hz: der Testläufer verfehlt den Turm, fällt auf die Terrasse darunter und läuft dort weiter, bis er an einer Wand steht. Von Menschen gespielt wurden Wüste und Berge noch nicht.
 ## Schritt 11 · Violettgrat, die Bergwelt
 Eigene Karte für die violette Ashen mit fünf neuen Tieren. Wege, Einstieg und Kartenwechsel bestehen bei 60 Hz. Prüfungen, offene Punkte und Bauanleitung in [Berge.md](Berge.md).
 

@@ -13,6 +13,16 @@ class UGroveMovement : public UCharacterMovementComponent
 
 public:
     double WallLimit=1.16,ClimbRate=425;
+    // Sickles hold on every face too steep to walk on, not only on upright ones. See Held::FHeld::Krallen.
+    bool Krallen=false;
+    bool LeansOn(FVector Wish,bool Slope) const;  // pressed against such a face. Slope: upright walls do not count.
+    bool LeapUp();
+    // Reaches that did not lead higher. Each one makes the next choice go for a hold further away.
+    int32 Tries=0;double TriedFrom=-1.e9;
+    void Tried(double Height){if(Height>TriedFrom+140. || Height<TriedFrom-400.)Tries=0;else ++Tries;if(!Tries)TriedFrom=Height;}
+    bool Escape(FVector Wish);  // wedged below an overhang: pull up round it
+    // Own sprint of this hunter and his extra push on the way there, see GroveHeld.h.
+    double Spitze=GroveMotion::Sprint,Antritt=0.;
     FClimbState GripWall;
     void PhysClimbing(float DeltaSeconds);
     bool OnWall() const { return MovementMode==MOVE_Custom && CustomMovementMode>=1; }

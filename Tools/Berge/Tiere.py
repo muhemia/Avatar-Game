@@ -16,6 +16,10 @@ def polar(deg,r): return math.cos(math.radians(deg))*r,math.sin(math.radians(deg
 for deg,r,m in ((-52,11300,6),(78,11200,5),(20,11600,5),(60,11500,4)):
     x,y=polar(deg,r)
     for i in range(m): put(u.Gratbock,x+R.uniform(-480,480),y+R.uniform(-480,480),1.16 if i==0 else R.uniform(.66,.74) if i==m-1 else R.uniform(.92,1.05))
+# herds up on the flank and the way of the hunted buck over the mountain, see Gams.py
+G=json.loads((root/'Art/Berge/Gemsweg.json').read_text())
+for j,(x,y) in enumerate(G['herds']):
+    for i in range(4): put(u.Gratbock,x+R.uniform(-260,260),y+R.uniform(-260,260),1.14 if i==0 else .7 if i==3 else R.uniform(.92,1.04))
 for deg,r in ((112,12900),(-20,13300)): put(u.Schneeluchs,*polar(deg,r),R.uniform(1.0,1.15))
 for (x,y),m in (((-13000,2300),4),((-7300,-10200),4),((8800,-9700),4),((2300,12700),3)):
     for i in range(m): put(u.Pfeifmurmel,x+R.uniform(-330,330),y+R.uniform(-330,330),R.uniform(1.15,1.5))
@@ -29,4 +33,4 @@ PERCH=[((-10430,-3667),1.35,(-9779,-3438),15.),((607, -10293),1.6,(566, -9605),1
 for i,((x,y),s,(tx,ty),rest) in enumerate(PERCH):
     top=rock('Horst %d'%(i+1),x,y,(.55,.55,s*.7)); d=math.hypot(tx-x,ty-y); c,q=(tx-x)/d,(ty-y)/d; stop(x+c*900,y+q*900,top+330); stop(x+c*330,y+q*330,top+120); stop(x,y,top+25,rest); stop(x+c*420,y+q*420,top+210); [stop(*v) for v in VIA[i]]; P('HORST',i+1,round(x),round(y),round(top))
 area=next(a for a in A.get_all_level_actors() if isinstance(a,u.GroveHabitat)); area.set_editor_property('skins',[E.load_asset('/Game/Characters/%s/SK_%s'%(n,n)) for n in ('Gratbock','Kristallbueffel','Gratgeier')]); area.set_editor_property('ambience',E.load_asset('/Game/Berge/Klang/Bergwind'))
-area.set_editor_property('flight_height',1250.); area.set_editor_property('flight_ring',11900.); area.set_editor_property('airway',stops); area.set_editor_property('flight_start',stops[-1].get_editor_property('destination')); P('TIERE',total); assert u.EditorLoadingAndSavingUtils.save_map(u.get_editor_subsystem(u.UnrealEditorSubsystem).get_editor_world(),'/Game/Maps/Violettgrat'); P('GESPEICHERT')
+o=area.get_actor_location(); area.set_editor_property('trail',[V(x-o.x,y-o.y,hz(x,y)-o.z) for x,y,z in G['trail']]); area.set_editor_property('flight_height',1250.); area.set_editor_property('flight_ring',11900.); area.set_editor_property('airway',stops); area.set_editor_property('flight_start',stops[-1].get_editor_property('destination')); P('TIERE',total); assert u.EditorLoadingAndSavingUtils.save_map(u.get_editor_subsystem(u.UnrealEditorSubsystem).get_editor_world(),'/Game/Maps/Violettgrat'); P('GESPEICHERT')

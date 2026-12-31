@@ -104,7 +104,9 @@ void UGroveMovement::CalcVelocity(float dt,float friction,bool fluid,float braki
     }
     const auto step=GroveMotion::Steer(speed,GetMaxSpeed(),atan2(dir.Cross(goal).Z,along),
                                       Inertia(),floor,Sliding,braking,dt);
-    const FVector out=FQuat(FVector::UpVector,step.angle).RotateVector(dir)*step.speed;
+    const double limit=GetMaxSpeed();
+    const double pace=floor && !Sliding && Antritt>0. && step.speed>=GroveMotion::Run && step.speed<limit?FMath::Min(limit,step.speed+Antritt*dt):step.speed;
+    const FVector out=FQuat(FVector::UpVector,step.angle).RotateVector(dir)*pace;
     Velocity.X=out.X; Velocity.Y=out.Y;
 }
 

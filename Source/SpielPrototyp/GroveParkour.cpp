@@ -57,9 +57,9 @@ void AGroveRunner::UpdateParkour(UGroveMovement& Move,const FVector& Wish,bool S
         Flight={};
         UsedWall=FVector::ZeroVector;
         FallStart=p.Z;
-        if(!Rhythm.count && speed>GroveMotion::Sprint && !Move.Sliding)
+        if(!Rhythm.count && speed>Move.Spitze && !Move.Sliding)
         {
-            const double slow=FMath::Max(GroveMotion::Sprint,speed-112.*Dt);
+            const double slow=FMath::Max(Move.Spitze,speed-112.*Dt);
             Move.Velocity.X*=slow/speed;
             Move.Velocity.Y*=slow/speed;
         }

@@ -14,7 +14,7 @@ const double tread=FMath::Max(f.Walk,f.Sneak)*(1.-low);
 const double size=kind.Groesse;
 f.Weapon=int(kind.Waffe);f.Scale=size;
 const double cadence=FMath::Min(2.31,.91+.69*jog+.61*fast+.10*EasePose((speed-1560.)/600.));
-const double gaitStride=size*FMath::Lerp(FMath::Lerp(82.,178.,FMath::Clamp(speed/278.,0.,1.15)),FMath::Lerp(62.,158.,FMath::Clamp(speed/180.,0.,1.1)),f.Sneak/FMath::Max(.001,f.Walk+f.Sneak));
+const double gaitStride=size*FMath::Lerp(FMath::Lerp(82.,178.,FMath::Clamp(speed/278.,0.,1.15)),FMath::Lerp(62.,158.,FMath::Clamp(speed/180.,0.,1.1))+24.*FMath::Clamp((speed-198.)/122.,0.,1.),f.Sneak/FMath::Max(.001,f.Walk+f.Sneak));
 const double hz=FMath::Lerp(cadence*FMath::Min(1.,speed/190.)/(1.+(size-1.)*.8),speed/gaitStride,tread);
 const double strideDistance=FMath::Clamp(speed/size/FMath::Max(.001,hz),0.,1100.);
 f.Phase=FMath::Fmod(f.Phase+h*hz*(1.-hang)*(1.-gripPose),1.);

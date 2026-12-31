@@ -8,6 +8,8 @@ auto key=[pc](FKey button,bool down)
     pc->InputKey(FInputKeyEventArgs::CreateSimulated(button,down?IE_Pressed:IE_Released,down?1.f:0.f));
 };
 auto at=[&](double marker){return x>=marker && lastX<marker;};
+// Left Ctrl switches: taps the key until the hunter stalks as wished. Call it in every frame.
+auto stalk=[&](bool on){static bool tapped=false;if(tapped){key(EKeys::LeftControl,false);tapped=false;}else if(runner->Stealth!=on){key(EKeys::LeftControl,true);tapped=true;}};
 static FString capture;
 auto shot=[](int n)
 {
@@ -60,6 +62,13 @@ if(FParse::Param(FCommandLine::Get(),TEXT("MenuLauf")))
 #include "MenuLauf.inl"
     return;
 }
+if(FParse::Param(FCommandLine::Get(),TEXT("Bergsteigen")))
+{
+[&]{  // a function of its own, Tick became too large to optimise
+#include "Bergsteigen.inl"
+}();
+return;
+}
 if(FParse::Param(FCommandLine::Get(),TEXT("WaldLauf")))
 {
 #include "WaldLauf.inl"
@@ -67,7 +76,16 @@ if(FParse::Param(FCommandLine::Get(),TEXT("WaldLauf")))
 }
 if(FParse::Param(FCommandLine::Get(),TEXT("WaldBlicke")))
 {
+[&]{  // a function of its own, Tick became too large to optimise
 #include "WaldBlicke.inl"
+}();
+    return;
+}
+if(FParse::Param(FCommandLine::Get(),TEXT("Savanne")))
+{
+[&]{  // a function of its own, Tick became too large to optimise
+#include "Savanne.inl"
+}();
     return;
 }
 if(FParse::Param(FCommandLine::Get(),TEXT("Herdenjagd")))
@@ -88,6 +106,18 @@ if(FParse::Param(FCommandLine::Get(),TEXT("Jagd")))
 if(FParse::Param(FCommandLine::Get(),TEXT("Bildzeit")))
 {
 #include "Bildzeit.inl"
+    return;
+}
+if(FParse::Param(FCommandLine::Get(),TEXT("Klettersprung")))
+{
+[&]{  // a function of its own, Tick became too large to optimise
+#include "Klettersprung.inl"
+}();
+    return;
+}
+if(FParse::Param(FCommandLine::Get(),TEXT("Spuersinn")))
+{
+#include "Spuersinn.inl"
     return;
 }
 if(FParse::Param(FCommandLine::Get(),TEXT("Schleichen")))

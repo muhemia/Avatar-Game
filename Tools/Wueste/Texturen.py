@@ -36,11 +36,12 @@ def masonry(n=2048):
     for q in range(rows):
         cuts=np.sort((np.arange(4)/4+.5/4*(q%2)+r.uniform(-.045,.045,4))%1); x=(u+wx)%1; i=np.searchsorted(cuts,x,side='right')-1; w=np.where(i<0,x-cuts[-1]+1,x-cuts[i]); nxt=np.where((i<0)|(i==3),cuts[0]+1-cuts[-1],np.r_[cuts,9][np.clip(i+1,0,4)]-cuts[i]); dx=np.minimum(w,nxt-w); dy=np.minimum(y-j,1-(y-j))/rows; k=3e-3; d=-np.log(np.exp(-dx/k)+np.exp(-dy/k))*k; m=j==q; gap[m]=S(.0008,.0075,d)[m]; tone[m]=r.random(4)[i][m]
     g=fbm(n,8,600,.8,23); chip=S(.70,.9,fbm(n,10,60,1.,24)); tool=fbm(n,60,900,.3,25,ax=.2,ay=1.); H=gap*(.9+.25*tone)-.35*chip*gap+.22*g+.06*tool; C=mix(np.broadcast_to(c_(184,128,82),(n,n,3)),c_(226,180,128),np.clip(.15+.6*tone+.35*g-.1,0,1)); C=C*(.80+.25*g)[...,None]; C=mix(C,c_(128,78,52),chip*.45); C=mix(c_(150,104,66)*np.ones((n,n,3)),C,.2+.8*gap); stain=S(.6,.9,fbm(n,1,10,1.2,26,ax=3.,ay=.4)); C=mix(C,c_(98,64,48),stain*.32); png('T_Quader_C',C); png('T_Quader_N',normal(H,5.)); png('T_Quader_ORM',np.stack([.5+.5*gap,.84-.1*g,np.clip(H*.7,0,1)],2))
-SIZE=505*90.
-def mask(n=1024):
-    """Ground of the map. R trodden lane, G green round the pond, B wet, A clay instead of sand."""
-    c=((np.arange(n)+.5)/n-.5)*SIZE; X,Y=np.meshgrid(c,c); w=fbm(n,3,60,1.2,30)-.5; d=distance(ROUTE,X,Y)+w*160; p=pond(X,Y)+w*.12; f=distance(FEET,X,Y)+w*160; lane=np.maximum(S(330,120,d),S(420,170,f)*.8); salt=S(1500,900,np.hypot(X-DEN[0],Y-DEN[1])+w*700); flat=S(-.05,-.5,np.sin(X/3900+2)*np.cos(Y/3300-1)+w); far=S(500,1400,d)
-    M=np.stack([lane,S(1.95,1.25,p)*S(.98,1.1,p+.2*w),S(1.18,1.0,p),np.maximum(salt,.0+flat*.75)],2); png('T_Wueste_M',M)
+def mask(n=2048,m=1024):
+    """Ground of the map, one texture over the whole rectangle. R worn lane, G dry grass, B wet, A clay instead of sand. Green round the pond comes from the material."""
+    x=((np.arange(n)+.5)/n-.5)*NX*CELL; y=((np.arange(m)+.5)/m-.5)*NY*CELL; X,Y=np.meshgrid(x,y); w=fbm(n,3,60,1.2,30)[:m]-.5; w2=fbm(n,20,240,1.,31)[:m]-.5; off=offset(X,Y); d=np.abs(off)+w*900+w2*260; p=pond(X,Y)+w*.12
+    # three darker ruts where everybody runs
+    rut=sum(np.exp(-((off+w*420-q)/r)**2) for q,r in ((-1500,300),(150,420),(1750,280))); lane=S(HALF+350,HALF-500,d); grass=S(HALF-150,HALF+750,d)*S(1.02,1.16,p); far=np.clip(edge(X,Y)-1,0,1)*15000
+    clay=np.clip(lane*(.42+.5*rut+.9*w),0,1); den=S(1300,600,np.hypot(X-DEN[0],Y-DEN[1])+w*500); M=np.stack([np.clip(lane*(.55+.45*rut),0,1),grass*(1-den)*S(1500,300,far)*np.clip(.75+1.1*w+.7*w2,.2,1),S(1.18,1.0,p),np.maximum(clay,den)],2); png('T_Wueste_M',M)
 if __name__=='__main__':
     OUT.mkdir(parents=True,exist_ok=True); jobs=dict(sand=sand,pan=pan,rock=rock,masonry=masonry,mask=mask); pick=sys.argv[1:] or list(jobs)
     with ProcessPoolExecutor(5) as ex: [f.result() for f in [ex.submit(jobs[k]) for k in pick]]

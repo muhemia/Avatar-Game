@@ -29,7 +29,7 @@ const TCHAR* Hint(int Station)
         TEXT("Rechts an Türkis springen    ·    W + Shift halten    ·    Leertaste zum Abstoß"),
         TEXT("W + Shift und Sprung    ·    mit Leertaste zur anderen Wand, dann A oder D"),
         TEXT("Links anlaufen    ·    4, 6 und 9 m Abstand"),
-        TEXT("C oder Strg vor Orange    ·    hinter dem Tor springen"),
+        TEXT("C vor Orange    ·    hinter dem Tor springen"),
         TEXT("Über die Kante laufen    ·    bei tiefen Stürzen rollt Ashen automatisch"),
         TEXT("E halten    ·    beim Aufschwingen mit Leertaste lösen"),
         TEXT("Gold springen    ·    Türkis laufen    ·    E greifen    ·    Orange rutschen"),

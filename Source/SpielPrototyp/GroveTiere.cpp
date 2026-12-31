@@ -351,8 +351,10 @@ void AGroveGameMode::SeatInBeast(FGroveArrow& arrow) const
     static const FBody Tusker[]={{TEXT("hips"),TEXT("spine"),36},{TEXT("spine"),TEXT("chest"),37},{TEXT("chest"),TEXT("neck"),34},{TEXT("neck"),TEXT("head"),27},{TEXT("head"),TEXT("jaw"),19},{TEXT("fore_l"),TEXT("elbow_l"),15},{TEXT("fore_r"),TEXT("elbow_r"),15},
         {TEXT("elbow_l"),TEXT("wrist_l"),10},{TEXT("elbow_r"),TEXT("wrist_r"),10},{TEXT("femur_l"),TEXT("tibia_l"),18},{TEXT("femur_r"),TEXT("tibia_r"),18},{TEXT("tibia_l"),TEXT("hock_l"),10},{TEXT("tibia_r"),TEXT("hock_r"),10},{TEXT("hock_l"),TEXT("heel_l"),8},{TEXT("hock_r"),TEXT("heel_r"),8},{TEXT("wrist_l"),TEXT("toe_l"),8},{TEXT("wrist_r"),TEXT("toe_r"),8}};
     static const FBody Raptor[]={{TEXT("tail"),TEXT("body"),9},{TEXT("body"),TEXT("neck"),11},{TEXT("neck"),TEXT("head"),7},{TEXT("arm_l"),TEXT("ulna_l"),4},{TEXT("ulna_l"),TEXT("hand_l"),4},{TEXT("hand_l"),TEXT("q00_l"),4},{TEXT("arm_r"),TEXT("ulna_r"),4},{TEXT("ulna_r"),TEXT("hand_r"),4},{TEXT("hand_r"),TEXT("q00_r"),4}};
+    static const FBody Cat[]={{TEXT("hips"),TEXT("spine"),12},{TEXT("spine"),TEXT("chest"),12},{TEXT("chest"),TEXT("neck_1"),14},{TEXT("neck_1"),TEXT("head"),10},{TEXT("head"),TEXT("jaw"),8},{TEXT("fore_l"),TEXT("knee_l"),5},{TEXT("fore_r"),TEXT("knee_r"),5},{TEXT("knee_l"),TEXT("hoof_l"),4},{TEXT("knee_r"),TEXT("hoof_r"),4},
+        {TEXT("femur_l"),TEXT("tibia_l"),9},{TEXT("femur_r"),TEXT("tibia_r"),9},{TEXT("tibia_l"),TEXT("hock_l"),5},{TEXT("tibia_r"),TEXT("hock_r"),5},{TEXT("hock_l"),TEXT("toe_l"),4},{TEXT("hock_r"),TEXT("toe_r"),4}};
     const int id=arrow.Animal;const auto& rig=Rigs[id];
-    const TConstArrayView<FBody> parts=id==1?TConstArrayView<FBody>(Tusker):TConstArrayView<FBody>(Raptor);
+    const TConstArrayView<FBody> parts=id==1 && Hetzer()?TConstArrayView<FBody>(Cat):id==1?TConstArrayView<FBody>(Tusker):TConstArrayView<FBody>(Raptor);
     const V from=Bodies[id].TransformPosition(arrow.Point),dir=Bodies[id].TransformVector(arrow.Velocity).GetSafeNormal();
     const double scale=Profile(id).Scale;
     double best=1.e9;V at=from;int bone=0,other=0;

@@ -3,6 +3,7 @@
 #include "GroveReise.h"
 #include "GroveTier.h"
 #include "GroveBiom.h"
+#include "GroveWuestentiere.h"
 #include "GameFramework/PawnMovementComponent.h"
 #include "Sound/SoundWave.h"
 #include "Kismet/GameplayStatics.h"
@@ -39,6 +40,7 @@ void AGroveGameMode::ResetHunt(bool MovingStart)
     Bulk={};Wing={};HogStep=HogSpeed=HogPitch=HogRoll=HogStride=0;RootTime=3.;Ground=0;Dazed=BirdFled=false;BirdHead=V(24,0,9);
     Passes=0;Side=1;
     Browse=HeadTurn=Stroll=HogPace=Orbit=Above=0.;Rested=6.;Way=1;Counted=DazeHits=0;Provoked=Winded=Committed=false;Refuge=Pig;
+    Lift=LungePace=0.;if(Katze)Katze->Neu();
     Clock=Gallop=0; Yaw=-100; Charge=ECharge::Guard;
     ShotNoise=Shortcut=false;QuarryTip=-100.;
     Blood=Stamina=1.;
@@ -129,7 +131,9 @@ void AGroveGameMode::UpdateHunt(AGroveRunner* runner,double dt)
                 if(risk.Dot(dir)>-400. && FMath::Abs(cross)<850.)
                     dir=(dir+side*((cross>0?-1.:1.)*danger*1.65)).GetSafeNormal2D();
             }
-            V next=Prey+dir*RunSpeed*sub;
+            // On the mountain its way leads over the flank. Speed is measured along the slope.
+            const double grade=Habitat && Habitat->FlightRing>0.?FMath::Clamp((GroundZ(Prey+dir*110.)-Prey.Z)/110.,-2.,2.):0.;
+            V next=Prey+dir*RunSpeed*sub/FMath::Sqrt(1.+grade*grade);
             // Keep to the bank around tree buttresses. Slide along a blocking
             // trunk instead of walking through its collision volume.
             FHitResult hit;
@@ -209,7 +213,7 @@ void AGroveGameMode::LeanVelis(double dt)
     auto floor=[&](double x,double y){const V p=Prey+course.RotateVector(V(x,y,0));return GroundZ(p);};
     const double rise=floor(82,0)-floor(-68,0),bank=floor(0,-32)-floor(0,32);
     const double k=1.-FMath::Exp(-9.*dt);
-    SlopePitch+=(FMath::Clamp(FMath::RadiansToDegrees(atan2(rise,150.)),-24.,24.)-SlopePitch)*k;
+    SlopePitch+=(FMath::Clamp(FMath::RadiansToDegrees(atan2(rise,150.)),Habitat->FlightRing>0.?-54.:-24.,Habitat->FlightRing>0.?54.:24.)-SlopePitch)*k;
     SlopeRoll+=(FMath::Clamp(FMath::RadiansToDegrees(atan2(bank,64.))*.6,-13.,13.)-SlopeRoll)*k;
 }
 

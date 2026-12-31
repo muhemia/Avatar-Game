@@ -45,6 +45,8 @@ public:
     // Name for messages, and the key under which the journal counts it. None: not counted.
     virtual FString Anzeige() const {return TEXT("Tier");}
     virtual FName Buch() const {return NAME_None;}
+    // Hunts the hunter: the sense marks it red.
+    virtual bool Gefahr() const {return false;}
     // Visible body. Called last in every frame, also while the animal lies dead.
     virtual void Pose(double Dt) {}
 protected:
@@ -53,5 +55,8 @@ protected:
     double Pause=0,Panic=0,Detour=0;
     bool Tell=false;
     FRandomStream Dice;
-    bool Step(AGroveGameMode& Game,double Want,double Rate,double Speed,double Dt);
+    // Direction of flight and next place to feed, for species with a terrain of their own. The way already leads away from the hunter and bends towards home.
+    virtual FVector Fluchtweg(AGroveGameMode& Game,const FVector& Way) {return Way;}
+    virtual FVector Weide(AGroveGameMode& Game) {return Home+FRotator(0,Dice.FRandRange(0.f,360.f),0).Vector()*Dice.FRandRange(.25f,1.f)*Roam;}
+    virtual bool Step(AGroveGameMode& Game,double Want,double Rate,double Speed,double Dt);
 };

@@ -358,9 +358,9 @@ private:
     void Controls()
     {
         Head(TEXT("MONDHAIN"),TEXT("Steuerung"));
-        Pairs({{TEXT("W A S D"),TEXT("Gehen")},{TEXT("Shift"),TEXT("Rennen, an Wänden weiterlaufen")},{TEXT("Leertaste"),TEXT("Springen, in der Luft noch einmal, an der Wand abstoßen")},
-            {TEXT("C"),TEXT("Rutschen, unter Hindernisse ducken, loslassen")},{TEXT("Strg links"),TEXT("Schleichen, gedrückt halten")},{TEXT("Q"),TEXT("Klettern, Kante greifen")},{TEXT("E"),TEXT("Liane greifen, Tier bergen")},
-            {TEXT("Maus rechts"),TEXT("Zielen mit Zeitlupe")},{TEXT("Maus links"),Owner->Hero==Held::Violett?TEXT("Klicken: Hieb. Halten und loslassen: Sichelsprung"):Owner->Hero==Held::Gelb?TEXT("Speer ausholen, loslassen zum Werfen"):TEXT("Bogen spannen, loslassen zum Schießen")},{TEXT("J"),TEXT("Tier wählen")},{TEXT("O"),TEXT("Ortung, zeigt die Richtung zum Tier")},
+        Pairs({{TEXT("W A S D"),TEXT("Gehen")},{TEXT("Shift"),TEXT("Rennen, an Wänden weiterlaufen")},{TEXT("Leertaste"),TEXT("Springen, in der Luft noch einmal, beim Klettern nach oben")},
+            {TEXT("C"),TEXT("Rutschen, unter Hindernisse ducken, loslassen")},{TEXT("Strg links"),TEXT("Schleichen an und aus, mit Shift schneller")},{TEXT("Q"),Owner->Hero==Held::Violett?TEXT("Klettern. Am Berg reicht W gegen den Fels"):TEXT("Klettern, Kante greifen")},{TEXT("E"),TEXT("Liane greifen, Tier bergen")},
+            {TEXT("Maus rechts"),TEXT("Zielen mit Zeitlupe")},{TEXT("Maus links"),Owner->Hero==Held::Violett?TEXT("Klicken: Hieb. Halten und loslassen: Sichelsprung"):Owner->Hero==Held::Gelb?TEXT("Speer ausholen, loslassen zum Werfen"):TEXT("Bogen spannen, loslassen zum Schießen")},{TEXT("J"),TEXT("Tier wählen")},{TEXT("Z"),TEXT("Spürsinn, markiert alle Tiere im Umkreis")},{TEXT("O"),TEXT("Ortung, zeigt die Richtung zum Tier")},
             {TEXT("R"),TEXT("Neu starten, im Einstieg den Schritt wiederholen")},{TEXT("M"),TEXT("Laufgefühl: Dynamisch, Schwer, Direkt")},{TEXT("1 bis 4"),TEXT("Farben des Jägers")},{TEXT("H und T"),TEXT("Hilfe und Messwerte einblenden")}},190);
         Space(20);
         Choice(TEXT("Zurück"),[this]{Back();},TEXT("Esc"));

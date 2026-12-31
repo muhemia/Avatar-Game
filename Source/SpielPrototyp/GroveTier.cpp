@@ -109,7 +109,7 @@ void AGroveTier::Live(AGroveGameMode& game,const FPresence& hunter,const FThicke
             Pause-=dt;const double phase=FMath::Fmod(Pause,7.);
             feed=phase>1.8?1.:0.;look=feed>0.?0.:32.*FMath::Sin(Pause*1.5);
             Step(game,Yaw,0.,0.,dt);
-            if(Pause<=0.)Goal=Home+FRotator(0,Dice.FRandRange(0.f,360.f),0).Vector()*Dice.FRandRange(.25f,1.f)*Roam;
+            if(Pause<=0.)Goal=Weide(game);
         }
         else if(!Step(game,(Goal-here).Rotation().Yaw,Turn*.4,FVector::Dist2D(here,Home)>Roam*2.?Walk*2.2:Walk,dt) || FVector::Dist2D(here,Goal)<120.)Pause=Dice.FRandRange(6.f,17.f);
         break;
@@ -123,6 +123,7 @@ void AGroveTier::Live(AGroveGameMode& game,const FPresence& hunter,const FThicke
             const FVector in=home.GetSafeNormal2D();FVector round=in.Cross(FVector::UpVector);if(round.Dot(way)<0.)round*=-1.;
             way=(way+(in*.8+round)*FMath::Clamp((home.Size2D()-Leash*.7)/(Leash*.3),0.,1.)*1.8).GetSafeNormal2D();
         }
+        way=Fluchtweg(game,way);
         FVector middle=FVector::ZeroVector;int count=0;
         if(!Herd.IsNone())for(const auto& other:game.Herd)if(other.IsValid() && other.Get()!=this && other->Herd==Herd && other->Health>0. && other->Mind.Mood==EMood::Alarm)
         {

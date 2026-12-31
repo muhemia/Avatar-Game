@@ -91,6 +91,7 @@ void AGroveRunner::BeginPlay()
         motion->ClimbRate=Rules.ClimbSpeed;
         motion->JumpZVelocity=Rules.Jump;
         SwitchBody(gm->Habitat && gm->Habitat->ProxyHunter);
+        Upright=GetMesh()->GetRelativeRotation().Quaternion();
         Become(gm->Hero);
     }
     Figure->SetMaterial(0,Fabric);
@@ -127,7 +128,7 @@ void AGroveRunner::BackToStart(APlayerController& PC, bool MovingStart, const FT
     Trick=0; ArrowArmed=PendingShot=WaitForGripRelease=false; DrawCancelled=PC.IsInputKeyDown(EKeys::LeftMouseButton);
     Skid=LastPace=ImpactPace=ImpactTime=RollTime=Bank=GripBuffer=BowDraw=DrawPose=AimBlend=HangPose=CrouchPose=AirPose=Landing=Gait=Twist=PreviousZ=0.;
     Focus=1.; Aiming=false;
-    Spent=Slash=LeapTime=LeapRest=ChainTime=HoldTime=Stuck=SneakPose=0.; Marked=INDEX_NONE; Chain=0; Leaping=Sneaking=SlashDone=false;
+    Spent=Slash=LeapTime=LeapRest=ChainTime=HoldTime=Stuck=SneakPose=0.; Marked=INDEX_NONE; Chain=0; Leaping=Sneaking=Stealth=SlashDone=false;
     UGameplayStatics::SetGlobalTimeDilation(this,1.f);
     if(auto* Hunt=GetWorld()->GetAuthGameMode<AGroveGameMode>(); Hunt && !Place) Hunt->ResetHunt(MovingStart);
     UnCrouch();
@@ -262,7 +263,8 @@ void AGroveRunner::Tick(float DeltaSeconds)
     // Shift adds thrust. Coasting on movement input preserves earned speed.
     // In the forest the hunter walks without Shift. Speed earned by running is still carried on.
     const bool Strolls=Hunt && Hunt->Habitat && Hunt->Habitat->LivingAnimals && Grounded && !Fast && Speed<=GroveMotion::Run+4.;
-    Move->MaxWalkSpeed=float(Strolls?Rules.Walk:FMath::Max(Fast?Rules.Sprint:GroveMotion::Run,Speed));
+    Move->Spitze=Rules.Sprint*Held::Of(Hero).Tempo;Move->Antritt=Held::Of(Hero).Antritt;
+    Move->MaxWalkSpeed=float(Strolls?Rules.Walk:FMath::Max(Fast?Move->Spitze:GroveMotion::Run,Speed));
     ImpactTime-=DeltaSeconds;
     if(Move->IsFalling() && LastPace>Speed+20. && !Wish.IsZero())
     {
@@ -280,6 +282,8 @@ void AGroveRunner::Tick(float DeltaSeconds)
         KickCooldown = 0.;
     }
     if (PC->WasInputKeyJustPressed(EKeys::SpaceBar)) InputWindow = GroveMotion::JumpBuffer;
+    if(PC->WasInputKeyJustPressed(EKeys::LeftControl)) Stealth=!Stealth;
+    if(InputWindow>0. || ClimbBuffer>0. || Move->Swinging() || Move->OnWall()) Stealth=false;
     if(!PC->IsInputKeyDown(EKeys::E))WaitForGripRelease=false;
     const bool Grip=PC->IsInputKeyDown(EKeys::E) && !WaitForGripRelease;
     GripBuffer = PC->WasInputKeyJustPressed(EKeys::E) ? GroveMotion::GripBufferSeconds : GripBuffer - DeltaSeconds;
@@ -332,9 +336,20 @@ void AGroveRunner::Tick(float DeltaSeconds)
         RollTime=0.;
     }
 
+    // Sickles: pushing on against a face too steep to walk on is enough, no key needed.
+    FVector Reach=Forward;
+    if(Move->Krallen)
+    {
+        const bool lean=!Wish.IsZero() && !Move->OnWall() && !Move->Swinging() && !IsCrouched() && SlideTime<=0. && !Aiming && InputWindow<=0. && KickCooldown<=0.
+            && (Grounded?Speed<190.:Move->IsFalling() && !Move->WallRunning && Move->Velocity.Z<80.);
+        Pressed=lean?Pressed+DeltaSeconds:0.;
+        if(Pressed>(Grounded?.09:.03) && ClimbBuffer<=0. && Move->LeansOn(Wish,!Grounded)){ClimbBuffer=.05;Reach=Wish;}
+        else if(Grounded && Pressed>.45 && Speed<60. && Move->Escape(Wish)){Pressed=0.;FallStart=GetActorLocation().Z;UsedWall=LastNormal=FVector::ZeroVector;}
+        Move->ClimbRate=Rules.ClimbSpeed*Held::Of(Hero).Klettern*(Fast?1.3:1.);
+    }
     if(KickCooldown<=0. && ClimbBuffer>0. && !WasSwinging && !Move->Swinging() && InputWindow<=0.
-        && !PC->IsInputKeyDown(EKeys::C) && !PC->IsInputKeyDown(EKeys::LeftControl)
-        && Move->CatchWall(Forward,Fast && X>0.,ImpactTime>0.?FMath::Max(Speed,ImpactPace):Speed))
+        && !PC->IsInputKeyDown(EKeys::C)
+        && Move->CatchWall(Reach,Fast && X>0.,ImpactTime>0.?FMath::Max(Speed,ImpactPace):Speed))
     {
         RollTime=SlideGrace=SlideBuffer=ClimbBuffer=InputWindow=0.;
         UsedWall=LastNormal=FVector::ZeroVector;
@@ -344,13 +359,27 @@ void AGroveRunner::Tick(float DeltaSeconds)
     {
         UpdateBow(PC,RealDt,true);
         Move->bOrientRotationToMovement=false;
-        Move->GripWall.Up=X;
+        // Space leaps up the wall, also without W, and over the edge if there is one. Only S + Space pushes off. The reference maps keep the old kick.
+        const bool climbs=Hunt && Hunt->Habitat && Hunt->Habitat->LivingAnimals;
+        UpHold=climbs && X>=0. && !PC->WasInputKeyJustPressed(EKeys::C)?UpHold-DeltaSeconds:0.;
+        Move->GripWall.Up=UpHold>0.?1.:X;
         Move->GripWall.Side=Y;
         const bool drop=PC->WasInputKeyJustPressed(EKeys::C);
         // Once the hips clear the rim, keep a buffered jump for the deck.
-        const bool finishing=Move->GripWall.Mode==FClimbState::Pull && Move->GripWall.Over;
+        const bool finishing=(Move->GripWall.Mode==FClimbState::Pull && Move->GripWall.Over) || Move->GripWall.Mode==FClimbState::Reach;
         if(finishing && InputWindow>0.)InputWindow=GroveMotion::JumpBuffer;
-        if(drop || (InputWindow>0. && !finishing))
+        if(!finishing && !drop && climbs && X>=0. && InputWindow>0.)
+        {
+            // Already on the way over the edge: nothing may throw him off again.
+            if(Move->GripWall.Mode==FClimbState::Pull)InputWindow=0.;
+            else if(Move->GripWall.Edge){InputWindow=0.;UpHold=.6;}
+            else if(Move->LeapUp())
+            {
+                InputWindow=0.;UpHold=.45;
+                if(Hunt->Klang)Hunt->Klang->Play(Move->Krallen?TEXT("Sichel_Hieb"):TEXT("Griff_Rinde"),Move->Krallen?.6:1.6,Move->Krallen?1.25:1.1);
+            }
+        }
+        else if(drop || (InputWindow>0. && !finishing))
         {
             UsedWall=LastNormal=Move->GripWall.Normal;
             Move->ExitWall(!drop);
@@ -364,7 +393,7 @@ void AGroveRunner::Tick(float DeltaSeconds)
     }
     const bool SlidePressed = PC->WasInputKeyJustPressed(EKeys::C);
     const bool HoldLow = !IgnoreLow && PC->IsInputKeyDown(EKeys::C);
-    const bool Stalk = PC->IsInputKeyDown(EKeys::LeftControl) && !HoldLow;
+    const bool Stalk = Stealth && !HoldLow;
     SlideGrace=SlideTime>0.?.16:SlideGrace-DeltaSeconds;
     SlideTime=FMath::Max(0.,SlideTime-DeltaSeconds);
     SlideBuffer = SlidePressed && !Move->Swinging() ? GroveMotion::SlideBufferSeconds : SlideBuffer - DeltaSeconds;
@@ -391,9 +420,9 @@ void AGroveRunner::Tick(float DeltaSeconds)
     Move->bOrientRotationToMovement=!Aiming;
     if(Aiming) SetActorRotation(FRotator(0,View.Yaw,0));
     Move->Sliding=SlideTime>0.;
-    Move->MaxWalkSpeedCrouched=Move->Sliding?float(SlideSpeed):Sneaking?float(Rules.Sneak):Move->MaxWalkSpeed;
-    // How far the hunter can be heard: barely while sneaking, a few metres walking, as before when running.
-    StepNoise=Speed<25.?0.:Sneaking?60.+.35*Speed:Speed<330.?420.:550.+.72*Speed;
+    Move->MaxWalkSpeedCrouched=Move->Sliding?float(SlideSpeed):Sneaking?float(Fast?Rules.SneakFast:Rules.Sneak):Move->MaxWalkSpeed;
+    // How far the hunter can be heard: barely while sneaking, a little more in a hurry, a few metres walking, as before when running.
+    StepNoise=Speed<25.?0.:Sneaking?60.+.35*Speed+.7*FMath::Max(0.,Speed-190.):Speed<330.?420.:550.+.72*Speed;
     if (InputWindow > 0.0 && !Move->Swinging())
     {
         if (Grounded && !IsCrouched())
@@ -556,7 +585,12 @@ void AGroveRunner::AfterMovement(float DeltaSeconds, FVector OldLocation, FVecto
         // The feet stay on the floor in every size. While sneaking the capsule is low but the body keeps its own crouch.
         const double tall=Held::Of(Hero).Groesse,half=GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
         Ashen.Base=Sneaking?-half:-108.-(tall-1.)*(108.-half);
-        GetMesh()->SetRelativeLocation(FVector(0,0,Ashen.Base));
+        // On a leaning face the body lies along the rock.
+        const auto& grip=Move->GripWall;
+        SlopePose=GroveMotion::Blend(SlopePose,Move->Krallen && Move->OnWall() && grip.Mode!=FClimbState::Pull?grip.Lean:0.,13.,DeltaSeconds);
+        const FQuat along=FRotator(-SlopePose,0,0).Quaternion();
+        const double closer=(half-GetCapsuleComponent()->GetScaledCapsuleRadius())*FMath::Abs(FMath::Sin(FMath::DegreesToRadians(SlopePose)));
+        GetMesh()->SetRelativeLocationAndRotation(along.RotateVector(FVector(closer,0,Ashen.Base)),along*Upright);
     }
     PoseRunner(DeltaSeconds);
 }
@@ -601,6 +635,8 @@ void AGroveRunner::Become(int32 who)
     Hero=who;
     if(skin && GetMesh()->GetSkeletalMeshAsset()!=skin)GetMesh()->SetSkeletalMeshAsset(skin);
     GetMesh()->SetRelativeScale3D(FVector(Held::Of(who).Groesse));
+    auto* motion=CastChecked<UGroveMovement>(GetCharacterMovement());
+    motion->Krallen=Held::Of(who).Krallen;motion->ClimbRate=Rules.ClimbSpeed*Held::Of(who).Klettern;
     Equip=Nock=Recoil=BowDraw=DrawPose=AimBlend=Spent=Slash=0.;Leaping=Aiming=ArrowArmed=PendingShot=false;Marked=INDEX_NONE;Chain=0;
 }
 
@@ -632,7 +668,7 @@ void AGroveRunner::UpdateBlades(APlayerController* PC,double RealDt,bool HandsBu
         if((focus || HoldTime>.17) && LeapRest<=0.)
         {
             // The leap. Without an animal in reach it is a long bound in the direction of view.
-            LeapGoal=FVector::ZeroVector;LeapTime=Stuck=0.;LeapRest=.55;
+            LeapGoal=FVector::ZeroVector;LeapTime=Stuck=0.;LeapRest=.55;Stealth=false;
             Slash=0.;RollTime=0.;
             if(Hunt)Hunt->Klang->Play(TEXT("Sichel_Sprung"),1.1,1.);
             if(Marked!=INDEX_NONE)Leaping=true;

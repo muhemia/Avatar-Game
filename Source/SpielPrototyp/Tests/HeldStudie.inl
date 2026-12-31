@@ -19,13 +19,13 @@ if(frame==1)
     lamp(V(190,150,170),20.f,FLinearColor(1.f,.84f,.70f));lamp(V(120,-210,90),11.f,FLinearColor(.62f,.76f,1.f));lamp(V(-200,60,160),14.f,FLinearColor(.4f,.72f,1.f));
 }
 struct FPart{const TCHAR* Name;int Long;};
-static const FPart parts[]={{TEXT("Stand"),130},{TEXT("Gehen"),150},{TEXT("Schleichen"),170},{TEXT("Rennen"),110},{TEXT("Zielen"),130},{TEXT("Hiebe"),120},{TEXT("Rutschen"),90},{TEXT("Sprung"),80}};
+static const FPart parts[]={{TEXT("Stand"),130},{TEXT("Gehen"),150},{TEXT("Schleichen"),170},{TEXT("Eile"),150},{TEXT("Rennen"),110},{TEXT("Zielen"),130},{TEXT("Hiebe"),120},{TEXT("Rutschen"),90},{TEXT("Sprung"),80}};
 const int t=frame-begin;
 const FString name=part<UE_ARRAY_COUNT(parts)?parts[part].Name:TEXT("Ende");
 auto down=[&](std::initializer_list<FKey> keys,bool on){for(const FKey& k:keys)key(k,on);};
 if(t==0)
 {
-    down({EKeys::W,EKeys::LeftShift,EKeys::LeftControl,EKeys::C,EKeys::SpaceBar,EKeys::LeftMouseButton,EKeys::RightMouseButton},false);
+    down({EKeys::W,EKeys::LeftShift,EKeys::LeftControl,EKeys::C,EKeys::SpaceBar,EKeys::LeftMouseButton,EKeys::RightMouseButton},false);runner->Stealth=false;
     runner->SetActorLocation(SpawnPoint+V(0,-4000,0));runner->GetCharacterMovement()->StopMovementImmediately();pc->SetControlRotation(FRotator(-4,0,0));runner->SetActorRotation(FRotator::ZeroRotator);
 }
 static FString picture;
@@ -59,6 +59,16 @@ if(name==TEXT("Schleichen"))
     if(t>95 && t<=135 && (t-95)%10==0)snap(TEXT(""));
     if(t==120)UE_LOG(LogTemp,Display,TEXT("HELD %d schleichen=%d v=%.0f laut=%.0f"),runner->Hero,int(runner->Sneaking),move->Velocity.Size2D(),runner->StepNoise);
     if(t==138)key(EKeys::RightMouseButton,true);if(t==160)snap(TEXT("z"));
+}
+if(name==TEXT("Eile"))
+{
+    // Stalking with Shift. The planted ball must not slide here either.
+    if(t==5)key(EKeys::LeftControl,true);if(t==8)key(EKeys::LeftControl,false);if(t==20)down({EKeys::W,EKeys::LeftShift},true);
+    if(t>80 && t<=136 && (t-80)%7==0)snap(TEXT(""));
+    static V last{};static double worst=0;const V ball=mesh->GetSocketLocation(TEXT("FootL"));const double ph=runner->Ashen.Phase;
+    if(t>80 && ph>.12 && ph<.40 && !last.IsZero())worst=FMath::Max(worst,V::Dist2D(ball,last));
+    last=ph>.10 && ph<.40?ball:V::ZeroVector;
+    if(t==145)UE_LOG(LogTemp,Display,TEXT("HELD %d eile=%d v=%.0f laut=%.0f fussversatz %.2f cm je Bild"),runner->Hero,int(runner->Sneaking),move->Velocity.Size2D(),runner->StepNoise,worst);
 }
 if(name==TEXT("Rennen")){from=V(0,470,20);if(t==5)down({EKeys::W,EKeys::LeftShift},true);if(t>75 && (t-75)%7==0 && t<=103)snap(TEXT(""));}
 if(name==TEXT("Zielen"))

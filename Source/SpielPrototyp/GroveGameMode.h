@@ -9,6 +9,7 @@
 namespace GroveArt { struct Mesh; }
 class UGroveKlang;
 class UGroveReise;
+class AGroveSpuer;
 class USoundWave;
 class UAudioComponent;
 class SWidget;
@@ -16,6 +17,7 @@ class UMaterialInterface;
 class UProceduralMeshComponent;
 class AGroveRunner;
 class AGroveTier;
+class AGlutmaehne;
 namespace FloorProbe { inline constexpr double Headroom=170.; inline constexpr double Sky=1.e9; }
 struct FWildState
 {
@@ -60,6 +62,8 @@ public:
     // Everything one hears, and the story around the hunts. Reise is empty outside the forest and in replays.
     UPROPERTY() TObjectPtr<UGroveKlang> Klang;
     UPROPERTY() TObjectPtr<UGroveReise> Reise;
+    // The hunter's sense on Z, see GroveSpuer.h.
+    UPROPERTY() TObjectPtr<AGroveSpuer> Spuer;
     bool Holding() const;
     void OpenTitle(APlayerController* Controller);
     void CloseMenu();
@@ -122,7 +126,10 @@ public:
     FVector ChestPosition() const;
     FVector BoarPosition() const {return Pig;}
     bool BoarVisible() const {return !Hog.Taken;}
-    bool Warning() const {return Charge==ECharge::Warn || (Charge==ECharge::Hook && Clock>.48);}
+    bool Warning() const {return Bedroht();}
+    // The savanna has a fast cat in the place of the boar, see GroveRaubtier.cpp.
+    bool Hetzer() const;
+    bool Bedroht() const;
     FVector Prey=FVector::ZeroVector;
     double Stamina=1., Blood=1., RunSpeed=0., Injury=0., Alert=0., Time=0., Down=0., NoticeTime=0.;
     int32 Shots=0,Hits=0;
@@ -139,6 +146,9 @@ public:
     double TrophyUntil=0;
     FVector LastRunner{};
     FVector AimPoint(int i) const {return i==0?ChestPosition():i==1?Pig+FVector(0,0,130):FlightPos;}
+    // The three hunts for the sense: is the animal still in the level, and its visible body.
+    bool Anwesend(int i) const {return !(i==0?Claimed:i==1?Hog.Taken:Bird.Taken);}
+    class UMeshComponent* Koerper(int i) const;
     bool Fallen(int i) const {return (i==0?Blood:i==1?Hog.Health:Bird.Health)<=0;}
     bool Recoverable(FVector At) const;
     void Follow(AGroveRunner* Runner,double Dt);
@@ -256,6 +266,11 @@ private:
     void FightKeiler(AGroveRunner* Player,double Dt);
     void FleeHog();
     void IdleHog(AGroveRunner* Player,double Dt);
+    void JageRaubtier(AGroveRunner* Player,double Dt);
+    void PoseRaubtier(double Dt);
+    UPROPERTY() TObjectPtr<AGlutmaehne> Katze;
+    FVector KatzeKopf=FVector(59,0,98),KatzeBrust=FVector(18,0,79);
+    double LungeYaw=0,LungePace=0,Lift=0;
     enum class ECharge {Guard,Warn,Rush,Rest,Retreat,Flank,Hook};
     double Side=1,LockTime=0;
     int Passes=0;

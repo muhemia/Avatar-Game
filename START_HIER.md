@@ -1,7 +1,5 @@
 # Mondhain · Leuchtwald
 
-> **Hinweis für dieses Repository:** Die fertige Mondhain.exe und einige Figurendateien liegen hier nicht bei. Welche und warum steht in der [README](README.md).
-
 > Arbeitskopie mit dem neuen Ashen. [Aktueller Stand, Videos und Prüfungen](Documentation/STAND.md)
 
 **Fertiges Spiel:** Im Ordner Windows/Mondhain die Datei **Mondhain.exe** doppelklicken. Aus dem Projekt heraus geht es auch: **[Start_Windows.cmd](Start_Windows.cmd)** öffnet das Hauptmenü. **Spiel beginnen** zeigt eine kurze Szene und führt dich dann Schritt für Schritt durch Laufen, Rutschen, Springen, Wandlauf, Liane, Klettern und Bogen. Danach warten Velis, Panzerkeiler und Türkisvogel. Gespeichert wird von selbst, **Weiterspielen** bringt dich zurück. Beim allerersten Start sind Bäume und Boden einige Minuten grau, bis die Shader fertig sind.
@@ -10,7 +8,7 @@ Esc öffnet die Pause. Dort kannst du den Einstieg überspringen, die Lautstärk
 
 **Drei Jäger:** **Spiel beginnen** oder **Jäger wählen** zeigt den Roten mit Bogen, den Gelben mit Speer und die Violette mit zwei Sicheln. Jeder hat eine eigene Reise mit eigenem Spielstand. Die Violette klickst du für einen Hieb kurz links. Hältst du links und lässt los, springt sie das markierte Tier an.
 
-**Bewegen:** Ohne Shift gehst du, mit Shift rennst du, mit Strg links schleichst du. C ist zum Rutschen.
+**Bewegen:** Ohne Shift gehst du, mit Shift rennst du, Strg links schaltet Schleichen an und aus, mit Shift schleichst du schneller. Z ist der Spürsinn: er markiert kurz alle Tiere im Umkreis. C ist zum Rutschen.
 
 **Erste Jagd:** Velis grast rechts vor dir am Bach. Mit rechts fokussieren, mit links spannen und loslassen. Danach flieht er auf einer großen Runde durchs Tal. Folge dem Blut und den goldenen Farnblättern oder nimm die Astwege darüber und schneide ihm den Weg ab. Neben dem gefallenen Tier E drücken.
 
@@ -47,4 +45,4 @@ Esc öffnet die Pause. Dort kannst du den Einstieg überspringen, die Lautstärk
 
 Bei einem gesperrten Build den Editor dieses Projekts schließen. Die Diagnose steht in Build-Windows.log. Der Starter verwendet UnrealEditor im Spielmodus und erfordert die lokale 5.9-Installation und C++-Build-Werkzeuge.
 
-[Ashen und aktuelle Prüfungen](Documentation/Ashen/README.md) · [Prüfbericht Phase 1](Documentation/Tests.md) · [Herkunft der Assets](Documentation/Assets.md) · Spezifikation (nicht in diesem Repository) · [Technische Regeln](AGENTS.md)
+[Ashen und aktuelle Prüfungen](Documentation/Ashen/README.md) · [Prüfbericht Phase 1](Documentation/Tests.md) · [Herkunft der Assets](Documentation/Assets.md) · [Spezifikation](../Spiel_v_alpha/Phase_0/START_HIER.md) · [Technische Regeln](AGENTS.md)

@@ -1,39 +1,41 @@
-# Wüste · Biom des gelben Ashen
+# Savanne · Rennstrecke des gelben Ashen
 
-Karte `/Game/Maps/Wueste`, Zweig `claude/wueste` ab Tag `mondhain-1.0`. Stand der Prüfungen siehe unten.
+Karte `/Game/Maps/Wueste` (im Spiel „Glutsenke“), Zweig `claude/wueste` ab Tag `mondhain-2.0`. Auftrag vom 31.12.2026: Die Stärke des Gelben ist sein Tempo, die Karte wird eine breite, von oben eher rechteckige Rennstrecke mit wenig Klettern, der Dornpanzer fällt weg.
 
-- **Gelände:** Talkessel von rund 340 × 270 m mit Dünen, Oase, Salzpfanne und Felswänden in drei Stufen.
-- **Wege:** Linie M über eine Aquädukt-Ruine, N und S über Felsbrücken, K als Hochweg. Lücken, Wandläufe und Rankenabstände sind die geprüften Maße des Leuchtwalds, siehe Tools/Wueste/Plan.py. An Bewegung und Physik wurde nichts geändert.
-- **Tiere:** Sahir (Fluchttier auf dem Skelett von Velis), Dornpanzer (Skelett des Panzerkeilers), Glutgeier (Skelett des Türkisvogels). Regeln, Trefferzonen und Verhalten kommen damit aus dem gemeinsamen Code.
-- **Deckung:** Dornbüsche und hohes Gras stehen als gemalte Pflanzen in der Karte.
-- **Klang:** eigene Kulisse Wuestenwind.
-
-## Änderungen an gemeinsamen Dateien
-- GroveHabitat.h: `Skins` (eigene Tiere des Bioms) und `Ambience` (Klangkulisse). Leer bleibt alles wie im Wald.
-- GroveGameMode.cpp: zwei Zeilen in InitGame, die beides übernehmen.
-- Tests/WaldLauf.inl: nimmt auf der Karte Wueste die Wege aus Wuestenroute.inl.
+- **Strecke:** Runde von 1,47 km, 84 m breit, von oben ein gerundetes Rechteck von rund 710 × 320 m zwischen Felswänden. In der Mitte eine Insel mit Oase, Akazien und zwei Pässen als Abkürzung. Vier Felsbögen, zwei Aquädukte, fünf niedrige Steinbögen zum Rutschen, sechs Mauern zum Springen. Um jedes Hindernis führt ein freier Weg herum.
+- **Gelber:** `Tempo` und `Antritt` in GroveHeld.h. 90 km/h ohne Bonus statt 69, auf jeder Karte. Rot und Violett sind unverändert.
+- **Glutmähne** (Gepard, Löwe, Feuervogel) steht auf dem Platz des Keilers, eingeschaltet durch `Raubtier` im Habitat. Verhalten in GroveRaubtier.cpp: wittert bis 60 m mit dem Wind, schleicht an, sprintet 104 km/h, springt, ist nach rund neun Sekunden außer Atem. In engen Haken ist sie langsamer. Ohne Panzer.
+- **Kronengnu** (Gnu, Kronenkranich): drei Herden, 29 Tiere, fliehen gemeinsam mit 81 km/h die Strecke entlang. `AKronengnu::Fluchtweg` in GroveWuestentiere.cpp.
+- **Sahir** läuft auf der Flucht die ganze Runde. **Glutgeier** rastet auf vier Nadeln der Insel. Dazu Sandläufer und Sandfüchse.
+- **Einstieg:** sechs kurze Aufgaben auf der Strecke statt acht mit Klettern. `Anzahl` und `Art` in GroveBiom.h, andere Karten bleiben gleich.
 
 ## Bauen
+Reihenfolge nach Änderungen am Lageplan: Plan.py, Formen.py und Gewaechs.py (Blender 5.3), `Texturen.py mask`, Streuung.py, Pruefe.py, Laufweg.py, Reise.py (schreibt die Zeile in GroveBiom.cpp), Bau.ps1, dann
 ```powershell
-.\Tools\Wueste\Sperre.ps1 '.\Tools\Wueste\Neu.ps1 -Tiere'
+.\Tools\Wueste\Sperre.ps1 '.\Tools\Wueste\Alles.ps1 -Wild -Klang'
 ```
-Reihenfolge nach Änderungen am Lageplan: Plan.py, Pruefe.py, Laufweg.py, Formen.py und Gewaechs.py (Blender 5.3), Texturen.py, Streuung.py, Editor-Build, Neu.ps1. **Neu.ps1 ersetzt die Karte.** Nach Handarbeit im Editor nur `-NurLicht`.
+`-Wild` und `-Klang` nur, wenn sich Tiere oder Stimmen geändert haben. **Die Karte wird dabei ersetzt.** Tiermodelle: Tools/Wueste/Tiere/Glutmaehne.py und Kronengnu.py. Prüfläufe: Tools/Wueste/Pruefen.ps1.
 
-## Stand 31.12.2026
-Zusammengeführt mit Figuren, Tierverhalten und Wald (a442f53). GroveBiom.h/.cpp ist die Tabelle je Karte und angeschlossen: Lektionen, Übungsblüte, Titelkamera, Tiernamen. Neues Biom: eine Zeile, dazu die Karte in GroveHeld.h und DefaultGame.ini. FlightHeight im Habitat muss über dem höchsten Weg liegen.
+## Stand 31.12.2026, abends: bereit zum Zusammenführen
+Enthält `spuersinn-v1`. Nach der Pause geändert: Hindernisse auf der Runde weiter verteilt, Sahir läuft um sie herum und ist mit 77 km/h (kurz nach einem Treffer 87) immer einzuholen, die Glutmähne geht nach einem Treffer sofort zum Angriff über und hält mehr aus.
 
-| Prüfung in der Wüste | Ergebnis |
-| --- | --- |
-| Wege M, K, N, S bei 30, 60, 120 Hz | 12 von 12 bestanden (60 Hz vor den letzten Codeänderungen) |
-| Jagd auf Sahir mit Speer, 30, 60, 120 Hz | bestanden |
-| Ganzer Ablauf mit dem gelben Ashen, 60 Hz | 4095 von 4095 |
-| Kartenwechsel Wald und Wüste, Tests/Wechsel.inl | bestanden |
-| Jagd auf den Dornpanzer mit Speer, mit der Aufprall-Korrektur | 30, 60, 120 Hz bestanden, 4 bis 8 Anstürme |
-| Jagd auf den Glutgeier mit Speer | 60 und 120 Hz bestanden. 30 Hz: erlegt und geborgen, 495 von 511, der Testjäger erreichte die Federspur nicht in der vorgesehenen Zeit |
-| Morgen, Abend, Nacht im Bild (6.2, 18.4, 22 Uhr) | geprüft, Nacht neu abgestimmt |
-| Bildzeit, 27 feste Ansichten, 1600 x 900 | Median 7 bis 10 ms, 95 % unter 12 ms |
+| Prüfung ohne Bild | 30 Hz | 60 Hz | 120 Hz |
+| --- | --- | --- | --- |
+| Savanne (Tempo, Herde, Witterung, Hetze) | 6 von 6 | 6 von 6 | 6 von 6 |
+| Weg M und ganze Runde R | bestanden | bestanden | bestanden |
+| Jagd auf Sahir | 511 | 511 | 511 |
+| Jagd auf die Glutmähne | 511 | 511 | 511 |
+| Jagd auf den Glutgeier | 495 | 495 | 495 |
+| Ganzer Einstieg und Ablauf (ReiseLauf) | 4095 | 4095 | 4095 |
 
-Wald auf diesem Stand, 60 Hz: ganzer Ablauf, Weg M und alle drei Jagden bestanden.
+495 heißt: auf der Nadel getroffen, erlegt und geborgen, aber der Testjäger hat den Schritt „Feder gefunden“ nicht geschafft. Tests/Gesamt.ps1 lässt das wie bisher gelten, Pruefen.ps1 meldet es als nicht bestanden.
 
-## Offen
-Menütest, Vergleichsserie auf den alten Karten und Windows-Version laufen einmal auf dem Gesamtstand.
+Bei 60 Hz außerdem bestanden: Kartenwechsel, Spürsinn in der Savanne (12 von 12), Schleichen (12 von 12) und im Wald Ablauf, Weg M und alle drei Jagden.
+
+**Offen:**
+- Bildzeit der fertigen Karte. Am Abend lief ein anderes Programm auf der Grafikkarte, die 30 Messungen (Median 13 bis 116 ms) sind ungültig. Vor dem dichteren Gras waren es 7 bis 9,4 ms in 9 Ansichten.
+- Berge, Menütest, alte Vergleichskarten und Windows-Version auf dem Gesamtstand.
+- Abend und Nacht sind auf der neuen Karte nicht angesehen, die Lichtwerte sind unverändert.
+- Von Hand gespielt hat die Karte noch niemand. Zu prüfen: Wirkt die Glutmähne fair, passen Lautstärke und Klang der neuen Stimmen?
+
+`Pruefen.ps1` mit `powershell -Command` aufrufen, `-File` übergibt die Liste bei `-Was` als ein Wort.

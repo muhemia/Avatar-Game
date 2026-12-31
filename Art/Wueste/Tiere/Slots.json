@@ -1,0 +1,95 @@
+{
+ "Glutmaehne": {
+  "skeleton": "own, see Joints.json (Velis names without veil_, hoof_/toe_ are the paws, tail_1..5)",
+  "S_Fell": {
+   "kind": "opaque",
+   "C": "T_Glut_C",
+   "N": "T_Glut_N",
+   "ORM": "T_Glut_ORM"
+  },
+  "S_Haar": {
+   "kind": "hair card, masked, two sided",
+   "M": "T_GlutHaar_M",
+   "channels": "R strand shade, G root to tip, B mask",
+   "vertex": "Farbe=hair colour"
+  },
+  "S_Feder": {
+   "kind": "masked, both sides are modelled, one sided",
+   "C": "T_GlutFeder_C",
+   "N": "T_GlutFeder_N",
+   "channels": "C.A mask",
+   "roughness": 0.6,
+   "vertex": "tint, multiply"
+  },
+  "S_Ohr": {
+   "kind": "opaque, thin",
+   "C": "T_GlutOhr_C",
+   "uv": "left half inside, right half back"
+  },
+  "S_Kralle": {
+   "kind": "opaque",
+   "vertex": "Farbe=colour",
+   "roughness": 0.35
+  },
+  "S_Auge": {
+   "kind": "eye, opaque",
+   "C": "T_GlutAuge_C",
+   "roughness": 0.05,
+   "emissive": [
+    1.0,
+    0.5,
+    0.1
+   ],
+   "note": "a faint glow at night suits it"
+  }
+ },
+ "Kronengnu": {
+  "skeleton": "Velis (43 bones)",
+  "B_Fell": {
+   "kind": "opaque",
+   "C": "T_Gnu_C",
+   "N": "T_Gnu_N",
+   "ORM": "T_Gnu_ORM"
+  },
+  "B_Huf": {
+   "kind": "opaque",
+   "colour": [
+    0.03,
+    0.024,
+    0.038
+   ],
+   "roughness": 0.45
+  },
+  "B_Horn": {
+   "kind": "opaque",
+   "C": "T_GnuHorn_C",
+   "N": "T_GnuHorn_N",
+   "roughness": 0.5,
+   "vertex": "multiply with texture, times about 1.7"
+  },
+  "B_Haar": {
+   "kind": "hair card, masked, two sided",
+   "M": "T_GnuHaar_M",
+   "channels": "R strand shade, G root to tip, B mask",
+   "vertex": "Farbe=root colour (sRGB, already final hair colour), UV=card sheet"
+  },
+  "B_Feder": {
+   "kind": "masked, both sides are modelled, one sided",
+   "C": "T_GnuFeder_C",
+   "N": "T_GnuFeder_N",
+   "channels": "C.A mask",
+   "roughness": 0.6,
+   "vertex": "tint, multiply"
+  },
+  "B_Auge": {
+   "kind": "eye, opaque",
+   "C": "T_GnuAuge_C",
+   "roughness": 0.05
+  },
+  "B_Ohr": {
+   "kind": "opaque, thin",
+   "C": "T_GnuOhr_C",
+   "uv": "left half inside, right half back"
+  }
+ }
+}

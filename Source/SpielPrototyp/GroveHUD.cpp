@@ -4,6 +4,7 @@
 #include "GroveArt.h"
 #include "GroveCourse.h"
 #include "GroveReise.h"
+#include "GroveSpuer.h"
 #include "GroveHeld.h"
 #include "GroveBiom.h"
 #include "CanvasItem.h"
@@ -81,7 +82,7 @@ void AGroveHUD::DrawHUD()
         if(story->Part==UGroveReise::EPart::Opening)
         {
             const TCHAR* big[]={biom.Auftakt,biom.Tier[0].Vorspann,biom.Tier[1].Vorspann,biom.Tier[2].Vorspann,h->Hero==Held::Violett?TEXT("Du bist Ashen, Jägerin von Mondhain."):TEXT("Du bist Ashen, Jäger von Mondhain.")};
-            const TCHAR* small[]={TEXT("Wer hier jagt, folgt der Spur bis zum Ende."),TEXT("Schnell wie das Wasser, und nie zweimal am selben Ort."),TEXT("Kein Pfeil durchdringt ihn, solange er steht."),TEXT("Wer rennt, sieht nur noch seine Federn."),TEXT("Drei Spuren warten. Lern zuerst den Weg.")};
+            const TCHAR* small[]={TEXT("Wer hier jagt, folgt der Spur bis zum Ende."),TEXT("Schnell wie das Wasser, und nie zweimal am selben Ort."),h->Hetzer()?TEXT("Lauf, bevor sie zum Sprung ansetzt."):TEXT("Kein Pfeil durchdringt ihn, solange er steht."),TEXT("Wer rennt, sieht nur noch seine Federn."),TEXT("Drei Spuren warten. Lern zuerst den Weg.")};
             DrawRect(C::Black,0,height-bar,w,bar);
             const int i=FMath::Clamp(story->Slide,0,4);
             const float a=shown(.35,i?5.4:6.4);
@@ -218,7 +219,43 @@ void AGroveHUD::DrawHUD()
             label(FString::Printf(TEXT("%s%.0f m%s"),angle<-55.?TEXT("‹  "):TEXT(""),to.Size()*.01,angle>55.?TEXT("  ›"):TEXT("")),at,54*k,.84f,pale,.5f);
         }
     }
-    label(TEXT("T   Werte     ·     H   Hilfe     ·     Esc   Pause"),w-34*k,33*k,.82f,pale,1);
+    label(h->Training?TEXT("T   Werte     ·     H   Hilfe     ·     Esc   Pause"):TEXT("Z   Spürsinn     ·     T   Werte     ·     H   Hilfe     ·     Esc   Pause"),w-34*k,33*k,.82f,pale,1);
+    if(const auto* sense=h->Spuer.Get())
+    {
+        // Marks of the sense. Names only for the nearest, animals out of view are pinned to the side they are on.
+        int named=0,side[2]={0,0};
+        TArray<FVector4f> taken;
+        // Dark below bright, so the marks also read on sand and snow.
+        auto mark=[&](float x0,float y0,float x1,float y1,C c,bool dark){DrawLine(x0,y0,x1,y1,dark?C(0,0,0,.6f*c.A):c,(dark?3.4f:2.f)*k);};
+        for(const auto& m:sense->Male)
+        {
+            const float a=float(m.Kraft);
+            if(a<=.01f)continue;
+            const C tint=(m.Tot?C(.62f,.66f,.7f):m.Gefahr?C(1.f,.36f,.2f):m.Beute!=INDEX_NONE?amber:blue).CopyWithNewOpacity(a);
+            const FString far=FString::Printf(TEXT("%.0f m"),V::Dist(m.Ort,here)*.01);
+            const V on=Project(m.Ort);
+            if(on.Z>0. && on.X>24*k && on.X<w-24*k && on.Y>70*k && on.Y<height-90*k)
+            {
+                const float r=(8.f+8.f*(1.f-a))*k,mid=on.X,high=on.Y;
+                for(bool dark:{true,false})for(int i:{-1,1})for(int j:{-1,1})mark(mid+i*r,high,mid,high+j*r,tint,dark);
+                const bool tell=named<5;named+=tell;
+                const FString text=tell?m.Name+TEXT("   ")+far:far;
+                const float size=tell?.8f:.7f,half=float(extent(text,type(size*FontScale)).X)*.5f+4*k;
+                float y=high-26*k;
+                // Animals side by side: the next name stands one line higher.
+                for(int again=0;again<6;++again)for(const auto& b:taken)if(FMath::Abs(mid-b.X)<half+b.Z && FMath::Abs(y-b.Y)<16*k)y=b.Y-17*k;
+                taken.Add(FVector4f(mid,y,half,0));
+                label(text,mid,y,size,pale.CopyWithNewOpacity(a),.5f);
+                continue;
+            }
+            const double turn=FRotator::NormalizeAxis((m.Ort-here).Rotation().Yaw-pc->GetControlRotation().Yaw);
+            const int s=turn>0.;
+            if(side[s]>=3)continue;
+            const float y=my-60*k+30*k*side[s]++,at=s?w-30*k:30*k;
+            for(bool dark:{true,false})for(int j:{-1,1})mark(at,y+j*7*k,at+(s?7:-7)*k,y,tint,dark);
+            label(m.Name+TEXT("   ")+far,at+(s?-9:9)*k,y-9*k,.76f,pale.CopyWithNewOpacity(a),s?1.f:0.f);
+        }
+    }
     if(GetWorld()->GetRealTimeSeconds()-runner->LastMouseChange<2.)
         label(FString::Printf(TEXT("Maus   %.2f×"),runner->LookScale),w-34*k,56*k,.84f,blue,1);
 
@@ -228,7 +265,7 @@ void AGroveHUD::DrawHUD()
     label(FString::Printf(TEXT("M   %s"),mode),37*k,height-36*k,.72f,pale);
     label(TEXT("km/h"),94*k,height-75*k,.74f,pale);
     DrawRect(panel,37*k,height-46*k,128*k,4*k);
-    DrawRect(amber,37*k,height-46*k,FMath::Min(1.,speed/GroveMotion::Sprint)*128*k,4*k);
+    DrawRect(amber,37*k,height-46*k,FMath::Min(1.,speed/move->Spitze)*128*k,4*k);
     if(story && story->SavedFlash>0. && !teaching)label(TEXT("Gespeichert"),w-34*k,56*k,.8f,blue.CopyWithNewOpacity(float(FMath::Min(1.,story->SavedFlash))),1);
     if(!h->Training)
     {
@@ -236,10 +273,10 @@ void AGroveHUD::DrawHUD()
     DrawRect(panel,w-172*k,height-46*k,138*k,4*k);
     DrawRect(blue,w-172*k,height-46*k,138*k*runner->Focus,4*k);
     }
-    const double extra=FMath::Max(0.,speed-GroveMotion::Sprint);
+    const double extra=FMath::Max(0.,speed-move->Spitze);
     if(extra>1.)
     {
-        DrawRect(blue,37*k,height-50*k,128*k*extra/(GroveMotion::Peak-GroveMotion::Sprint),4*k);
+        DrawRect(blue,37*k,height-50*k,128*k*FMath::Min(1.,extra/FMath::Max(100.,GroveMotion::Peak-move->Spitze)),4*k);
         label(FString::Printf(TEXT("ZONE   +%.1f"),extra*.036),36*k,height-109*k,.78f,blue);
     }
     if(h->Telemetry)
@@ -302,7 +339,7 @@ void AGroveHUD::DrawHUD()
         }
     }
     if(runner->Chain>1)label(FString::Printf(TEXT("%d Treffer in Folge"),runner->Chain),mx,my+92*k,.95f,amber,.5f);
-    if(runner->Sneaking && !runner->Aiming)label(TEXT("S C H L E I C H E N"),37*k,height-109*k,.71f,blue);
+    if(runner->Sneaking && !runner->Aiming)label(TEXT("S C H L E I C H E N     Shift  schneller     Strg  aufstehen"),37*k,height-109*k,.71f,blue);
     if(h->NoticeTime>0.) label(h->Notice,mx,my+65*k,.91f,amber,.5f);
 
     // Streaks accelerate towards the edge. Keep the centre and the aiming reticle clear.
@@ -329,7 +366,8 @@ void AGroveHUD::DrawHUD()
         label(FString::Printf(TEXT("×%d   KETTE"),runner->Rhythm.count),36*k,height-136*k,.81f,amber);
 
     if(teaching){}
-    else if(move->OnWall())hint(TEXT("WASD   Klettern    ·    W   Hochziehen    ·    Leertaste   Abstoß    ·    C   Loslassen"));
+    else if(move->OnWall() && move->Krallen)hint(TEXT("WASD   Klettern    ·    Shift   schneller    ·    Leertaste   Sprung nach oben    ·    C   Loslassen"));
+    else if(move->OnWall())hint(TEXT("WASD   Klettern    ·    Leertaste   Sprung nach oben    ·    S + Leertaste   Abstoß    ·    C   Loslassen"));
     else if(h->Training)
     {
         if(move->Swinging())hint(TEXT("Leertaste   Abstoß     ·     Q / C   Klettern     ·     E   Loslassen"));
@@ -395,14 +433,14 @@ void AGroveHUD::DrawHUD()
     if(h->Help)
     {
         const TCHAR* lines[]={TEXT("WASD    Laufen      ·      Shift    Sprint"), TEXT("Leertaste    Sprung, Salto, Wandkick"),
-            TEXT("C    Rutschen      ·      Strg    Schleichen"),TEXT("E    Greifen / fallen lassen / bergen"),
+            TEXT("C    Rutschen      ·      Strg    Schleichen an / aus"),TEXT("E    Greifen / fallen lassen / bergen"),
             TEXT("Q / C    Klettern      ·      W A S D    Schwung"),
             h->Training?TEXT("1 – 4    Tempo, Kurven, Sprünge"):TEXT("Maus rechts    Zeitlupe und Zielhilfe"),h->Training?TEXT("5 – 7    Wände      ·      8    Slide"):h->Hero==Held::Violett?TEXT("Maus links    Hieb  /  halten: Sprung"):TEXT("Maus links    Spannen / loslassen"),
             h->Training?TEXT("9    Landen      ·      0    Lianen"):TEXT("1 – 4    Farben des Jägers"),TEXT("Pfeil hoch / runter    Maus"),
             h->Training?TEXT("Z / X    Kombi / Frei    ·    G / B    Tour / Baum"):TEXT("F    Neu mit fliehendem Hirsch"),TEXT("M    Momentum wechseln"),
             TEXT("W + Shift    Wandlauf im Sprung"),TEXT("Q    Klettern / Kante greifen"),
-            TEXT("R    Neu starten      ·      H    Schließen")};
-        DrawRect(panel,w-387*k,102*k,362*k,487*k);
+            TEXT("Z    Spürsinn, zeigt Tiere"),TEXT("R    Neu starten      ·      H    Schließen")};
+        DrawRect(panel,w-387*k,102*k,362*k,516*k);
         label(TEXT("S T E U E R U N G"),w-365*k,120*k,.9f,amber);
         int i=0;
         for(auto line:lines)label(line,w-365*k,(164+29*i++)*k,.86f,pale);

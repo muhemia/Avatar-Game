@@ -5,6 +5,6 @@ Set-Location (Resolve-Path "$PSScriptRoot/../..").Path; $lock=Join-Path (Split-P
 while(!$mein){
     $v=Join-Path (Split-Path (Get-Location) -Parent) '.unreal-vorrang'; $vorrang=(Test-Path $v) -and !(Test-Path (Join-Path $v 'Mondhain_V1_Wueste'))   # another thread goes first, unless a file in it names this folder
     if(!$vorrang -and !(Get-Process UnrealEditor,UnrealEditor-Cmd,Mondhain_V1 -ErrorAction SilentlyContinue)){ try{ New-Item -ItemType Directory $lock -ErrorAction Stop | Out-Null; $mein=$true; 'wueste' | Set-Content (Join-Path $lock 'wer.txt') }catch{} }
-    if(!$mein){ if((Get-Date) -gt $ende){ 'BELEGT'; exit 3 }; Start-Sleep -Seconds 3 }
+    if(!$mein){ if((Get-Date) -gt $ende){ 'BELEGT'; exit 3 }; Start-Sleep -Milliseconds 400 }
 }
 $t=Get-Date; try{ Invoke-Expression $Befehl }finally{ Remove-Item $lock -Recurse -Force; 'Dauer {0:N0} s' -f ((Get-Date)-$t).TotalSeconds }

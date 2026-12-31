@@ -32,6 +32,9 @@ ASandlaeufer::ASandlaeufer()
 
 Zum Einrichten: Climb erlaubt steilere Hänge (Berge etwa 1,5). Deckung geben Instanzen, deren Mesh mit fern, nettle, Busch oder Gras beginnt. FPresence::Light verändert die Sichtweite nach Tageszeit, wird aber noch nicht gesetzt.
 
+## Spürsinn
+GroveSpuer.h findet jedes AGroveTier und lässt alle seine Körper leuchten, dafür ist nichts einzutragen. Angezeigt wird `Anzeige()`. Raubtiere überschreiben `Gefahr()` mit true, dann sind sie rot markiert.
+
 ## Anschluss an die Figur
 FPresence::Read in GroveSinne.cpp ist die einzige Stelle, die Ashen fragt (Sneaking über die geduckte Haltung, StepNoise). Pfeil, Speer und Sicheln treffen jedes AGroveTier, auch der Sichelsprung kann es anvisieren. Gefallene Tiere lassen sich mit E bergen. Bilanz, Fährte und Jagdbuch gibt es bisher nur für die drei Haupttiere.
 

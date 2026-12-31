@@ -28,6 +28,10 @@ const Target Tusker[]={
     {{103,0,0},{47,40,44},Zone::Head},{{42,0,82},{52,55,61},Zone::Chest},
     {{-38,0,81},{65,48,54},Zone::Flank},
     {{14,0,131},{89,49,22},Zone::Plate}};
+// The cat of the savanna, centres of head and chest come from its bones. Scale of the skeleton.
+const Target Raubkatze[]={
+    {{59,0,98},{19,13,14},Zone::Head},{{18,0,79},{27,17,21},Zone::Chest},
+    {{-20,0,80},{30,15,17},Zone::Flank}};
 const Target Raptor[]={
     {{24,0,9},{15,13,13},Zone::Head},{{0,0,0},{26,15,16},Zone::Chest},
     {{-8,0,14},{23,132,13},Zone::Leg}};
@@ -130,7 +134,7 @@ void AGroveGameMode::StepArrows(AGroveRunner* runner,double dt)
                     for(int i=0;i<9;++i)
                     {
                         V p=i<4?Mix(body.Feet[j],body.Knees[j],i*.25):Mix(body.Knees[j],body.Hips[j],(i-4)*.25);
-                        chain[i]={p,V(id?12.+i:8.+i*.65),i<2?Zone::Hoof:Zone::Leg};
+                        chain[i]={p,V(id?Hetzer()?6.+i*.5:12.+i:8.+i*.65),i<2?Zone::Hoof:Zone::Leg};
                     }
                     Zone z=Intersect(poses[id],a,b,nearest,V::ZeroVector,V::ZeroVector,chain);
                     if(z!=Zone::Miss){zone=z;arrow.Animal=id;limb=j;}
@@ -139,7 +143,7 @@ void AGroveGameMode::StepArrows(AGroveRunner* runner,double dt)
             const double dip=Charge==ECharge::Warn?23.:Charge==ECharge::Rush?15.:Charge==ECharge::Rest?10.:0.;
             if(Hog.Health>0)
             {
-                Zone z=Intersect(poses[1],a,b,nearest,V(103,0,84-dip),Tusker[1].p,Tusker);
+                Zone z=Hetzer()?Intersect(poses[1],a,b,nearest,KatzeKopf,KatzeBrust,Raubkatze):Intersect(poses[1],a,b,nearest,V(103,0,84-dip),Tusker[1].p,Tusker);
                 if(z!=Zone::Miss){zone=z;arrow.Animal=1;}
             }
             if(Bird.Health>0)
@@ -199,7 +203,12 @@ void AGroveGameMode::StepArrows(AGroveRunner* runner,double dt)
                     animal.Fatigue+=.21*power;Notice=TEXT("Lunge   ·   Atem wird schwer");
                 }
                 else {damage=1.12;flow=.055;Notice=TEXT("Kopftreffer");}
-                if(arrow.Animal==1 && power>=.32 && Dazed && zone!=Zone::Head && zone!=Zone::Plate)
+                if(arrow.Animal==1 && Hetzer())
+                {
+                    // No armour. A cat that has to catch its breath cannot flinch away.
+                    if(Winded && power>=.32){damage*=1.3;Notice+=TEXT("   ·   voller Treffer");}
+                }
+                else if(arrow.Animal==1 && power>=.32 && Dazed && zone!=Zone::Head && zone!=Zone::Plate)
                 {
                     // Plates spread after the crash: the body behind them takes the full hit.
                     Notice+=TEXT("   ·   Panzer offen");

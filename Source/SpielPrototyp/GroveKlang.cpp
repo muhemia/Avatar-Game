@@ -27,7 +27,8 @@ UGroveKlang::UGroveKlang()
         {TEXT("Vogel_Ruf"),3},{TEXT("Vogel_Schrei"),2},{TEXT("Vogel_Schmerz"),1},{TEXT("Vogel_Ende"),1},{TEXT("Fluegel"),3},{TEXT("Ui_Wahl"),1},{TEXT("Ui_Klick"),1},
         {TEXT("Murmel_Pfiff"),2},{TEXT("Musik_Thema"),1},{TEXT("Musik_Wald1"),1},{TEXT("Musik_Wald2"),1},{TEXT("Musik_Jagd_Puls"),1},{TEXT("Musik_Jagd_Trommel"),1},{TEXT("Musik_Finale"),1},
         {TEXT("Zeichen_Bergung"),1},{TEXT("Zeichen_Verloren"),1},{TEXT("Zeichen_Schritt"),1},{TEXT("Zeichen_Jagd"),1},
-        {TEXT("Speer_Wurf"),2},{TEXT("Sichel_Hieb"),3},{TEXT("Sichel_Treffer"),2},{TEXT("Sichel_Sprung"),1}};
+        {TEXT("Speer_Wurf"),2},{TEXT("Sichel_Hieb"),3},{TEXT("Sichel_Treffer"),2},{TEXT("Sichel_Sprung"),1},{TEXT("Spuersinn"),1},
+        {TEXT("Katze_Bruellen"),2},{TEXT("Katze_Knurren"),3},{TEXT("Katze_Schmerz"),2},{TEXT("Katze_Ende"),1},{TEXT("Katze_Keuchen"),2},{TEXT("Gnu_Ruf"),3}};
     for(const auto& e:Entries)
     {
         auto& bank=Banks.Add(e.Name);
@@ -150,13 +151,14 @@ void UGroveKlang::Call(int animal,bool hurt)
     if(hurt)
     {
         PlayAt(TEXT("Treffer_Tier"),animal==0?g->ChestPosition():animal==1?g->Pig:g->FlightPos,1.,1.,Fx,9000);
-        const TCHAR* names[]={TEXT("Velis_Schmerz"),TEXT("Keiler_Schmerz"),TEXT("Vogel_Schmerz")};
+        const TCHAR* names[]={TEXT("Velis_Schmerz"),g->Hetzer()?TEXT("Katze_Schmerz"):TEXT("Keiler_Schmerz"),TEXT("Vogel_Schmerz")};
         PlayAt(names[animal],g->AimPoint(animal),1.,1.,Forest,15000);
         return;
     }
     if(animal==1)
     {
-        if(g->Dazed){PlayAt(TEXT("Keiler_Aufprall"),g->Pig+FVector(0,0,90),1.,1.,Fx,15000);PlayAt(TEXT("Keiler_Schmerz"),g->Pig+FVector(0,0,90),.6,.86,Forest,9000);}
+        if(g->Hetzer())PlayAt(TEXT("Katze_Bruellen"),g->Pig+FVector(0,0,120),1.,1.,Forest,15000);
+        else if(g->Dazed){PlayAt(TEXT("Keiler_Aufprall"),g->Pig+FVector(0,0,90),1.,1.,Fx,15000);PlayAt(TEXT("Keiler_Schmerz"),g->Pig+FVector(0,0,90),.6,.86,Forest,9000);}
         else PlayAt(TEXT("Keiler_Drohen"),g->Pig+FVector(0,0,120),1.,1.,Forest,9000);
     }
     else if(animal==2)PlayAt(TEXT("Vogel_Ruf"),g->FlightPos,.95,1.,Forest,15000);
@@ -206,7 +208,7 @@ void UGroveKlang::Update(AGroveRunner* runner,double dt)
     for(double* next:{&NextBugle,&NextGraze,&NextGrunt,&NextScream})if(*next>time+80.)*next=time+Dice.FRandRange(4.f,14.f);
     const double far0=FVector::Dist(here,g->Prey),far1=FVector::Dist(here,g->Pig),far2=FVector::Dist(here,g->FlightPos);
     const double health[]={g->Blood,g->Hog.Health,g->Bird.Health};
-    const TCHAR* ends[]={TEXT("Velis_Ende"),TEXT("Keiler_Ende"),TEXT("Vogel_Ende")};
+    const TCHAR* ends[]={TEXT("Velis_Ende"),g->Hetzer()?TEXT("Katze_Ende"):TEXT("Keiler_Ende"),TEXT("Vogel_Ende")};
     for(int i=0;i<3;++i)
     {
         const bool dead=health[i]<=0.;
@@ -235,9 +237,9 @@ void UGroveKlang::Update(AGroveRunner* runner,double dt)
     if(g->Hog.Health>0.)
     {
         const int paws=FMath::FloorToInt(g->HogStep/(UE_PI*.5));
-        if(paws!=PawLast && g->HogSpeed>90. && far1<6500.)PlayAt(TEXT("Keiler_Tritt"),g->Pig,g->HogSpeed>600.?1.1:.45,g->HogSpeed>600.?1.:1.12,Forest,5200);
+        if(paws!=PawLast && g->HogSpeed>90. && far1<6500.)PlayAt(TEXT("Keiler_Tritt"),g->Pig,(g->HogSpeed>600.?1.1:.45)*(g->Hetzer()?.6:1.),(g->HogSpeed>600.?1.:1.12)*(g->Hetzer()?1.35:1.),Forest,5200);
         PawLast=paws;
-        if(time>NextGrunt){if(far1<5200. && g->Hog.Alarm<=0.)PlayAt(TEXT("Keiler_Grunzen"),g->Pig+FVector(0,0,90),.9,1.,Forest,5200);NextGrunt=time+Dice.FRandRange(3.5f,9.f);}
+        if(time>NextGrunt){const bool tired=g->Hetzer() && g->Winded;if(far1<5200. && (tired || g->Hog.Alarm<=0.))PlayAt(tired?TEXT("Katze_Keuchen"):g->Hetzer()?TEXT("Katze_Knurren"):TEXT("Keiler_Grunzen"),g->Pig+FVector(0,0,90),.9,1.,Forest,5200);NextGrunt=time+(tired?1.6:Dice.FRandRange(3.5f,9.f));}
     }
     if(g->Bird.Health>0.)
     {

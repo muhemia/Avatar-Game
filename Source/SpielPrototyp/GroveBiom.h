@@ -7,7 +7,8 @@ namespace Biom
 {
 inline constexpr int32 Schritte=8;
 // Stand: where the hunter returns to after a fall, floor height. Goal: marker for the eye.
-struct FLektion {const TCHAR* Key;const TCHAR* Text;const TCHAR* More;const TCHAR* Praise;FVector Stand;double Yaw;FVector Goal;};
+// Art: what the lesson asks for, see UGroveReise::Teach. -1: the one with the number of its place.
+struct FLektion {const TCHAR* Key;const TCHAR* Text;const TCHAR* More;const TCHAR* Praise;FVector Stand;double Yaw;FVector Goal;int32 Art=-1;};
 struct FFahrt {FVector From,To;FRotator A,B;double Lens,Time;};
 struct FTierText
 {
@@ -43,8 +44,10 @@ struct FBiom
     // For a first path that bends or climbs: its points at the distances of Stationen, z is the height of the trail below.
     // Empty: a straight line along Wegrichtung at height 0.
     FVector Kurve[8]={};
+    int32 Anzahl=Schritte;  // lessons used, the last one is always the blossom
 };
 const FBiom& Of(const UWorld* World);
+const FBiom& Von(const FString& Map);
 // How far the hunter has come along the first path, and the height of the trail there.
 void Fortschritt(const FBiom& Biom,const FVector& At,double& Way,double& Ground);
 }

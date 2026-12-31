@@ -1,28 +1,31 @@
 # name x y z yaw pitch fov · g = above the floor · spiel = the normal game camera at the start
 Spiel spiel
-Start -11500 -2300 g330 14 -3 88
-Uebersicht -11500 -5200 2600 26 -16 90
-Aquaedukt -4200 -3100 g200 62 6 88
-Wand -5000 -1250 560 8 -2 85
-Liane -2300 -950 640 5 10 88
-Turm 700 900 g300 -38 14 85
-Viadukt 4600 -5200 g320 168 10 88
-Oase -5900 2500 g230 24 -3 88
-OaseOben -700 6400 1500 224 -26 88
-Bogen -7300 6500 g220 132 8 85
-Bruecke 5000 5600 1650 -112 -10 88
-Nord 4700 8900 700 176 -6 88
-Sued -8800 -5600 800 -20 -10 88
-Salz 6700 -8300 g260 -38 -8 85
-Duene 9000 1500 g400 10 -4 88
-Boden -9300 -2600 g90 20 -14 75
-Busch -8000 5600 g140 40 -4 80
-Herde 400 2900 g220 60 -4 75
-Herde2 -9600 4300 g240 55 -6 80
-Fuchs -4500 -2250 g110 -42 -8 60
+Oben 0 0 52000 90 -89 82
+Schraeg -44000 -24000 16000 32 -24 90
+Start -23500 -10900 g260 4 -3 88
+Tor -16600 -10900 g190 6 -2 88
+Aquaedukt -12700 -10300 g180 0 3 88
+Bluete -3000 -9600 g230 52 -4 80
+Gerade 3500 -11800 g220 3 -2 88
+KurveOst 22500 -9800 g320 30 -4 90
+Lager 26300 -1500 g240 152 -2 85
+NordOst 31800 4200 g260 118 -3 88
+Nord 6000 12400 g260 196 -3 88
+AquaeduktNord 12500 9300 g200 170 3 88
+KurveWest -24500 9000 g350 208 -5 90
+Pass -14500 4600 g230 -92 -3 88
+Oase -7600 -2300 g230 38 -3 88
+OaseOben -9500 4200 1900 -36 -20 88
+Insel 16500 -1500 g260 170 -2 88
+Boden -20300 -10800 g90 8 -10 75
+Gras -20500 -5700 g140 -30 -3 80
+Gnu1 herde Suedherde 520 -420 120
+Gnu2 herde Suedherde 260 330 60
+Gnu3 herde Nordherde -900 900 500
+Laeufer herde Laeufer_West 600 -500 160
 Sahir1 velis 60 -520 40
 Sahir2 velis 420 -300 60
-Panzer1 keiler 420 -480 70
-Panzer2 keiler 300 620 90
+Katze1 keiler 430 -470 60
+Katze2 keiler 300 420 30
+Katze3 keiler 40 -620 40
 Geier1 vogel 150 -330 -40
-Geier2 vogel 260 -200 60

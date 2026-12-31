@@ -188,6 +188,12 @@ def a(i,k):
 @job(('Sichel_Sprung',1))
 def a(i,k):
     n=n_(.8); return save(k,fade(zug(n,540,240,1500,.20,.15,.5)*1.4+zug(n,541,900,2900,.24,.10)*.4+padded(noise(n,542)*env(n,.004,.03),bp(50,200))*1.8,.004,.12),-19)
+# ------------------------------------------------------------------ the hunter's sense: a low heart beat, a wave running outwards, a high shimmer
+@job(('Spuersinn',1))
+def a(i,k):
+    n=n_(1.7); t=np.arange(n)/SR; y=np.sin(TAU*np.cumsum(46+44*np.exp(-t/.05))/SR)*np.exp(-t/.20)*smooth(0,.006,t)*1.1
+    y+=stft(noise(n,551),lambda f,s:np.exp(-((np.log(f)-np.log(300+2300*min(1,max(0,s)/1.0)))/.42)**2))*smooth(0,.12,t)*np.exp(-t/.42)*.9
+    y+=modal(n,[(587.3,.55,.10),(880,.7,.12),(1318.5,.6,.07),(1760,.45,.05)],55)*smooth(.03,.22,t); return save(k,reverb(fade(y,.004,.2),room(2.2,552),.35),-23)
 # ------------------------------------------------------------------ interface
 @job(('Ui_Wahl',1))
 def a(i,k): return save(k,tine(587.3,.25,1)*env(n_(.25),.001,.06),-30)

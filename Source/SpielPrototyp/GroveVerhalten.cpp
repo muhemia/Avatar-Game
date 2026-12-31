@@ -141,15 +141,17 @@ void AGroveGameMode::IdleVelis(AGroveRunner* player,double dt)
 bool AGroveGameMode::StepHog(AGroveRunner* player,double want,double turn,double pace,double push,double dt,bool blind)
 {
     const FCollisionQueryParams query(SCENE_QUERY_STAT(Boar),false,player);
+    // The cat clears the low walls of the race track, the boar goes round them.
+    const double chest=Hetzer()?205.:120.;
     const auto body=FCollisionShape::MakeSphere(75.f);
     auto open=[&](double yaw,double far)
     {
         V p=Pig+FRotator(0,yaw,0).Vector()*far;p.Z=GroundZ(p);
-        return !GetWorld()->SweepTestByChannel(Pig+Up*120,p+Up*120,FQuat::Identity,ECC_Visibility,body,query);
+        return !GetWorld()->SweepTestByChannel(Pig+Up*chest,p+Up*chest,FQuat::Identity,ECC_Visibility,body,query);
     };
     if(!blind && pace>1.)
     {
-        const double far=FMath::Clamp(HogPace*.45,150.,380.);
+        const double far=FMath::Clamp(HogPace*.45,150.,Hetzer()?1050.:380.);
         if(!open(want,far))for(double a:{28.,-28.,56.,-56.,88.,-88.,125.,-125.})if(open(want+Side*a,far)){want+=Side*a;turn=FMath::Max(turn,260.);break;}
     }
     Yaw=FRotator::NormalizeAxis(FMath::FixedTurn(Yaw,want,dt*turn));
@@ -158,7 +160,7 @@ bool AGroveGameMode::StepHog(AGroveRunner* player,double want,double turn,double
     if(HogPace<1.)return false;
     V next=Pig+FRotator(0,Yaw,0).Vector()*HogPace*dt;next.Z=GroundZ(next);
     FHitResult wedge;
-    if(GetWorld()->SweepSingleByChannel(wedge,Pig+Up*120,Pig+Up*121,FQuat::Identity,ECC_Visibility,body,query) && wedge.bStartPenetrating)
+    if(GetWorld()->SweepSingleByChannel(wedge,Pig+Up*chest,Pig+Up*(chest+1.),FQuat::Identity,ECC_Visibility,body,query) && wedge.bStartPenetrating)
     {
         // Pressed against wood: every sweep from here would count as blocked, so step out of it first.
         Pig+=wedge.Normal.GetSafeNormal2D(1.e-4,-FRotator(0,Yaw,0).Vector())*FMath::Max(4.,double(wedge.PenetrationDepth)+2.);
@@ -166,14 +168,14 @@ bool AGroveGameMode::StepHog(AGroveRunner* player,double want,double turn,double
         // Short steps at high frame rates end up here instead of in the sweep below. Head-on it is the same impact.
         return blind && wedge.Normal.Dot(FRotator(0,Yaw,0).Vector())<-.35;
     }
-    if(GetWorld()->SweepTestByChannel(Pig+Up*120,next+Up*120,FQuat::Identity,ECC_Visibility,body,query))
+    if(GetWorld()->SweepTestByChannel(Pig+Up*chest,next+Up*chest,FQuat::Identity,ECC_Visibility,body,query))
     {
         if(blind)return true;
         // Brushed a trunk: slide past it.
         for(double a:{45.,-45.,90.,-90.,135.,-135.})
         {
             V p=Pig+FRotator(0,Yaw+Side*a,0).Vector()*FMath::Min(HogPace,260.)*dt;p.Z=GroundZ(p);
-            if(!GetWorld()->SweepTestByChannel(Pig+Up*120,p+Up*120,FQuat::Identity,ECC_Visibility,body,query)){Pig=p;Yaw+=Side*a*FMath::Min(1.,dt*6.);HogPace=FMath::Min(HogPace,320.);return false;}
+            if(!GetWorld()->SweepTestByChannel(Pig+Up*chest,p+Up*chest,FQuat::Identity,ECC_Visibility,body,query)){Pig=p;Yaw+=Side*a*FMath::Min(1.,dt*6.);HogPace=FMath::Min(HogPace,320.);return false;}
         }
         HogPace=0.;Yaw+=Side*140.*dt;
         return true;

@@ -24,6 +24,10 @@ struct FHeld
     double Wucht,Blut;      // damage and bleeding compared with the bow
     const TCHAR* Schuss;    // word for the count: Schüsse, Würfe, Angriffe
     const TCHAR* Zielhilfe; // hint while aiming
+    double Klettern=1.;     // climbing speed compared with the habitat
+    bool Krallen=false;     // climbs every face too steep to walk on, without a key, and leaps upwards on it
+    // Strength of his own: factor on the sprint, and extra push above jogging speed in cm/s2 until he has reached it.
+    double Tempo=1.,Antritt=0.;
 };
 inline const FHeld& Of(int32 I)
 {
@@ -32,10 +36,10 @@ inline const FHeld& Of(int32 I)
     static const FHeld All[]={
         {TEXT("Rot"),TEXT("Der Rote Ashen"),TEXT("Bogenjäger"),TEXT("Lautlos auf weite Entfernung.\nVoll gespannt trifft sein Pfeil am härtesten."),TEXT(""),Wald,
             EWaffe::Bogen,1.,2.75,2.6,1.02,.33,4900.,0.,0.,1.,1.,TEXT("Schüsse"),TEXT("Linke Maustaste spannen und loslassen")},
-        {TEXT("Gelb"),TEXT("Der Gelbe Ashen"),TEXT("Speerwerfer"),TEXT("Groß und kräftig. Wirft schnell hintereinander,\nder Speer fliegt langsamer und fällt früher."),TEXT("_Gelb"),Wueste,
-            EWaffe::Speer,1.08,6.,7.,2.7,.30,4200.,9600.,7600.,1.12,1.25,TEXT("Würfe"),TEXT("Linke Maustaste ausholen und loslassen")},
-        {TEXT("Violett"),TEXT("Die Violette Ashen"),TEXT("Sichelkämpferin"),TEXT("Springt das Tier aus der Ferne an.\nJeder Treffer federt sie zurück in den nächsten Sprung."),TEXT("_Violett"),TEXT("/Game/Maps/Violettgrat"),
-            EWaffe::Sicheln,.94,6.,7.,2.9,.30,0.,0.,0.,1.,2.7,TEXT("Angriffe"),TEXT("Linke Maustaste halten, Tier anvisieren, loslassen zum Sichelsprung")}};
+        {TEXT("Gelb"),TEXT("Der Gelbe Ashen"),TEXT("Schnellster Läufer"),TEXT("Rennt dauerhaft 90 km/h, schneller als jeder andere.\nSein Speer trifft hart, fällt aber früher."),TEXT("_Gelb"),Wueste,
+            EWaffe::Speer,1.08,6.,7.,2.7,.30,4200.,9600.,7600.,1.12,1.25,TEXT("Würfe"),TEXT("Linke Maustaste ausholen und loslassen"),1.,false,1.3,640.},
+        {TEXT("Violett"),TEXT("Die Violette Ashen"),TEXT("Sichelkämpferin"),TEXT("Klettert mit den Sicheln jede Felswand hinauf.\nSpringt das Tier aus der Ferne an."),TEXT("_Violett"),TEXT("/Game/Maps/Violettgrat"),
+            EWaffe::Sicheln,.94,6.,7.,2.9,.30,0.,0.,0.,1.,2.7,TEXT("Angriffe"),TEXT("Linke Maustaste halten, Tier anvisieren, loslassen zum Sichelsprung"),1.5,true}};
     return All[FMath::Clamp(I,0,Zahl-1)];
 }
 }

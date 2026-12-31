@@ -43,11 +43,13 @@ Du läufst über Riesenäste, rutschst unter Wurzelbögen durch, schwingst an Li
 | <img src="Documentation/Bilder/Velis.jpg" alt="Velis" width="270"> | <img src="Documentation/Bilder/Panzerkeiler.jpg" alt="Panzerkeiler" width="270"> | <img src="Documentation/Bilder/Tuerkisvogel.jpg" alt="Türkisvogel" width="270"> |
 
 ### Glutsenke
-<img src="Documentation/Bilder/Glutsenke.jpg" alt="Lauf durch die Wüste" width="100%">
+Die Savanne des Gelben ist eine Rennstrecke von rund 1,5 Kilometern zwischen Felswänden.
 
-| Sahir | Dornpanzer | Glutgeier |
-|:---:|:---:|:---:|
-| <img src="Documentation/Bilder/Sahir.jpg" alt="Sahir" width="270"> | <img src="Documentation/Bilder/Dornpanzer.jpg" alt="Dornpanzer" width="270"> | <img src="Documentation/Bilder/Glutgeier.jpg" alt="Glutgeier" width="270"> |
+<img src="Documentation/Bilder/Savanne.jpg" alt="Felsbogen und Aquädukt in der Savanne" width="100%">
+
+| Sahir | Glutmähne | Glutgeier | Kronengnu |
+|:---:|:---:|:---:|:---:|
+| <img src="Documentation/Bilder/Sahir.jpg" alt="Sahir" width="270"> | <img src="Documentation/Bilder/Glutmaehne.jpg" alt="Glutmähne" width="270"> | <img src="Documentation/Bilder/Glutgeier.jpg" alt="Glutgeier" width="270"> | <img src="Documentation/Bilder/Kronengnu.jpg" alt="Kronengnu" width="270"> |
 
 ### Violettgrat
 <img src="Documentation/Bilder/Violettgrat.jpg" alt="Lauf durch die Berge" width="100%">
@@ -61,6 +63,8 @@ Du läufst über Riesenäste, rutschst unter Wurzelbögen durch, schwingst an Li
 - **Bewegung:** Rennen, Rutschen, Wandlauf, Klettern, Lianen, Doppelsprung und Schleichen
 - **Drei Kampfstile:** Bogen mit Zeitlupe, Speerwurf und ein Sichelsprung direkt auf das Ziel
 - **Tiere mit Sinnen:** Wind, Deckung und Schrittlärm entscheiden, ob sie dich bemerken
+- **Klettern:** Die Violette steigt mit ihren Sicheln jede Felswand hinauf
+- **Spürsinn:** Ein Puls markiert kurz alle Tiere im Umkreis
 - **Spuren lesen:** Fährten und goldene Farnblätter führen dich zum verletzten Tier
 - **Tag und Nacht:** Ein Tag dauert 24 Minuten
 - **Eigener Klang:** Geräusche und Musik sind mit Python berechnet, ohne Samples
@@ -72,11 +76,13 @@ Du läufst über Riesenäste, rutschst unter Wurzelbögen durch, schwingst an Li
 
 | Taste | Aktion |
 |---|---|
-| W A S D, Shift, Strg links | Gehen, rennen, schleichen |
-| Leertaste | Springen, in der Luft noch einmal |
+| W A S D, Shift | Gehen, rennen |
+| Strg links | Schleichen an und aus, mit Shift schneller |
+| Leertaste | Springen, in der Luft noch einmal, beim Klettern nach oben (mit S von der Wand weg) |
 | C / Q / E | Rutschen / klettern / Liane greifen und Tier bergen |
 | Maus rechts | Zielen in Zeitlupe |
 | Maus links | Waffe spannen und loslassen, mit Sicheln klicken für einen Hieb |
+| Z | Spürsinn |
 | J / O / R / Esc | Tier wählen / Ortung / neu starten / Pause |
 
 ## Aufbau
@@ -88,11 +94,11 @@ Du läufst über Riesenäste, rutschst unter Wurzelbögen durch, schwingst an Li
 | [Art](Art) | Blender-Dateien, Modelle und Texturen |
 | [Tools](Tools) | Skripte, die Welten, Tiere und Klang erzeugen |
 | [Tests](Tests) | Automatische Spieltests |
-| [Documentation](Documentation) | [Stand](Documentation/STAND.md), [Tiere](Documentation/Tiere.md), [Wüste](Documentation/Wueste.md), [Berge](Documentation/Berge.md) |
+| [Documentation](Documentation) | [Stand](Documentation/STAND.md), [Tiere](Documentation/Tiere.md), [Wüste](Documentation/Wueste.md), [Berge](Documentation/Berge.md), [Entwicklungsgeschichte](Documentation/ENTWICKLUNG.md) |
 
 ## Was hier fehlt
 
-Dieses Repository zeigt Version 2.0, lässt sich aber **nicht direkt spielbar bauen**. Einige Dateien dürfen oder sollen nicht öffentlich weitergegeben werden:
+Dieses Repository zeigt Version 2.1, lässt sich aber **nicht direkt spielbar bauen**. Einige Dateien dürfen oder sollen nicht öffentlich weitergegeben werden:
 
 - **Modelle und Texturen der drei Ashen:** Ihre Körper und Köpfe basieren auf Epics MetaHuman Creator. Der ältere rote Ashen auf MakeHuman-Basis (CC0) liegt bei.
 - **Epics Beispielfiguren und -animationen** sowie davon abgeleitete Bewegungen (Mannequins, Wayfarer)

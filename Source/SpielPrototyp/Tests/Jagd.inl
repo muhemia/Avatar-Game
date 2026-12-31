@@ -58,6 +58,8 @@ if(plan==Look)
 {
     // Turn slowly like a player searching the course.
     if(frame>hz/2){FRotator r=pc->GetControlRotation();r.Yaw+=62*dt;r.Pitch=-6;pc->SetControlRotation(r);}
+    // The race track is long: after one look round follow the direction shown by the radar.
+    if(GetWorld()->GetMapName().EndsWith(TEXT("Wueste")) && frame>hz*2){if(frame==hz*2+1)run(true);chase(Prey,240);}
     if(h.Visible && frame>hz){flags|=1;found=Time;shot(1900);go(Close);}
 }
 else if(plan==Close)

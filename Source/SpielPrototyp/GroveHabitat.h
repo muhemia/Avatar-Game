@@ -30,9 +30,10 @@ struct FGroveRules
     GENERATED_BODY()
     UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Movement",meta=(ClampMin="0.01")) double Sprint=1920;
     UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Movement",meta=(ClampMin="0.01")) double AccelerationScale=1;
-    // Without Shift in the living forest, and with the left Ctrl key everywhere. 10 and 6.5 km/h.
+    // Without Shift in the living forest, and stalking (left Ctrl switches it) without and with Shift. 10, 6.5 and 11.5 km/h.
     UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Movement",meta=(ClampMin="0.01")) double Walk=278;
     UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Movement",meta=(ClampMin="0.01")) double Sneak=180;
+    UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Movement",meta=(ClampMin="0.01")) double SneakFast=320;
     UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Movement",meta=(ClampMin="0.01")) double Jump=920;
     UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Movement",meta=(ClampMin="0.01")) double WallSeconds=1.16;
     UPROPERTY(EditAnywhere,BlueprintReadWrite,Category="Movement",meta=(ClampMin="0.01")) double ClimbSpeed=425;
@@ -82,6 +83,8 @@ public:
     UPROPERTY(EditAnywhere,Category="Area") TArray<FFlightStop> Airway;
     // Forest behaviour: the boar roams its territory and can be lured into a trunk, animals follow the visible pose.
     UPROPERTY(EditAnywhere,Category="Area") bool LivingAnimals=false;
+    // The fighter of this level is a fast cat that hunts the Ashen by scent instead of the armoured boar.
+    UPROPERTY(EditAnywhere,Category="Area") bool Raubtier=false;
     UPROPERTY(EditAnywhere,Category="Area",meta=(MakeEditWidget)) TArray<FVector> Territory;
     UPROPERTY(EditAnywhere,Category="Area") bool TraceFloor=true;
     UPROPERTY(EditAnywhere,Category="Area") bool ProxyHunter=false;

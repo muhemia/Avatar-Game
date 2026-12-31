@@ -194,7 +194,7 @@ void AGroveGameMode::DrawGround(AGroveRunner* runner,GroveArt::Mesh& m)
             m.Rod(start,start-axis*(32.+64.*rush),.08,.72*rush*sin(UE_PI*u)+.04,hue,4);
         }
     }
-    if(Time>=NextBurst && here.Z-terrain<126. && speed>300. && (!Training || runner->GetMovementComponent()->IsMovingOnGround()))
+    if(Time>=NextBurst && here.Z-terrain<126. && speed>300. && !runner->Sneaking && (!Training || runner->GetMovementComponent()->IsMovingOnGround()))
     {
         const bool splash=!Training && terrain< -21.;
         const bool slide=runner->IsCrouched() || runner->Skid>.16;

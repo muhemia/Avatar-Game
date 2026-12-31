@@ -32,12 +32,14 @@ if(F.Weapon)
     }
     else
     {
+        // While climbing they stay in the fists.
+        const double onBelt=FMath::Clamp(FMath::Max(FMath::Max(F.Hang,FMath::Clamp(F.PullUp*3.,0.,1.)*F.Climb),FMath::Max(F.Tuck,F.RollPose))*1.5,0.,1.);
         for(int i=0;i<2;++i)
         {
             const double s=i?1.:-1.;
             const FQuat grasp=fistFrame(i),hung=Rot[hip]*FQuat(X,s*.22)*FQuat(Y,UE_PI*.94);
             const V held=hand[i]+grasp.RotateVector(V(1.6,-s*2.3,0)),belt=Pos[hip]+Rot[hip].RotateVector(V(-3.,s*20.,9.));
-            place(i?"bow_grip":"bow_top",FMath::Lerp(held,belt,busy),blend(grasp,hung,busy));
+            place(i?"bow_grip":"bow_top",FMath::Lerp(held,belt,onBelt),blend(grasp,hung,onBelt));
         }
         place("arrow_nock",hand[1]-F.Aim*60.,align(-Z,F.Aim));
         fk(id("tip_marker"),Rot[id("arrow_nock")]);

@@ -1,6 +1,7 @@
 // The free animals of the mountains. AGroveTier decides what they do, this file only shows it.
 #include "GroveBergtiere.h"
 #include "GroveGameMode.h"
+#include "GroveHabitat.h"
 #include "GroveKlang.h"
 #include "GrovePose.h"
 #include "Components/PoseableMeshComponent.h"
@@ -82,12 +83,14 @@ void AVierbeiner::Pose(double dt)
     const int hips=find(TEXT("hips")),spine=find(TEXT("spine")),chest=find(TEXT("chest")),n1=find(TEXT("neck_1")),n2=find(TEXT("neck_2")),head=find(TEXT("head")),jaw=find(TEXT("jaw"));
     const V mid=bind(spine);
     const double front=bind(chest).X,back=bind(hips).X,length=front-back,height=mid.Z;
-    if(exact || Pace<1.)
+    if(Flug<=0. && (exact || Pace<1.))
     {
         const double f=floor(front,0),b=floor(back,0);
-        damp(Neigung,FMath::Clamp(FMath::RadiansToDegrees(atan2(f-b,length)),-34.,34.)*live,9.);
+        damp(Neigung,FMath::Clamp(FMath::RadiansToDegrees(atan2(f-b,length)),Kraxeln?-58.:-34.,Kraxeln?58.:34.)*live,9.);
         damp(Rolle,FMath::Clamp(FMath::RadiansToDegrees(atan2(floor(0,-14.)-floor(0,14.),28.))*.35,-9.,9.)*live,7.);
     }
+
+    if(Flug>0.)Neigung+=(Bahn-Neigung)*(1.-FMath::Exp(-14.*dt));
 
     // Trunk: walks with a small nod, gathers and stretches in the gallop, falls on its side.
     const double beat=Phase*UE_TWO_PI,bound=Lauf*moving,breath=dead?0.:sin(t*2.4)*.7;
@@ -98,6 +101,7 @@ void AVierbeiner::Pose(double dt)
     V centre=mid+Up*(rise+height*.02*breath*.2);
     if(Hoch>.001)centre=FMath::Lerp(centre,pivot+FRotator(Aufrichten*Hoch,0,0).RotateVector(mid-pivot),Hoch);
     centre.Z+=live*.5*(floor(0,0));
+    centre.Z-=height*.24*Ducken*live;
     centre.Z=FMath::Lerp(centre.Z,height*.30,lie);
     auto rigid=[&](V p){return centre+trunk.RotateVector(p-mid);};
     const double flex=13.*bound*sin(beat+.5);
@@ -107,7 +111,7 @@ void AVierbeiner::Pose(double dt)
 
     // Neck and head. Down to the grass while feeding, high and turned towards the sign when alert.
     const double down=Feeding*live*(1.-Hoch),chew=down*sin(t*7.)*FMath::Max(0.,sin(t*.7));
-    const double lift=9.*Wach*(1.-Lauf)-10.*bound-Aufrichten*Hoch*.55-Neigung*.5;
+    const double lift=9.*Wach*(1.-Lauf)-10.*bound-Aufrichten*Hoch*.55-Neigung*.5-20.*Ducken;
     const FQuat aim=FRotator(0,Kopf*.5,0).Quaternion();
     if(n1>=0)child(n1,chest,rot[chest]*aim*Pitch(lift*.6-Beugen*down+3.*bound*sin(beat+1.)));
     if(n2>=0)child(n2,n1,rot[n1]*aim*Pitch(lift*.5-Beugen*.42*down));
@@ -146,7 +150,9 @@ void AVierbeiner::Pose(double dt)
         const int last=toe>=0?toe:lower;
         V sole=bind(last);
         sole.X+=step;sole.Z+=raised*Heben*(1.+.7*Lauf);
-        if(exact)sole.Z+=FMath::Clamp(floor(sole.X,sole.Y),-26.,30.)*(carry?1.:.8);
+        if(exact)sole.Z+=FMath::Clamp(floor(sole.X,sole.Y),Kraxeln?-85.:-26.,Kraxeln?85.:30.)*(carry?1.:.8);
+        // In the air the forelegs reach for the next hold and the hind legs trail.
+        if(Flug>0. && !dead)sole=FMath::Lerp(sole,rigid(bind(last)+V(f?length*.22:-length*.24,0,height*(f?.26:.12))),Flug);
         if(f && Hoch>.001)sole=FMath::Lerp(sole,rigid(bind(last)+V(length*.10,-side*1.,height*.30)),Hoch);  // forepaws in front of the belly
         sole=FMath::Lerp(sole,rigid(bind(last)+V(f?length*.12:-length*.10,0,height*.10)),lie);
         const FQuat foot=FQuat::Slerp(Pitch(-72.*raised*early-16.*raised+Neigung*(1.-raised)),trunk*Pitch(-28.),FMath::Max(lie,f?Hoch*.8:0.));
@@ -213,10 +219,99 @@ void AVierbeiner::Pose(double dt)
 AGratbock::AGratbock()
 {
     static USkeletalMesh* skin=Balg(TEXT("/Game/Characters/Gratbock/SK_Gratbock.SK_Gratbock"));Haut=skin;
-    Herd=TEXT("Gratbock");HerdRange=4200;Walk=125;Run=1500;Turn=210;Roam=1500;Leash=6500;Climb=1.6;Eye=165;Girth=42;Damage=.5;
+    Herd=TEXT("Gratbock");HerdRange=4200;Walk=125;Run=1500;Turn=210;Roam=1500;Leash=9500;Climb=1.6;Eye=165;Girth=42;Damage=.5;
     HitCentre=V(0,0,112);HitExtent=V(72,24,46);
     Senses.Sight=3600;Senses.Hearing=1.;Senses.Smell=2000;Senses.Safe=4200;
     SchrittGehen=100;SchrittRennen=330;Heben=17;Federn=13;Beugen=64;
+}
+
+bool AGratbock::Halt(AGroveGameMode& game,double want,double reach,bool hurry)
+{
+    const V here=GetActorLocation();
+    const FCollisionQueryParams query(SCENE_QUERY_STAT(Gratsprung),false,this);
+    const auto body=FCollisionShape::MakeSphere(float(Girth*.7));
+    double best=-1.e9;
+    for(double turn:{0.,24.,-24.,50.,-50.,80.,-80.})for(double far:{1.,.62})
+    {
+        const V dir=FRotator(0,want+turn,0).Vector();
+        V to=here+dir*reach*far;to.Z=game.GroundZ(to.X,to.Y,here.Z+420.);
+        const double rise=to.Z-here.Z;
+        if(rise>390. || rise< -520.)continue;
+        // Its hooves need a hold, not a level place.
+        const double e=38.,gx=(game.GroundZ(to.X+e,to.Y,to.Z)-game.GroundZ(to.X-e,to.Y,to.Z))/(2.*e),gy=(game.GroundZ(to.X,to.Y+e,to.Z)-game.GroundZ(to.X,to.Y-e,to.Z))/(2.*e),steep=FMath::Sqrt(gx*gx+gy*gy);
+        if(steep>2.3)continue;
+        const double arc=60.+.16*reach*far+.10*FMath::Abs(rise);
+        const V lift=Up*(Girth+42.),top=(here+to)*.5+lift+Up*arc;
+        if(GetWorld()->SweepTestByChannel(here+lift,top,FQuat::Identity,ECC_Visibility,body,query) || GetWorld()->SweepTestByChannel(top,to+lift,FQuat::Identity,ECC_Visibility,body,query))continue;
+        const double score=reach*far*FMath::Cos(FMath::DegreesToRadians(turn))-70.*steep+Dice.FRandRange(0.f,40.f);
+        if(score>best){best=score;Nach=to;Bogen=arc;}
+    }
+    if(best< -1.e8)return false;
+    Von=here;Sprung=0.;++Spruenge;
+    Dauer=FMath::Clamp(V::Dist(Von,Nach)/(hurry?1180.:640.),.24,.62);
+    return true;
+}
+
+bool AGratbock::Step(AGroveGameMode& game,double want,double rate,double speed,double dt)
+{
+    Hoechster=FMath::Max(Hoechster,GetActorLocation().Z);
+    if(Sprung>=0.)
+    {
+        const V before=GetActorLocation();
+        Sprung=FMath::Min(1.,Sprung+dt/Dauer);
+        const V at=FMath::Lerp(Von,Nach,Sprung)+Up*(4.*Bogen*Sprung*(1.-Sprung));
+        const V way=Nach-Von;
+        Yaw=FRotator::NormalizeAxis(FMath::FixedTurn(Yaw,way.Rotation().Yaw,dt*620.));
+        Flug=FMath::Min(1.,FMath::Min(Sprung,1.-Sprung)*5.);
+        Bahn=FMath::Clamp(FMath::RadiansToDegrees(atan2(way.Z+4.*Bogen*(1.-2.*Sprung),way.Size2D())),-50.,62.);
+        Pace=way.Size2D()/Dauer;Gait+=V::Dist2D(before,at);
+        SetActorLocation(at);
+        if(Sprung>=1.){Sprung=-1.;Flug=0.;Pace=FMath::Min(Pace,speed>Walk*3.?420.:40.);}
+        return true;
+    }
+    Rast-=dt;
+    const V here=GetActorLocation(),ahead=FRotator(0,want,0).Vector();
+    double grade=0.;
+    for(double d:{90.,210.})grade=FMath::Max(grade,FMath::Abs(game.GroundZ(here.X+ahead.X*d,here.Y+ahead.Y*d,here.Z+2.6*d)-here.Z)/d);
+    Kraxeln=grade>.55;
+    if(speed<=1. || !Kraxeln)
+    {
+        if(speed<=1.)Kraxeln=true;  // stands on the slope as it is
+        return AVierbeiner::Step(game,want,rate,speed,dt);
+    }
+    const bool hurry=speed>Walk*3.;
+    if(Rast>0.)
+    {
+        // Gathers for a moment, looks for the next hold.
+        Yaw=FRotator::NormalizeAxis(FMath::FixedTurn(Yaw,want,dt*(hurry?520.:160.)));
+        Pace=FMath::FInterpConstantTo(Pace,0.,dt,3200.);
+        return true;
+    }
+    Rast=hurry?Dice.FRandRange(.05f,.14f):Dice.FRandRange(.5f,1.7f);
+    if(Halt(game,want,hurry?Dice.FRandRange(290.f,400.f):Dice.FRandRange(170.f,260.f),hurry))return true;
+    return AVierbeiner::Step(game,want,rate,FMath::Min(speed,hurry?500.:Walk),dt);
+}
+
+// A mountain in the middle of the level is refuge: up into the rock, round it if the hunter stands above.
+V AGratbock::Fluchtweg(AGroveGameMode& game,const V& way)
+{
+    if(!game.Habitat || game.Habitat->FlightRing<=0.)return way;
+    const V here=GetActorLocation(),centre=game.Habitat->GetActorLocation()-here;
+    const double far=centre.Size2D();
+    if(far<2300. || far>game.Habitat->FlightRing*1.15)return way;
+    const V in=centre.GetSafeNormal2D(),away=way.GetSafeNormal2D();
+    V round=in.Cross(Up);if(round.Dot(away)<0.)round*=-1.;
+    const double blocked=FMath::Clamp(-in.Dot(away)*1.3,0.,1.);  // hunter between the animal and the summit
+    return (away*.45+in*1.25*(1.-blocked)+round*(.15+1.1*blocked)).GetSafeNormal2D(1.e-4,way);
+}
+
+V AGratbock::Weide(AGroveGameMode& game)
+{
+    V to=AVierbeiner::Weide(game);
+    // Now and then a few leaps up the slope even without a reason.
+    if(game.Habitat && game.Habitat->FlightRing>0. && Dice.FRand()<.45f)to=GetActorLocation()+(game.Habitat->GetActorLocation()-GetActorLocation()).GetSafeNormal2D().RotateAngleAxis(Dice.FRandRange(-55.f,55.f),Up)*Dice.FRandRange(500.f,1200.f);
+    if(V::Dist2D(to,Home)>Roam*1.6)to=Home;
+    return to;
 }
 
 ASchneeluchs::ASchneeluchs()

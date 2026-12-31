@@ -4,7 +4,7 @@ static int step=0,since=0,good=0,total=0,seen=0;static double worst=0,from=0,sta
 const int held=frame-since;
 auto hold=[&](double seconds){return held>=int(seconds*hz);};
 // Keys change only once per frame, otherwise a press and a release in the same frame cancel out.
-static bool down[3]={};bool wish[3]={};
+static bool down[2]={};bool wish[3]={};
 auto next=[&]{wish[0]=wish[1]=wish[2]=false;++step;since=frame;worst=0;seen=0;fled=looked=called=false;};
 auto judge=[&](const TCHAR* name,bool ok,const FString& more){++total;good+=ok;UE_LOG(LogTemp,Display,TEXT("SCHLEICH %s %s %s"),ok?TEXT("OK"):TEXT("FALSCH"),name,*more);next();};
 // Hunter at an angle and distance from an animal, looking at it. Angle 0: straight ahead of its nose.
@@ -152,6 +152,6 @@ else if(step==12)
 }
 else {UE_LOG(LogTemp,Display,TEXT("SCHLEICH RESULT %d von %d hz=%d"),good,total,hz);FPlatformMisc::RequestExit(false);}
 {
-    const FKey keys[]={EKeys::W,EKeys::LeftShift,EKeys::LeftControl};
-    for(int i=0;i<3;++i)if(down[i]!=wish[i]){down[i]=wish[i];key(keys[i],wish[i]);}
+    const FKey keys[]={EKeys::W,EKeys::LeftShift};stalk(wish[2]);
+    for(int i=0;i<2;++i)if(down[i]!=wish[i]){down[i]=wish[i];key(keys[i],wish[i]);}
 }

@@ -50,6 +50,8 @@ public:
     void Become(int32 Who);
     // For the senses of the animals: crouched and slow, and how far (cm) the steps can be heard right now.
     bool Sneaking=false;
+    // Left Ctrl switches it on and off. Jumping, climbing, a vine and the leap of the sickles end it.
+    bool Stealth=false;
     double StepNoise=0.;
     // Sickles: marked animal (0 to 2, 3 is the practice blossom), leap under way, hits in a row.
     int32 Marked=INDEX_NONE, Chain=0;
@@ -73,16 +75,17 @@ private:
     bool Leap(APlayerController* PC, double Dt);
     void Rebound(const FVector& From);
     UPROPERTY() TObjectPtr<USkeletalMesh> RedSkin;
-    double Spent=0., SneakPose=0., SlashLength=.34, LeapTime=0., LeapRest=0., ChainTime=0., HoldTime=0., Stuck=0.;
+    double Spent=0., SneakPose=0., Pressed=0., SlopePose=0., SlashLength=.34, LeapTime=0., LeapRest=0., ChainTime=0., HoldTime=0., Stuck=0.;
     int32 SlashKind=0;
     bool SlashDone=false;
     FVector LeapGoal=FVector::ZeroVector;
+    FQuat Upright=FQuat::Identity;
     bool TryWallKick(const FVector& Wish, bool& BlockAir);
     void StartTrick(int32 Kind, double Duration, double Sign=1.);
     void Earn(Parkour::Link Kind);
     void UpdateParkour(UGroveMovement& Move, const FVector& Wish, bool Sprinting, double Dt);
     bool IgnoreLow=false;
-    double EdgeGrace=0., ClimbBuffer=0., ClimbPose=0., WallPose=0., WallPoseSide=1., FallStart=0., ApproachFloor=0.;
+    double EdgeGrace=0., ClimbBuffer=0., UpHold=0., ClimbPose=0., WallPose=0., WallPoseSide=1., FallStart=0., ApproachFloor=0.;
     int32 LastGrip=INDEX_NONE;
     bool RunPaid=false, LandPending=false, SlideEarned=false;
     FVector UsedWall=FVector::ZeroVector, Intent=FVector::ZeroVector;

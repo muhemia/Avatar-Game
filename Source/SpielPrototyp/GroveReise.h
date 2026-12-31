@@ -90,7 +90,7 @@ private:
     UPROPERTY() TObjectPtr<class AActor> Blossom;
     int Step=0,Shot=-1;
     bool ShotFree=false;
-    double ShotTime=0,ShotTurn=-52,Looked=0,Held=0,NextKeep=0,Below=0;
+    double ShotTime=0,ShotTurn=-52,ShotLift=35,Looked=0,Held=0,NextKeep=0,Below=0;
     bool Did=false,Swung=false,Logged[3]={},Counted[3]={};
     int ShotsLast=0,HitsLast=0;
     FVector Last{};

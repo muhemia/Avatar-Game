@@ -1,4 +1,6 @@
 #include "GroveGameMode.h"
+#include "GroveBergtiere.h"
+#include "Components/PoseableMeshComponent.h"
 #include "Animation/AnimSequence.h"
 #include "Engine/SkeletalMesh.h"
 #include "UnrealClient.h"
@@ -52,7 +54,9 @@
 #include "GroveKlang.h"
 #include "GroveTier.h"
 #include "GroveWaldtiere.h"
+#include "GroveWuestentiere.h"
 #include "GroveReise.h"
+#include "GroveSpuer.h"
 #include "GroveBiom.h"
 #include "GroveHeld.h"
 #include "Engine/Texture2D.h"
@@ -225,6 +229,13 @@ void AGroveGameMode::PlayMovementAudio(AGroveRunner* runner)
     Klang->Update(runner,GetWorld()->GetDeltaSeconds());
 }
 
+UMeshComponent* AGroveGameMode::Koerper(int i) const
+{
+    if(Replacements.IsValidIndex(i) && Replacements[i])return Replacements[i];
+    if(i==0)return Cast<UMeshComponent>(Velis.Get());
+    return Beasts.IsValidIndex(i)?Cast<UMeshComponent>(Beasts[i].Get()):nullptr;
+}
+
 bool AGroveGameMode::Holding() const {return Reise && Reise->Holding();}
 
 void AGroveGameMode::Tick(float dt)
@@ -252,6 +263,13 @@ void AGroveGameMode::Tick(float dt)
     const double realStep=FMath::Min(.1,dt/FMath::Max(.01,double(UGameplayStatics::GetGlobalTimeDilation(this))));
     if(Reise)Reise->Update(runner,pc,dt,realStep);
     Klang->Conduct(realStep);
+    if(!Training)
+    {
+        if(!Spuer)Spuer=GetWorld()->SpawnActor<AGroveSpuer>();
+        if(Holding())Spuer->Ende();
+        else if(pc->WasInputKeyJustPressed(EKeys::Z))Spuer->Puls(*this,*runner);
+        Spuer->Update(*this,dt);
+    }
     PlayMovementAudio(runner);
     const auto* move=CastChecked<UGroveMovement>(runner->GetCharacterMovement());
     Mesh m;

@@ -14,7 +14,7 @@ for p in E.list_assets('/Game/Mondhain/Stoffe',True)+E.list_assets('/Game/Leucht
     u.log('PROBE NUTZUNG %s %s'%(m.get_name(),'+'.join(miss) or 'ok'))
 u.log('PROBE NUTZUNG fertig %d'%n)
 # Animals and hunters: the packaged game needs the skeletal mesh flag.
-for p in E.list_assets('/Game/Characters',True):
+for p in E.list_assets('/Game/Characters',True)+E.list_assets('/Game/Mondhain/Spuersinn',True):
     m=E.load_asset(p)
     if isinstance(m,u.Material) and not m.get_editor_property('used_with_skeletal_mesh'): u.log('PROBE NUTZUNG ohne Skelett '+p)
 u.log('PROBE NUTZUNG Figuren geprueft')
