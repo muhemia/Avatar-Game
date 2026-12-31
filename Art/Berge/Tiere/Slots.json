@@ -1,0 +1,249 @@
+{
+ "Gratbock": {
+  "skeleton": "Velis (43 bones)",
+  "B_Fell": {
+   "kind": "opaque",
+   "C": "T_Bock_C",
+   "N": "T_Bock_N",
+   "ORM": "T_Bock_ORM"
+  },
+  "B_Huf": {
+   "kind": "opaque",
+   "colour": [
+    0.03,
+    0.024,
+    0.038
+   ],
+   "roughness": 0.45
+  },
+  "B_Horn": {
+   "kind": "opaque",
+   "C": "T_BockHorn_C",
+   "N": "T_BockHorn_N",
+   "roughness": 0.5,
+   "vertex": "multiply with texture, times about 1.7"
+  },
+  "B_Haar": {
+   "kind": "hair card, masked, two sided",
+   "M": "T_BockHaar_M",
+   "channels": "R strand shade, G root to tip, B mask",
+   "vertex": "Farbe=root colour (sRGB, already final hair colour), UV=card sheet"
+  },
+  "B_Kristall": {
+   "kind": "crystal, opaque",
+   "M": "T_BockKristall_M",
+   "channels": "R inner structure, G crack lines, B fine noise",
+   "vertex": "Farbe=crystal colour",
+   "uv2": "x 0 at the root to 1 at the tip, use for the glow",
+   "emissive": [
+    0.42,
+    0.16,
+    0.95
+   ],
+   "roughness": 0.12
+  },
+  "B_Auge": {
+   "kind": "eye, opaque",
+   "C": "T_BockAuge_C",
+   "roughness": 0.05
+  },
+  "B_Ohr": {
+   "kind": "opaque, thin",
+   "C": "T_BockOhr_C",
+   "uv": "left half inside, right half back"
+  }
+ },
+ "Kristallbueffel": {
+  "skeleton": "Keiler (32 bones)",
+  "U_Haut": {
+   "kind": "opaque",
+   "C": "T_Bueffel_C",
+   "N": "T_Bueffel_N",
+   "ORM": "T_Bueffel_ORM"
+  },
+  "U_Huf": {
+   "kind": "opaque",
+   "colour": [
+    0.03,
+    0.024,
+    0.034
+   ],
+   "roughness": 0.45
+  },
+  "U_Platte": {
+   "kind": "opaque, role of K_Platte (Spreizen, Zorn)",
+   "C": "T_BueffelPlatte_C",
+   "N": "T_BueffelPlatte_N",
+   "ORM": "T_BueffelPlatte_ORM",
+   "ormnote": "B is NOT metal but the amethyst veins, let them glow with Zorn",
+   "vertex": "tint, multiply",
+   "uv2": "x distance from the plate root in units of 40 cm (positive on every side of the slab, unlike the Keiler where the lower side is negative), y snow amount: blend to snow where the normal looks up"
+  },
+  "U_Haar": {
+   "kind": "hair card, masked, two sided",
+   "M": "T_BueffelHaar_M",
+   "channels": "R strand shade, G root to tip, B mask",
+   "vertex": "Farbe=hair colour"
+  },
+  "U_Horn": {
+   "kind": "opaque",
+   "C": "T_BueffelHorn_C",
+   "N": "T_BueffelHorn_N",
+   "roughness": 0.4,
+   "vertex": "tint, multiply"
+  },
+  "U_Kristall": {
+   "kind": "crystal, opaque, let it glow with Zorn",
+   "M": "T_BueffelKristall_M",
+   "channels": "R inner structure, G crack lines, B fine noise",
+   "vertex": "Farbe=crystal colour",
+   "uv2": "x 0 at the root to 1 at the tip",
+   "emissive": [
+    0.42,
+    0.16,
+    0.95
+   ],
+   "roughness": 0.12
+  },
+  "U_Auge": {
+   "kind": "eye, opaque, role of K_Auge (Zorn)",
+   "C": "T_BueffelAuge_C",
+   "roughness": 0.05
+  },
+  "U_Ohr": {
+   "kind": "opaque, thin",
+   "C": "T_BueffelOhr_C",
+   "uv": "left half inside, right half back"
+  }
+ },
+ "Gratgeier": {
+  "skeleton": "Vogel (same bones and joints)",
+  "G_Balg": {
+   "kind": "opaque",
+   "C": "T_Geier_C",
+   "N": "T_Geier_N",
+   "ORM": "T_Geier_ORM"
+  },
+  "G_Feder": {
+   "kind": "masked, both sides are modelled, one sided (role of V_Feder, parameter Glut)",
+   "C": "T_GeierFeder_C",
+   "N": "T_GeierFeder_N",
+   "ORM": "T_GeierFeder_ORM",
+   "channels": "C.A mask, ORM.B glow share (Glut). Use a weaker glow than the Vogel, about a third",
+   "vertex": "tint, multiply"
+  },
+  "G_Horn": {
+   "kind": "opaque",
+   "vertex": "Farbe=colour",
+   "roughness": 0.32
+  },
+  "G_Auge": {
+   "kind": "eye, opaque",
+   "C": "T_GeierAuge_C",
+   "roughness": 0.05
+  }
+ },
+ "Schneeluchs": {
+  "skeleton": "own, see Joints.json (Velis names without veil_, hoof_/toe_ are the paws, tail_1..5)",
+  "L_Fell": {
+   "kind": "opaque",
+   "C": "T_Luchs_C",
+   "N": "T_Luchs_N",
+   "ORM": "T_Luchs_ORM"
+  },
+  "L_Haar": {
+   "kind": "hair card, masked, two sided",
+   "M": "T_LuchsHaar_M",
+   "channels": "R strand shade, G root to tip, B mask",
+   "vertex": "Farbe=hair colour"
+  },
+  "L_Feder": {
+   "kind": "masked, both sides are modelled, one sided",
+   "C": "T_LuchsFeder_C",
+   "N": "T_LuchsFeder_N",
+   "channels": "C.A mask",
+   "roughness": 0.6,
+   "vertex": "tint, multiply"
+  },
+  "L_Ohr": {
+   "kind": "opaque, thin",
+   "C": "T_LuchsOhr_C",
+   "uv": "left half inside, right half back"
+  },
+  "L_Kralle": {
+   "kind": "opaque",
+   "vertex": "Farbe=colour",
+   "roughness": 0.35
+  },
+  "L_Auge": {
+   "kind": "eye, opaque",
+   "C": "T_LuchsAuge_C",
+   "roughness": 0.05,
+   "emissive": [
+    0.9,
+    0.6,
+    0.2
+   ],
+   "note": "a faint glow at night suits it"
+  }
+ },
+ "Pfeifmurmel": {
+  "skeleton": "own, see Joints.json",
+  "M_Fell": {
+   "kind": "opaque",
+   "C": "T_Murmel_C",
+   "N": "T_Murmel_N",
+   "ORM": "T_Murmel_ORM"
+  },
+  "M_Haar": {
+   "kind": "hair card, masked, two sided",
+   "M": "T_MurmelHaar_M",
+   "channels": "R strand shade, G root to tip, B mask",
+   "vertex": "Farbe=hair colour"
+  },
+  "M_Feder": {
+   "kind": "masked, both sides are modelled, one sided",
+   "C": "T_MurmelFeder_C",
+   "channels": "C.A mask",
+   "roughness": 0.6,
+   "vertex": "tint, multiply"
+  },
+  "M_Ohr": {
+   "kind": "opaque, thin",
+   "C": "T_MurmelOhr_C",
+   "uv": "left half inside, right half back"
+  },
+  "M_Horn": {
+   "kind": "opaque (claws, teeth)",
+   "vertex": "Farbe=colour",
+   "roughness": 0.35
+  },
+  "M_Auge": {
+   "kind": "eye, opaque",
+   "C": "T_MurmelAuge_C",
+   "roughness": 0.05
+  },
+  "sit_pose_degrees": {
+   "note": "pitch nose up about the joint, added to the parent, hips lifted by 1 cm",
+   "hips": 62,
+   "spine": 6,
+   "chest": 4,
+   "neck_1": -22,
+   "head": -44,
+   "femur_l": -40,
+   "tibia_l": -22,
+   "hock_l": 0,
+   "fore_l": -30,
+   "knee_l": 40,
+   "cannon_l": -50,
+   "femur_r": -40,
+   "tibia_r": -22,
+   "hock_r": 0,
+   "fore_r": -30,
+   "knee_r": 40,
+   "cannon_r": -50,
+   "tail_1": -56,
+   "tail_2": 6
+  }
+ }
+}

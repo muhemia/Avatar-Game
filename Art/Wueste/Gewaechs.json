@@ -1,0 +1,427 @@
+{
+"Brocken_0": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": true,
+"mat": "Fels",
+"size": [
+303.0,
+229.0,
+185.0
+],
+"tris": 36480,
+"top": 152.3,
+"axis": 136.9
+},
+"Brocken_1": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": true,
+"mat": "Fels",
+"size": [
+233.0,
+254.0,
+146.0
+],
+"tris": 36480,
+"top": 118.2,
+"axis": 113.9
+},
+"Brocken_2": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": true,
+"mat": "Fels",
+"size": [
+306.0,
+241.0,
+239.0
+],
+"tris": 36480,
+"top": 205.0,
+"axis": 192.8
+},
+"Brocken_3": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": true,
+"mat": "Fels",
+"size": [
+222.0,
+217.0,
+285.0
+],
+"tris": 36480,
+"top": 242.2,
+"axis": 237.7
+},
+"Brocken_4": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": true,
+"mat": "Fels",
+"size": [
+367.0,
+352.0,
+141.0
+],
+"tris": 36480,
+"top": 116.4,
+"axis": 84.2
+},
+"Tafelfels": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": true,
+"mat": "Fels",
+"size": [
+1259.0,
+969.0,
+701.0
+],
+"tris": 89400,
+"top": 621.8,
+"axis": 568.1
+},
+"Nadel_0": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": true,
+"mat": "Fels",
+"size": [
+481.0,
+413.0,
+1515.0
+],
+"tris": 89400,
+"top": 1363.6,
+"axis": 1352.7
+},
+"Nadel_1": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": true,
+"mat": "Fels",
+"size": [
+689.0,
+530.0,
+1092.0
+],
+"tris": 89400,
+"top": 955.6,
+"axis": 955.6
+},
+"Felsbogen": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": true,
+"mat": "Fels",
+"size": [
+3409.0,
+853.0,
+1967.0
+],
+"tris": 14080,
+"top": 1704.9,
+"axis": 1679.2
+},
+"Palme_0": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": false,
+"mat": "Gewaechs",
+"size": [
+534.0,
+489.0,
+999.0
+],
+"tris": 63424,
+"top": 967.4,
+"axis": 924.6
+},
+"Palme_1": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": false,
+"mat": "Gewaechs",
+"size": [
+523.0,
+527.0,
+781.0
+],
+"tris": 55824,
+"top": 749.6,
+"axis": 749.6
+},
+"Palme_2": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": false,
+"mat": "Gewaechs",
+"size": [
+560.0,
+496.0,
+1196.0
+],
+"tris": 67452,
+"top": 1163.3,
+"axis": 991.5
+},
+"Saeulenkaktus_0": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": true,
+"mat": "Gewaechs",
+"size": [
+169.0,
+217.0,
+450.0
+],
+"tris": 20776,
+"top": 429.7,
+"axis": 429.7
+},
+"Saeulenkaktus_1": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": true,
+"mat": "Gewaechs",
+"size": [
+124.0,
+66.0,
+330.0
+],
+"tris": 9618,
+"top": 309.9,
+"axis": 309.9
+},
+"Kugelkaktus": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": false,
+"mat": "Gewaechs",
+"size": [
+128.0,
+114.0,
+74.0
+],
+"tris": 10944,
+"top": 64.1,
+"axis": 64.1
+},
+"Agave": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": false,
+"mat": "Gewaechs",
+"size": [
+112.0,
+120.0,
+80.0
+],
+"tris": 2816,
+"top": 83.6,
+"axis": 82.1
+},
+"Gras_0": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": false,
+"mat": "Gewaechs",
+"size": [
+115.0,
+103.0,
+63.0
+],
+"tris": 1500,
+"top": 60.3,
+"axis": 60.3
+},
+"Gras_1": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": false,
+"mat": "Gewaechs",
+"size": [
+191.0,
+185.0,
+185.0
+],
+"tris": 7816,
+"top": 182.3,
+"axis": 168.5
+},
+"Gras_2": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": false,
+"mat": "Gewaechs",
+"size": [
+85.0,
+81.0,
+47.0
+],
+"tris": 1300,
+"top": 43.6,
+"axis": 43.6
+},
+"Akazie_0": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": true,
+"mat": "Gewaechs",
+"size": [
+1346.0,
+1215.0,
+701.0
+],
+"tris": 175884,
+"top": 667.3,
+"axis": 560.9
+},
+"Akazie_1": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": true,
+"mat": "Gewaechs",
+"size": [
+1722.0,
+1632.0,
+886.0
+],
+"tris": 188746,
+"top": 850.7,
+"axis": 757.6
+},
+"Wuestenblume": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": false,
+"mat": "Gewaechs",
+"size": [
+79.0,
+81.0,
+67.0
+],
+"tris": 3654,
+"top": 66.7,
+"axis": 66.7
+},
+"Busch_Dorn": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": false,
+"mat": "Gewaechs",
+"size": [
+226.0,
+242.0,
+167.0
+],
+"tris": 36734,
+"top": 133.4,
+"axis": 118.1
+},
+"Gras_Schilf": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": false,
+"mat": "Gewaechs",
+"size": [
+158.0,
+154.0,
+258.0
+],
+"tris": 29450,
+"top": 247.4,
+"axis": 247.4
+},
+"Reibestein": {
+"at": [
+0.0,
+0.0,
+0.0
+],
+"solid": true,
+"mat": "Fels",
+"size": [
+205.0,
+174.0,
+427.0
+],
+"tris": 36480,
+"top": 382.0,
+"axis": 375.7
+}
+}
