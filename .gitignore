@@ -1,0 +1,56 @@
+/Binaries/
+/DerivedDataCache/
+/Intermediate/
+/Saved/
+/.vs/
+/.vscode/
+/.idea/
+*.sln
+*.slnx
+*.xcodeproj/
+*.xcworkspace/
+*.VC.db
+.DS_Store
+/Build-Windows.log
+/MotionTest.exe
+/Motion.obj
+
+*.blend1
+
+# Zwischenstufen, aus Tools/AshenNeu wiederherstellbar
+/Art/AshenNeu/Zwischen.blend
+/Art/AshenNeu/Modell.blend
+/Art/AshenNeu/inner.npy
+
+/Art/Velis/Form.blend
+/Art/Velis/Modell.blend
+*.blend1
+
+# Zwischenstufen des Leuchtwalds, aus Tools/Leuchtwald wiederherstellbar
+/Art/Leuchtwald/Formen/
+/Art/Leuchtwald/Karte.json
+
+__pycache__/
+
+# Fertige Windows-Version, aus Tools/Paket.ps1 wiederherstellbar
+/Windows/
+/Build/Windows/FileOpenOrder/
+/Art/Wueste/Formen/
+/Art/Wueste/Karte.json
+/Art/Sahir/Form.blend
+/Art/Sahir/Modell.blend
+
+# Tiermodelle, aus Tools/Tiere wiederherstellbar
+/Art/Laufvogel/*/*.blend
+/Art/Kleintier/*/*.blend
+/Art/Wuestentiere/*/*.blend
+
+# Zwischenstufen der Bergwelt, aus Tools/Berge wiederherstellbar
+/Art/Berge/Formen/
+/Art/Berge/Karte.json
+/Art/Berge/V_*.png
+/Art/Berge/Tiere/Vorschau/
+/Art/Helden/*/Basis.blend
+/Art/Helden/*/Zwischen.blend
+/Art/Helden/*/Modell.blend
+/Art/Helden/*/inner.npy

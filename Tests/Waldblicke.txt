@@ -1,0 +1,42 @@
+# name x y z yaw pitch fov · g = above the floor · spiel = the normal game camera at the start
+Spiel spiel
+Start -8900 -900 g260 12 -4 88
+Bach -5200 60 g150 2 4 88
+Uebersicht -7400 -2600 1900 22 -20 90
+Luecke -4300 -900 620 12 -14 85
+Wand -2100 -60 560 -12 -2 85
+Liane 700 -200 640 14 14 88
+Hochweg 3300 300 1500 175 -8 88
+Nest -1500 1500 1750 214 -24 85
+Stufen -3700 -300 g230 48 16 80
+Nord 3900 4300 700 160 -8 88
+NordLiane -900 4500 720 160 6 88
+Sued -4200 -2500 620 -38 -6 85
+SuedLiane 300 -3500 620 -18 10 88
+Route -1500 2300 g190 20 -2 85
+Fall 8600 -300 g190 6 6 80
+Boden -3400 1500 g70 30 -8 75
+Krone 1500 -900 2600 120 -30 90
+Velis1 velis 60 -520 40
+Velis2 velis 60 480 40
+Velis3 velis 420 -300 60
+Velis4 velis -60 -500 60
+Velis5 velis 40 500 30
+Suhle -7750 -5100 g230 -78 -10 85
+Sitz 2300 350 1560 40 -2 80
+Keiler1 keiler 420 -480 70
+Vogel1 vogel 150 -330 -40
+Keiler2 keiler 300 620 90
+Vogel2 vogel 260 -200 60
+Auen -3600 14200 g420 62 -8 88
+Auen2 -8600 23800 g260 -28 -4 84
+Weiher 3600 19600 g240 34 -4 84
+AuenWeg -4300 16900 g520 12 -8 88
+Pass -3400 8100 g260 90 -2 84
+Schlucht 2700 -12600 g230 -110 -4 86
+Schlucht2 -5200 -17800 g190 24 -2 82
+Oben -12000 9000 7200 35 -32 95
+Herde1 herde Auenherde 420 -620 60
+Herde2 herde Weiherherde 380 560 40
+Herde3 herde Nebelherde -300 -600 50
+Fuchs herde None 150 -210 20

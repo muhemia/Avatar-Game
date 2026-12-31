@@ -1,0 +1,318 @@
+SideMap-60 LATERAL trial=0 speed=0.0 dx=0.0 dy=-129.6 ok=1
+SideMap-60 LATERAL trial=1 speed=0.0 dx=0.0 dy=129.6 ok=1
+SideMap-60 LATERAL trial=2 speed=0.0 dx=91.7 dy=-91.7 ok=1
+SideMap-60 LATERAL trial=3 speed=0.0 dx=91.7 dy=91.7 ok=1
+SideMap-60 LATERAL trial=4 speed=625.0 dx=70.1 dy=-179.8 ok=1
+SideMap-60 LATERAL trial=5 speed=625.0 dx=70.1 dy=179.8 ok=1
+SideMap-60 LATERAL trial=6 speed=625.0 dx=164.9 dy=-137.4 ok=1
+SideMap-60 LATERAL trial=7 speed=625.0 dx=164.9 dy=137.4 ok=1
+SideMap-60 LATERAL trial=8 speed=1170.9 dx=182.9 dy=-330.9 ok=1
+SideMap-60 LATERAL trial=9 speed=1170.9 dx=182.9 dy=330.9 ok=1
+SideMap-60 LATERAL trial=10 speed=1170.9 dx=320.7 dy=-262.9 ok=1
+SideMap-60 LATERAL trial=11 speed=1170.9 dx=320.7 dy=262.9 ok=1
+SideReference-60 LATERAL trial=0 speed=0.0 dx=0.0 dy=-129.6 ok=1
+SideReference-60 LATERAL trial=1 speed=0.0 dx=0.0 dy=129.6 ok=1
+SideReference-60 LATERAL trial=2 speed=0.0 dx=91.7 dy=-91.7 ok=1
+SideReference-60 LATERAL trial=3 speed=0.0 dx=91.7 dy=91.7 ok=1
+SideReference-60 LATERAL trial=4 speed=625.0 dx=70.1 dy=-179.8 ok=1
+SideReference-60 LATERAL trial=5 speed=625.0 dx=70.1 dy=179.8 ok=1
+SideReference-60 LATERAL trial=6 speed=625.0 dx=164.9 dy=-137.4 ok=1
+SideReference-60 LATERAL trial=7 speed=625.0 dx=164.9 dy=137.4 ok=1
+SideReference-60 LATERAL trial=8 speed=1170.9 dx=182.9 dy=-330.9 ok=1
+SideReference-60 LATERAL trial=9 speed=1170.9 dx=182.9 dy=330.9 ok=1
+SideReference-60 LATERAL trial=10 speed=1170.9 dx=336.9 dy=-263.5 ok=1
+SideReference-60 LATERAL trial=11 speed=1170.9 dx=336.9 dy=263.5 ok=1
+SideTraining-60 LATERAL trial=0 speed=0.0 dx=0.0 dy=-129.6 ok=1
+SideTraining-60 LATERAL trial=1 speed=0.0 dx=0.0 dy=129.6 ok=1
+SideTraining-60 LATERAL trial=2 speed=0.0 dx=91.7 dy=-91.7 ok=1
+SideTraining-60 LATERAL trial=3 speed=0.0 dx=91.7 dy=91.7 ok=1
+SideTraining-60 LATERAL trial=4 speed=625.0 dx=70.1 dy=-179.8 ok=1
+SideTraining-60 LATERAL trial=5 speed=625.0 dx=70.1 dy=179.8 ok=1
+SideTraining-60 LATERAL trial=6 speed=625.0 dx=164.9 dy=-137.4 ok=1
+SideTraining-60 LATERAL trial=7 speed=625.0 dx=164.9 dy=137.4 ok=1
+SideTraining-60 LATERAL trial=8 speed=1170.9 dx=182.9 dy=-330.9 ok=1
+SideTraining-60 LATERAL trial=9 speed=1170.9 dx=182.9 dy=330.9 ok=1
+SideTraining-60 LATERAL trial=10 speed=1170.9 dx=336.9 dy=-263.5 ok=1
+SideTraining-60 LATERAL trial=11 speed=1170.9 dx=336.9 dy=263.5 ok=1
+TraverseTest-30 RIDGE t=0 pos=0 0 -8 speed=0 grip=-1 flags=0
+TraverseTest-30 RIDGE t=5 pos=0 0 -8 speed=0 grip=-1 flags=0
+TraverseTest-30 RIDGE t=10 pos=0 0 -8 speed=0 grip=-1 flags=0
+TraverseTest-30 RIDGE t=15 pos=0 0 -8 speed=0 grip=-1 flags=0
+TraverseTest-30 RIDGE t=20 pos=0 0 -8 speed=0 grip=-1 flags=0
+TraverseTest-30 RIDGE t=25 pos=0 0 -8 speed=0 grip=-1 flags=0
+TraverseTest-30 RIDGE t=30 pos=0 0 -8 speed=0 grip=-1 flags=0
+TraverseTest-30 RIDGE t=35 pos=31 0 -8 speed=355 grip=-1 flags=0
+TraverseTest-30 RIDGE t=40 pos=120 0 -8 speed=661 grip=-1 flags=0
+TraverseTest-30 RIDGE t=45 pos=243 0 -8 speed=811 grip=-1 flags=0
+TraverseTest-30 RIDGE t=50 pos=391 0 -8 speed=961 grip=-1 flags=0
+TraverseTest-30 RIDGE t=55 pos=564 0 -8 speed=1111 grip=-1 flags=1
+TraverseTest-30 RIDGE t=60 pos=762 0 -8 speed=1251 grip=-1 flags=1
+TraverseTest-30 RIDGE t=65 pos=951 0 63 speed=940 grip=-1 flags=3
+TraverseTest-30 RIDGE t=70 pos=956 0 205 speed=0 grip=-1 flags=3
+TraverseTest-30 RIDGE t=75 pos=978 0 324 speed=880 grip=-1 flags=3
+TraverseTest-30 RIDGE t=80 pos=1116 0 322 speed=954 grip=-1 flags=7
+TraverseTest-30 RIDGE t=85 pos=1288 0 322 speed=1104 grip=-1 flags=7
+TraverseTest-30 RIDGE t=90 pos=1485 0 322 speed=1250 grip=-1 flags=7
+TraverseTest-30 RIDGE t=95 pos=1695 0 322 speed=1268 grip=-1 flags=7
+TraverseTest-30 RIDGE t=100 pos=1908 0 322 speed=1285 grip=-1 flags=7
+TraverseTest-30 RIDGE t=105 pos=2123 0 322 speed=1302 grip=-1 flags=7
+TraverseTest-30 RIDGE t=110 pos=2342 0 322 speed=1319 grip=-1 flags=7
+TraverseTest-30 RIDGE t=115 pos=2562 0 438 speed=1330 grip=-1 flags=7
+TraverseTest-30 RIDGE t=120 pos=2784 -4 464 speed=1332 grip=-1 flags=15
+TraverseTest-30 RIDGE t=125 pos=3006 -5 469 speed=1332 grip=-1 flags=15
+TraverseTest-30 RIDGE t=130 pos=3261 -5 463 speed=1527 grip=-1 flags=15
+TraverseTest-30 RIDGE t=135 pos=3516 -5 447 speed=1527 grip=-1 flags=15
+TraverseTest-30 RIDGE t=140 pos=3770 -5 408 speed=1534 grip=-1 flags=15
+TraverseTest-30 ASHEN GRIP L=X=16.021 Y=-1.256 Z=104.850 R=X=16.050 Y=1.578 Z=116.741
+TraverseTest-30 RIDGE t=145 pos=4097 -3 493 speed=1677 grip=0 flags=31
+TraverseTest-30 RIDGE t=150 pos=4392 -1 531 speed=1742 grip=0 flags=31
+TraverseTest-30 RIDGE t=155 pos=4641 -1 634 speed=1816 grip=-1 flags=63
+TraverseTest-30 RIDGE t=160 pos=4726 -1 665 speed=1818 grip=-1 flags=63
+TraverseTest-30 RIDGE t=165 pos=4811 -1 689 speed=1820 grip=-1 flags=63
+TraverseTest-30 RIDGE t=170 pos=4896 -1 708 speed=1822 grip=-1 flags=63
+TraverseTest-30 RIDGE t=175 pos=4981 -1 721 speed=1824 grip=-1 flags=63
+TraverseTest-30 ASHEN DRAW errors=0.00/0.00
+TraverseTest-30 RIDGE t=180 pos=5066 -1 728 speed=1825 grip=-1 flags=63
+TraverseTest-30 RIDGE t=185 pos=5151 -1 729 speed=1827 grip=-1 flags=127
+TraverseTest-30 RIDGE t=190 pos=5456 -1 685 speed=1834 grip=-1 flags=127
+TraverseTest-30 RIDGE t=195 pos=5763 -1 566 speed=1841 grip=-1 flags=127
+TraverseTest-30 RIDGE t=200 pos=6070 -1 372 speed=1848 grip=-1 flags=127
+TraverseTest-30 RIDGE t=205 pos=6394 -1 322 speed=2006 grip=-1 flags=255
+TraverseTest-30 RIDGE t=210 pos=6728 -1 262 speed=2006 grip=-1 flags=255
+TraverseTest-30 ASHEN SLIDE head=X=-47.078 Y=4.158 Z=33.579
+TraverseTest-30 RIDGE t=215 pos=7063 -1 262 speed=2006 grip=-1 flags=511
+TraverseTest-30 RIDGE t=220 pos=7397 -1 262 speed=2006 grip=-1 flags=511
+TraverseTest-30 RIDGE t=225 pos=7731 -1 262 speed=2006 grip=-1 flags=511
+TraverseTest-30 RIDGE t=230 pos=8066 -1 262 speed=2006 grip=-1 flags=1023
+TraverseTest-30 RIDGE t=235 pos=8150 -1 299 speed=0 grip=-1 flags=1023
+TraverseTest-30 RIDGE t=240 pos=8150 -1 299 speed=0 grip=-1 flags=1023
+TraverseTest-30 RIDGE t=245 pos=8150 -1 299 speed=0 grip=-1 flags=1023
+TraverseTest-30 RIDGE t=250 pos=8150 -1 299 speed=0 grip=-1 flags=1023
+TraverseTest-30 RIDGE t=255 pos=8150 -1 299 speed=0 grip=-1 flags=1023
+TraverseTest-30 RIDGE t=260 pos=8150 -1 299 speed=0 grip=-1 flags=1023
+TraverseTest-30 RIDGE t=265 pos=8150 -1 299 speed=0 grip=-1 flags=1023
+TraverseTest-30 ASHEN ROUTE rig=1 grip=1 draw=1 slide=1
+TraverseTest-30 RIDGE t=270 pos=8150 -1 299 speed=0 grip=-1 flags=1023
+TraverseTest-30 RIDGE t=275 pos=8150 -1 299 speed=0 grip=-1 flags=1023
+TraverseTest-30 RIDGE t=280 pos=8150 -1 299 speed=0 grip=-1 flags=1023
+TraverseTest-30 RIDGE t=285 pos=8150 -1 299 speed=0 grip=-1 flags=1023
+TraverseTest-30 RIDGE t=290 pos=8150 -1 299 speed=0 grip=-1 flags=1023
+TraverseTest-30 RIDGE t=295 pos=8150 -1 299 speed=0 grip=-1 flags=1023
+TraverseTest-30 MISS t=0 pos=0 880 -8 speed=0 flags=32767
+TraverseTest-30 MISS t=10 pos=0 0 -8 speed=0 flags=32767
+TraverseTest-30 MISS t=20 pos=120 0 -8 speed=661 flags=32767
+TraverseTest-30 MISS t=30 pos=391 0 -8 speed=961 flags=32767
+TraverseTest-30 MISS t=40 pos=762 0 -8 speed=1251 flags=32767
+TraverseTest-30 MISS t=50 pos=962 0 148 speed=0 flags=32767
+TraverseTest-30 MISS t=60 pos=962 0 2 speed=0 flags=32767
+TraverseTest-30 MISS t=70 pos=962 0 -8 speed=0 flags=65535
+TraverseTest-30 MISS t=80 pos=962 0 -8 speed=0 flags=65535
+TraverseTest-30 MISS t=90 pos=962 0 -8 speed=0 flags=65535
+TraverseTest-30 MISS t=100 pos=956 0 172 speed=0 flags=65535
+TraverseTest-30 MISS t=110 pos=1067 0 323 speed=425 flags=65535
+TraverseTest-30 MISS t=120 pos=1292 0 322 speed=837 flags=65535
+TraverseTest-30 MISS t=130 pos=1622 0 322 speed=1137 flags=65535
+TraverseTest-30 MISS t=140 pos=2034 0 322 speed=1271 flags=65535
+TraverseTest-30 MISS t=150 pos=2464 0 322 speed=1306 flags=65535
+TraverseTest-30 MISS t=160 pos=2905 0 322 speed=1340 flags=65535
+TraverseTest-30 MISS t=170 pos=3358 0 322 speed=1374 flags=65535
+TraverseTest-30 MISS t=180 pos=3822 0 322 speed=1409 flags=65535
+TraverseTest-30 MISS t=190 pos=4296 0 236 speed=1435 flags=65535
+TraverseTest-30 MISS t=200 pos=4782 0 -8 speed=1585 flags=131071
+TraverseTest-30 MISS t=210 pos=5101 0 154 speed=0 flags=131071
+TraverseTest-30 MISS t=220 pos=5199 0 324 speed=1154 flags=131071
+TraverseTest-30 MISS t=230 pos=5612 0 322 speed=1272 flags=262143
+TraverseTest-30 MISS t=240 pos=6041 0 322 speed=1306 flags=262143
+TraverseTest-30 MISS t=250 pos=6483 0 322 speed=1340 flags=262143
+TraverseTest-30 MISS t=260 pos=6935 0 322 speed=1375 flags=262143
+TraverseTest-30 MISS t=270 pos=7029 0 322 speed=0 flags=262143
+TraverseTest-30 MISS t=280 pos=7029 0 322 speed=0 flags=262143
+TraverseTest-30 MISS t=290 pos=7029 0 322 speed=0 flags=262143
+TraverseTest-60 RIDGE t=0 pos=0 0 -8 speed=0 grip=-1 flags=0
+TraverseTest-60 RIDGE t=10 pos=0 0 -8 speed=0 grip=-1 flags=0
+TraverseTest-60 RIDGE t=20 pos=0 0 -8 speed=0 grip=-1 flags=0
+TraverseTest-60 RIDGE t=30 pos=0 0 -8 speed=0 grip=-1 flags=0
+TraverseTest-60 RIDGE t=40 pos=0 0 -8 speed=0 grip=-1 flags=0
+TraverseTest-60 RIDGE t=50 pos=0 0 -8 speed=0 grip=-1 flags=0
+TraverseTest-60 RIDGE t=60 pos=0 0 -8 speed=0 grip=-1 flags=0
+TraverseTest-60 RIDGE t=70 pos=31 0 -8 speed=355 grip=-1 flags=0
+TraverseTest-60 RIDGE t=80 pos=120 0 -8 speed=661 grip=-1 flags=0
+TraverseTest-60 RIDGE t=90 pos=243 0 -8 speed=811 grip=-1 flags=0
+TraverseTest-60 RIDGE t=100 pos=392 0 -8 speed=961 grip=-1 flags=0
+TraverseTest-60 RIDGE t=110 pos=565 0 -8 speed=1111 grip=-1 flags=1
+TraverseTest-60 RIDGE t=120 pos=763 0 -8 speed=1251 grip=-1 flags=1
+TraverseTest-60 RIDGE t=130 pos=951 0 63 speed=940 grip=-1 flags=3
+TraverseTest-60 RIDGE t=140 pos=956 0 205 speed=0 grip=-1 flags=3
+TraverseTest-60 RIDGE t=150 pos=978 0 324 speed=880 grip=-1 flags=3
+TraverseTest-60 RIDGE t=160 pos=1116 0 322 speed=954 grip=-1 flags=7
+TraverseTest-60 RIDGE t=170 pos=1288 0 322 speed=1104 grip=-1 flags=7
+TraverseTest-60 RIDGE t=180 pos=1485 0 322 speed=1250 grip=-1 flags=7
+TraverseTest-60 RIDGE t=190 pos=1695 0 322 speed=1268 grip=-1 flags=7
+TraverseTest-60 RIDGE t=200 pos=1908 0 322 speed=1285 grip=-1 flags=7
+TraverseTest-60 RIDGE t=210 pos=2123 0 322 speed=1302 grip=-1 flags=7
+TraverseTest-60 RIDGE t=220 pos=2342 0 337 speed=1318 grip=-1 flags=7
+TraverseTest-60 RIDGE t=230 pos=2563 0 446 speed=1329 grip=-1 flags=7
+TraverseTest-60 RIDGE t=240 pos=2784 -4 459 speed=1329 grip=-1 flags=15
+TraverseTest-60 RIDGE t=250 pos=3009 -5 462 speed=1524 grip=-1 flags=15
+TraverseTest-60 RIDGE t=260 pos=3263 -5 454 speed=1524 grip=-1 flags=15
+TraverseTest-60 RIDGE t=270 pos=3517 -5 435 speed=1524 grip=-1 flags=15
+TraverseTest-60 RIDGE t=280 pos=3771 -5 394 speed=1531 grip=-1 flags=15
+TraverseTest-60 ASHEN GRIP L=X=15.918 Y=-1.185 Z=104.796 R=X=16.047 Y=1.628 Z=116.764
+TraverseTest-60 RIDGE t=290 pos=4111 -2 496 speed=1714 grip=0 flags=31
+TraverseTest-60 RIDGE t=300 pos=4409 -1 537 speed=1750 grip=0 flags=31
+TraverseTest-60 RIDGE t=310 pos=4598 -1 616 speed=1850 grip=-1 flags=63
+TraverseTest-60 RIDGE t=320 pos=4685 -1 648 speed=1852 grip=-1 flags=63
+TraverseTest-60 RIDGE t=330 pos=4771 -1 675 speed=1854 grip=-1 flags=63
+TraverseTest-60 RIDGE t=340 pos=4858 -1 697 speed=1856 grip=-1 flags=63
+TraverseTest-60 RIDGE t=350 pos=4945 -1 712 speed=1858 grip=-1 flags=63
+TraverseTest-60 ASHEN DRAW errors=0.00/0.00
+TraverseTest-60 RIDGE t=360 pos=5031 -1 721 speed=1860 grip=-1 flags=63
+TraverseTest-60 RIDGE t=370 pos=5185 -1 723 speed=1863 grip=-1 flags=127
+TraverseTest-60 RIDGE t=380 pos=5496 -1 672 speed=1870 grip=-1 flags=127
+TraverseTest-60 RIDGE t=390 pos=5808 -1 545 speed=1876 grip=-1 flags=127
+TraverseTest-60 RIDGE t=400 pos=6122 -1 344 speed=1883 grip=-1 flags=127
+TraverseTest-60 RIDGE t=410 pos=6459 -1 322 speed=2039 grip=-1 flags=255
+TraverseTest-60 RIDGE t=420 pos=6799 -1 262 speed=2039 grip=-1 flags=255
+TraverseTest-60 ASHEN SLIDE head=X=-46.944 Y=4.222 Z=33.746
+TraverseTest-60 RIDGE t=430 pos=7139 -1 262 speed=2039 grip=-1 flags=511
+TraverseTest-60 RIDGE t=440 pos=7478 -1 262 speed=2039 grip=-1 flags=511
+TraverseTest-60 RIDGE t=450 pos=7818 -1 262 speed=2039 grip=-1 flags=511
+TraverseTest-60 RIDGE t=460 pos=8141 -1 252 speed=0 grip=-1 flags=1023
+TraverseTest-60 RIDGE t=470 pos=8142 -1 311 speed=0 grip=-1 flags=1023
+TraverseTest-60 RIDGE t=480 pos=8142 -1 311 speed=0 grip=-1 flags=1023
+TraverseTest-60 RIDGE t=490 pos=8142 -1 311 speed=0 grip=-1 flags=1023
+TraverseTest-60 RIDGE t=500 pos=8142 -1 311 speed=0 grip=-1 flags=1023
+TraverseTest-60 RIDGE t=510 pos=8142 -1 311 speed=0 grip=-1 flags=1023
+TraverseTest-60 RIDGE t=520 pos=8142 -1 311 speed=0 grip=-1 flags=1023
+TraverseTest-60 RIDGE t=530 pos=8142 -1 311 speed=0 grip=-1 flags=1023
+TraverseTest-60 ASHEN ROUTE rig=1 grip=1 draw=1 slide=1
+TraverseTest-60 RIDGE t=540 pos=8142 -1 311 speed=0 grip=-1 flags=1023
+TraverseTest-60 RIDGE t=550 pos=8142 -1 311 speed=0 grip=-1 flags=1023
+TraverseTest-60 RIDGE t=560 pos=8142 -1 311 speed=0 grip=-1 flags=1023
+TraverseTest-60 RIDGE t=570 pos=8142 -1 311 speed=0 grip=-1 flags=1023
+TraverseTest-60 RIDGE t=580 pos=8142 -1 311 speed=0 grip=-1 flags=1023
+TraverseTest-60 RIDGE t=590 pos=8142 -1 311 speed=0 grip=-1 flags=1023
+TraverseTest-60 MISS t=0 pos=0 883 -8 speed=0 flags=32767
+TraverseTest-60 MISS t=20 pos=31 0 -8 speed=355 flags=32767
+TraverseTest-60 MISS t=40 pos=243 0 -8 speed=811 flags=32767
+TraverseTest-60 MISS t=60 pos=565 0 -8 speed=1111 flags=32767
+TraverseTest-60 MISS t=80 pos=962 0 115 speed=0 flags=32767
+TraverseTest-60 MISS t=100 pos=962 0 104 speed=0 flags=32767
+TraverseTest-60 MISS t=120 pos=962 0 -8 speed=0 flags=65535
+TraverseTest-60 MISS t=140 pos=962 0 -8 speed=0 flags=65535
+TraverseTest-60 MISS t=160 pos=962 0 -8 speed=0 flags=65535
+TraverseTest-60 MISS t=180 pos=962 0 -8 speed=0 flags=65535
+TraverseTest-60 MISS t=200 pos=956 0 172 speed=0 flags=65535
+TraverseTest-60 MISS t=220 pos=1067 0 323 speed=425 flags=65535
+TraverseTest-60 MISS t=240 pos=1292 0 322 speed=837 flags=65535
+TraverseTest-60 MISS t=260 pos=1622 0 322 speed=1137 flags=65535
+TraverseTest-60 MISS t=280 pos=2035 0 322 speed=1271 flags=65535
+TraverseTest-60 MISS t=300 pos=2464 0 322 speed=1306 flags=65535
+TraverseTest-60 MISS t=320 pos=2905 0 322 speed=1340 flags=65535
+TraverseTest-60 MISS t=340 pos=3358 0 322 speed=1374 flags=65535
+TraverseTest-60 MISS t=360 pos=3822 0 322 speed=1409 flags=65535
+TraverseTest-60 MISS t=380 pos=4297 0 234 speed=1435 flags=65535
+TraverseTest-60 MISS t=400 pos=4779 0 -8 speed=1460 flags=131071
+TraverseTest-60 MISS t=420 pos=5101 0 137 speed=0 flags=131071
+TraverseTest-60 MISS t=440 pos=5199 0 324 speed=1065 flags=131071
+TraverseTest-60 MISS t=460 pos=5595 0 322 speed=1261 flags=262143
+TraverseTest-60 MISS t=480 pos=6021 0 322 speed=1296 flags=262143
+TraverseTest-60 MISS t=500 pos=6459 0 322 speed=1330 flags=262143
+TraverseTest-60 MISS t=520 pos=6909 0 322 speed=1364 flags=262143
+TraverseTest-60 MISS t=540 pos=7029 0 322 speed=0 flags=262143
+TraverseTest-60 MISS t=560 pos=7029 0 322 speed=0 flags=262143
+TraverseTest-60 MISS t=580 pos=7029 0 322 speed=0 flags=262143
+TraverseTest-120 RIDGE t=0 pos=0 0 -8 speed=0 grip=-1 flags=0
+TraverseTest-120 RIDGE t=20 pos=0 0 -8 speed=0 grip=-1 flags=0
+TraverseTest-120 RIDGE t=40 pos=0 0 -8 speed=0 grip=-1 flags=0
+TraverseTest-120 RIDGE t=60 pos=0 0 -8 speed=0 grip=-1 flags=0
+TraverseTest-120 RIDGE t=80 pos=0 0 -8 speed=0 grip=-1 flags=0
+TraverseTest-120 RIDGE t=100 pos=0 0 -8 speed=0 grip=-1 flags=0
+TraverseTest-120 RIDGE t=120 pos=0 0 -8 speed=0 grip=-1 flags=0
+TraverseTest-120 RIDGE t=140 pos=31 0 -8 speed=355 grip=-1 flags=0
+TraverseTest-120 RIDGE t=160 pos=120 0 -8 speed=661 grip=-1 flags=0
+TraverseTest-120 RIDGE t=180 pos=243 0 -8 speed=811 grip=-1 flags=0
+TraverseTest-120 RIDGE t=200 pos=392 0 -8 speed=961 grip=-1 flags=0
+TraverseTest-120 RIDGE t=220 pos=565 0 -8 speed=1111 grip=-1 flags=1
+TraverseTest-120 RIDGE t=240 pos=763 0 -8 speed=1251 grip=-1 flags=1
+TraverseTest-120 RIDGE t=260 pos=951 0 63 speed=940 grip=-1 flags=3
+TraverseTest-120 RIDGE t=280 pos=956 0 205 speed=0 grip=-1 flags=3
+TraverseTest-120 RIDGE t=300 pos=978 0 324 speed=880 grip=-1 flags=3
+TraverseTest-120 RIDGE t=320 pos=1124 0 322 speed=961 grip=-1 flags=7
+TraverseTest-120 RIDGE t=340 pos=1297 0 322 speed=1111 grip=-1 flags=7
+TraverseTest-120 RIDGE t=360 pos=1496 0 322 speed=1251 grip=-1 flags=7
+TraverseTest-120 RIDGE t=380 pos=1706 0 322 speed=1268 grip=-1 flags=7
+TraverseTest-120 RIDGE t=400 pos=1918 0 322 speed=1286 grip=-1 flags=7
+TraverseTest-120 RIDGE t=420 pos=2134 0 322 speed=1303 grip=-1 flags=7
+TraverseTest-120 RIDGE t=440 pos=2353 0 351 speed=1319 grip=-1 flags=7
+TraverseTest-120 RIDGE t=460 pos=2574 -1 445 speed=1328 grip=-1 flags=15
+TraverseTest-120 RIDGE t=480 pos=2795 -5 457 speed=1328 grip=-1 flags=15
+TraverseTest-120 RIDGE t=500 pos=3024 -5 458 speed=1523 grip=-1 flags=15
+TraverseTest-120 RIDGE t=520 pos=3278 -5 448 speed=1523 grip=-1 flags=15
+TraverseTest-120 RIDGE t=540 pos=3532 -5 428 speed=1523 grip=-1 flags=15
+TraverseTest-120 RIDGE t=560 pos=3786 -5 381 speed=1531 grip=-1 flags=15
+TraverseTest-120 ASHEN GRIP L=X=15.848 Y=-1.188 Z=104.753 R=X=16.065 Y=1.614 Z=116.787
+TraverseTest-120 RIDGE t=580 pos=4136 -2 497 speed=1747 grip=0 flags=31
+TraverseTest-120 RIDGE t=600 pos=4434 -1 545 speed=1736 grip=0 flags=31
+TraverseTest-120 RIDGE t=620 pos=4574 -1 602 speed=1883 grip=-1 flags=63
+TraverseTest-120 RIDGE t=640 pos=4662 -1 634 speed=1885 grip=-1 flags=63
+TraverseTest-120 RIDGE t=660 pos=4750 -1 660 speed=1887 grip=-1 flags=63
+TraverseTest-120 RIDGE t=680 pos=4838 -1 679 speed=1888 grip=-1 flags=63
+TraverseTest-120 RIDGE t=700 pos=4926 -1 693 speed=1890 grip=-1 flags=63
+TraverseTest-120 ASHEN DRAW errors=0.00/0.00
+TraverseTest-120 RIDGE t=720 pos=5014 -1 701 speed=1892 grip=-1 flags=63
+TraverseTest-120 RIDGE t=740 pos=5228 -1 697 speed=1897 grip=-1 flags=127
+TraverseTest-120 RIDGE t=760 pos=5544 -1 627 speed=1903 grip=-1 flags=127
+TraverseTest-120 RIDGE t=780 pos=5862 -1 483 speed=1910 grip=-1 flags=127
+TraverseTest-120 RIDGE t=800 pos=6186 -1 322 speed=2071 grip=-1 flags=255
+TraverseTest-120 RIDGE t=820 pos=6531 -1 322 speed=2071 grip=-1 flags=255
+TraverseTest-120 RIDGE t=840 pos=6876 -1 262 speed=2071 grip=-1 flags=255
+TraverseTest-120 ASHEN SLIDE head=X=-46.991 Y=4.182 Z=33.662
+TraverseTest-120 RIDGE t=860 pos=7222 -1 262 speed=2071 grip=-1 flags=511
+TraverseTest-120 RIDGE t=880 pos=7567 -1 262 speed=2071 grip=-1 flags=511
+TraverseTest-120 RIDGE t=900 pos=7912 -1 262 speed=2071 grip=-1 flags=511
+TraverseTest-120 RIDGE t=920 pos=8137 -1 255 speed=18 grip=-1 flags=1023
+TraverseTest-120 RIDGE t=940 pos=8137 -1 315 speed=0 grip=-1 flags=1023
+TraverseTest-120 RIDGE t=960 pos=8137 -1 315 speed=0 grip=-1 flags=1023
+TraverseTest-120 RIDGE t=980 pos=8137 -1 315 speed=0 grip=-1 flags=1023
+TraverseTest-120 RIDGE t=1000 pos=8137 -1 315 speed=0 grip=-1 flags=1023
+TraverseTest-120 RIDGE t=1020 pos=8137 -1 315 speed=0 grip=-1 flags=1023
+TraverseTest-120 RIDGE t=1040 pos=8137 -1 315 speed=0 grip=-1 flags=1023
+TraverseTest-120 RIDGE t=1060 pos=8137 -1 315 speed=0 grip=-1 flags=1023
+TraverseTest-120 ASHEN ROUTE rig=1 grip=1 draw=1 slide=1
+TraverseTest-120 RIDGE t=1080 pos=8137 -1 315 speed=0 grip=-1 flags=1023
+TraverseTest-120 RIDGE t=1100 pos=8137 -1 315 speed=0 grip=-1 flags=1023
+TraverseTest-120 RIDGE t=1120 pos=8137 -1 315 speed=0 grip=-1 flags=1023
+TraverseTest-120 RIDGE t=1140 pos=8137 -1 315 speed=0 grip=-1 flags=1023
+TraverseTest-120 RIDGE t=1160 pos=8137 -1 315 speed=0 grip=-1 flags=1023
+TraverseTest-120 RIDGE t=1180 pos=8137 -1 315 speed=0 grip=-1 flags=1023
+TraverseTest-120 MISS t=0 pos=0 885 -8 speed=0 flags=32767
+TraverseTest-120 MISS t=40 pos=71 0 -8 speed=541 flags=32767
+TraverseTest-120 MISS t=80 pos=318 0 -8 speed=890 flags=32767
+TraverseTest-120 MISS t=120 pos=666 0 -8 speed=1190 flags=32767
+TraverseTest-120 MISS t=160 pos=962 0 143 speed=0 flags=32767
+TraverseTest-120 MISS t=200 pos=962 0 49 speed=0 flags=32767
+TraverseTest-120 MISS t=240 pos=962 0 -8 speed=0 flags=65535
+TraverseTest-120 MISS t=280 pos=962 0 -8 speed=0 flags=65535
+TraverseTest-120 MISS t=320 pos=962 0 -8 speed=0 flags=65535
+TraverseTest-120 MISS t=360 pos=962 0 -8 speed=0 flags=65535
+TraverseTest-120 MISS t=400 pos=956 0 172 speed=0 flags=65535
+TraverseTest-120 MISS t=440 pos=1071 0 322 speed=437 flags=65535
+TraverseTest-120 MISS t=480 pos=1299 0 322 speed=844 flags=65535
+TraverseTest-120 MISS t=520 pos=1632 0 322 speed=1144 flags=65535
+TraverseTest-120 MISS t=560 pos=2045 0 322 speed=1272 flags=65535
+TraverseTest-120 MISS t=600 pos=2475 0 322 speed=1307 flags=65535
+TraverseTest-120 MISS t=640 pos=2917 0 322 speed=1341 flags=65535
+TraverseTest-120 MISS t=680 pos=3369 0 322 speed=1375 flags=65535
+TraverseTest-120 MISS t=720 pos=3834 0 322 speed=1410 flags=65535
+TraverseTest-120 MISS t=760 pos=4309 0 229 speed=1436 flags=65535
+TraverseTest-120 MISS t=800 pos=4791 0 -8 speed=1461 flags=131071
+TraverseTest-120 MISS t=840 pos=5101 0 144 speed=0 flags=131071
+TraverseTest-120 MISS t=880 pos=5208 0 324 speed=1070 flags=131071
+TraverseTest-120 MISS t=920 pos=5606 0 322 speed=1262 flags=262143
+TraverseTest-120 MISS t=960 pos=6032 0 322 speed=1297 flags=262143
+TraverseTest-120 MISS t=1000 pos=6470 0 322 speed=1331 flags=262143
+TraverseTest-120 MISS t=1040 pos=6920 0 322 speed=1365 flags=262143
+TraverseTest-120 MISS t=1080 pos=7029 0 322 speed=0 flags=262143
+TraverseTest-120 MISS t=1120 pos=7029 0 322 speed=0 flags=262143
+TraverseTest-120 MISS t=1160 pos=7029 0 322 speed=0 flags=262143

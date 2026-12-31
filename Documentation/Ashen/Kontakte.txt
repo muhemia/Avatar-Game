@@ -1,0 +1,16 @@
+VerifyFinal.log RIG DIST hand_l 0.0
+VerifyFinal.log RIG DIST foot_l 0.0
+VerifyFinal.log RIG DIST hand_r 0.0
+VerifyFinal.log RIG DIST foot_r 0.0
+VerifyFinal.log ASHEN verified
+VerifyFinal.log ASHEN verified 9 clips
+AshenStudy.log MONDHAIN Map=Traverse Habitat=1 Reference=0
+AshenStudy.log ASHEN STUDY flags=15 bones=77 shots=1
+AshenSide.log MONDHAIN Map=Traverse Habitat=1 Reference=0
+AshenSide.log ASHEN SIDE flags=1023
+Starttest.log MONDHAIN Map=Traverse Habitat=1 Reference=0
+Starttest.log AUDIO TEST sliders=1 assets=1 loop=1
+Starttest.log MOON RESULT frame=96 x=0 flags=7 shots=0 hits=0 claimed=0
+AudioSingle-MoonBird-60.log PASS, Buffer Underrun = 0
+AudioSingle-MoonBow-60.log PASS, Buffer Underrun = 0
+AudioSingle-MoonFauna-60.log PASS, Buffer Underrun = 0

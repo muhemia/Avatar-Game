@@ -1,0 +1,5 @@
+{
+ "FileVersion":3, "EngineAssociation":"5.9", "Category":"Games", "Description":"Mondhain_V1",
+ "Modules":[{"Name":"SpielPrototyp","Type":"Runtime","LoadingPhase":"Default"},{"Name":"MondhainEditor","Type":"UncookedOnly","LoadingPhase":"PreDefault"}],
+ "Plugins":[{"Name":"ProceduralMeshComponent","Enabled":true},{"Name":"PythonScriptPlugin","Enabled":true,"TargetAllowList":["Editor"]},{"Name":"EditorScriptingUtilities","Enabled":true,"TargetAllowList":["Editor"]}]
+}

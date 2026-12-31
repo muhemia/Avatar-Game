@@ -1,0 +1,20 @@
+        {
+        {{-15300,900,420},{-14950,700,400},{4,-12,0},{6,-9,0},74,17},
+        {{-900,-900,4760},{-650,-1050,4740},{-6,-130,0},{-5,-122,0},80,15},
+        {{-9900,12300,420},{-9600,13300,440},{6,64,0},{5,58,0},78,14},
+        {{-6900,-9800,260},{-7100,-9950,300},{2,212,0},{4,218,0},76,14}},
+        {-17000,-7500,3600},{60,35,-55},{-1500,0,2600},
+        TEXT("Wo die Wolken an Stein stoßen, beginnt der Violettgrat."),
+        TEXT("Der Violettgrat kennt jetzt deinen Schritt, Ashen."),
+        TEXT("Der Berg gibt, wer ihm folgt, bekommt."),
+        {
+            {TEXT("Gratbock"),TEXT("der Gratbock"),TEXT("Der Gratbock zieht rund um den Berg."),TEXT("Gratbock   ·   Zieht im Tal um den Berg, ruhig nähern, danach der Fährte folgen"),TEXT("Zieht seine Runde um den Fuß des Berges und flieht weit. Seine Hörner sind aus Amethyst.")},
+            {TEXT("Kristallbüffel"),TEXT("der Kristallbüffel"),TEXT("Der Kristallbüffel wacht im Nordwesten."),TEXT("Kristallbüffel   ·   Wacht im Nordwesten. Vor einen Felsen locken, ausweichen, dann in die Flanke"),TEXT("Wacht zwischen den Reibefelsen. Prallt er gegen Stein, öffnen sich seine Platten.")},
+            {TEXT("Gratgeier"),TEXT("der Gratgeier"),TEXT("Der Gratgeier kreist um den Gipfel."),TEXT("Gratgeier   ·   Rastet auf den Felsnadeln am Pfad. Langsam gehen, im Flug weit vorhalten"),TEXT("Rastet auf hohen Felsnadeln neben dem Pfad und ruft nach der Landung. Verliert helle Federn.")}},
+        TEXT("Finde den Gratbock im Tal   ·   Die Raute oben zeigt die Richtung"),
+        TEXT("Er flieht   ·   Dranbleiben, er läuft im Kreis um den Berg"),
+        TEXT("Stell dich vor einen Felsen   ·   Wenn er losstürmt, zur Seite springen"),
+        TEXT("Kristallbüffel   ·   Seitlich ausweichen"),
+        TEXT("Auf der Felsnadel"),
+        TEXT("Weitere Tiere der Berge"),
+        {{TEXT("Gratbock"),TEXT("Gratböcke")},{TEXT("Schneeluchs"),TEXT("Schneeluchse")},{TEXT("Pfeifmurmel"),TEXT("Pfeifmurmel")}}

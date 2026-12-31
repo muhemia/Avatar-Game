@@ -1,0 +1,36 @@
+AshBrake-60|COAST 198 0.0 0.00
+Main-120|MOON RESULT frame=1300 x=9403 flags=127 shots=0 hits=0 claimed=0
+Main-30|MOON RESULT frame=377 x=9489 flags=127 shots=0 hits=0 claimed=0
+Main-60|MOON RESULT frame=683 x=9408 flags=127 shots=0 hits=0 claimed=0
+MoonArrow-120|ARROW RESULT flags=255
+MoonArrow-30|ARROW RESULT flags=255
+MoonArrow-60|ARROW RESULT flags=255
+MoonArt-60|MOON RESULT frame=539 x=-7229 flags=1023 shots=0 hits=0 claimed=0
+MoonBird-60|BIRD RESULT flags=3 life=0.00 perch=0 hits=1
+MoonBow-60|MOON RESULT frame=540 x=-8756 flags=3 shots=1 hits=1 claimed=1
+MoonChase-120|CHASE RESULT flags=255 shots=1 branch=-4412
+MoonChase-30|CHASE RESULT flags=255 shots=1 branch=-4349
+MoonChase-60|CHASE RESULT flags=255 shots=1 branch=-4430
+MoonClimb-120|CLIMB RESULT hz=120 flags=16777215
+MoonClimb-30|CLIMB RESULT hz=30 flags=16777215
+MoonClimb-60|CLIMB RESULT hz=60 flags=16777215
+MoonControl-60|INPUT TEST flags=2047
+MoonFauna-60|FAUNA peak=75.0000 height=924 flags=262143
+MoonFlow-120|FLOW hz=120 brake-cm=257.47 flags=2047
+MoonFlow-30|FLOW hz=30 brake-cm=258.11 flags=2047
+MoonFlow-60|FLOW hz=60 brake-cm=257.47 flags=2047
+MoonFork-60|FORK RESULT flags=15
+MoonGround-60|MOON RESULT frame=803 x=9420 flags=32 shots=0 hits=0 claimed=0
+MoonHigh-120|HIGH RESULT flags=511 shots=1 branch=-4296
+MoonHigh-30|HIGH RESULT flags=511 shots=1 branch=-4222
+MoonHigh-60|HIGH RESULT flags=511 shots=1 branch=-4353
+MoonHunt-60|HUNT RESULT flags=127 dodge=1217.9 notice=
+MoonLanes-60|MOON RESULT frame=937 x=8247 flags=4064 shots=0 hits=0 claimed=0
+MoonMenu-60|MOON RESULT frame=96 x=-10200 flags=7 shots=0 hits=0 claimed=0
+MoonPark-120|PARK RESULT hz=120 flags=65535 combo=63 checks=31 peak=2700.0
+MoonPark-30|PARK RESULT hz=30 flags=65535 combo=63 checks=31 peak=2620.6
+MoonPark-60|PARK RESULT hz=60 flags=65535 combo=63 checks=31 peak=2675.9
+MoonTour-30|TOUR RESULT hz=30 finish=1 flags=255 time=131.63 x=300077
+MoonTurn-60|TURN mode=0 yaw=73.9 speed=1900
+MoonWall-60|MOON RESULT frame=315 x=-10200 flags=47 shots=0 hits=0 claimed=0
+MoonWild-60|WILD 2400 wp=53 8912 3006 speed=1180 flags=15

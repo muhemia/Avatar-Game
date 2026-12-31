@@ -1,0 +1,4 @@
+# Dateien unverändert speichern
+* -text
+*.uasset linguist-vendored
+*.umap linguist-vendored

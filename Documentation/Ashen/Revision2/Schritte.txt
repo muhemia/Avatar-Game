@@ -1,0 +1,4 @@
+Lauf | Frames 69-150 | 22.5 km/h | 3.19 Schritte/s | Beckenhub 6.67 cm
+Stützpaare L/R 8/7 | Versatz in Laufrichtung pro Schritt der Simulation im Mittel 0.01 cm, maximal 0.06 cm | Gegenarm vorne 4/4
+Sprint | Frames 250-322 | 50.8 km/h | 4.35 Schritte/s | Beckenhub 8.87 cm
+Stützpaare L/R 4/3 | Versatz in Laufrichtung pro Schritt der Simulation im Mittel 0.03 cm, maximal 0.07 cm | Gegenarm vorne 5/5

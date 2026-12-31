@@ -1,0 +1,28 @@
+MONDHAIN 2 - Drei Ashen, drei Welten
+
+Starten: Doppelklick auf Mondhain.exe
+Der ganze Ordner gehört zusammen. Zum Weitergeben den kompletten Ordner kopieren oder als ZIP packen.
+Warnt Windows beim ersten Start vor einer unbekannten App: "Weitere Informationen", dann "Trotzdem ausführen".
+Startet das Spiel nicht, einmal Engine\Extras\Redist\en-us\vc_redist.x64.exe ausführen.
+
+Voraussetzung: Windows 10 oder 11, 64 Bit, Grafikkarte mit DirectX 12 und Shader Model 6.
+Ruckelt es: Einstellungen, Grafik auf "hoch" oder "mittel".
+
+Drei Ashen, drei Welten (Hauptmenü, Spiel beginnen oder Jäger wählen)
+Der Rote       Bogen, im Leuchtwald
+Der Gelbe      Speer, in der Wüste
+Die Violette   Sicheln, auf dem Violettgrat
+Jeder hat einen eigenen Spielstand. Die Tageszeit läuft mit, ein Tag dauert 24 Minuten.
+
+Steuerung
+W A S D       Gehen, mit Shift rennen, mit Strg links schleichen
+Leertaste     Springen, in der Luft noch einmal
+C             Rutschen, ducken
+Q             Klettern, Kante greifen
+E             Liane halten, Tier bergen
+Maus rechts   Zielen in Zeitlupe
+Maus links    Bogen spannen oder Speer ausholen, loslassen zum Schießen
+              Mit den Sicheln: klicken für einen Hieb, halten und loslassen zum Sprung
+J             Tier wählen, O Ortung, R neu starten, Esc Pause
+
+Der Spielstand liegt unter %LOCALAPPDATA%\Mondhain_V1\Saved und wird von selbst geschrieben.

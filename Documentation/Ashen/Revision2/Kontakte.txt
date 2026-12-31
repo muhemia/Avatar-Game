@@ -1,0 +1,22 @@
+Rev2FinalRig.log RIG DIST hand_l 0.0
+Rev2FinalRig.log RIG DIST foot_l 0.0
+Rev2FinalRig.log RIG DIST hand_r 0.0
+Rev2FinalRig.log RIG DIST foot_r 0.0
+Rev2FinalRig.log ASHEN verified
+Rev2FinalRig.log ASHEN verified 3 LODs, Blink and Focus
+Rev2FinalRig.log ASHEN verified 10 clips
+AshenStudy.log MONDHAIN Map=Traverse Habitat=1 Reference=0
+AshenStudy.log ASHEN FACE 74 blink=1.000 focus=0.000
+AshenStudy.log ASHEN DETAIL frame=137 lod=1 bones=77 visible=1
+AshenStudy.log ASHEN DETAIL frame=163 lod=2 bones=77 visible=1
+AshenStudy.log ASHEN FACE 260 blink=0.000 focus=0.840
+AshenStudy.log ASHEN DRAW palms=3.17/6.70 shaft=8.51 height=8.31 fingers=4.95 hook=3.23 string=0.00
+AshenStudy.log ASHEN STUDY flags=15 bones=77 shots=1
+AshenRun.log MONDHAIN Map=Traverse Habitat=1 Reference=0
+AshenRun.log ASHEN SPRINT flags=7
+AshenSide.log MONDHAIN Map=Traverse Habitat=1 Reference=0
+AshenSide.log ASHEN DRAW palms=3.17/6.70 shaft=8.51 height=8.28 fingers=4.95 hook=3.23 string=0.00
+AshenSide.log ASHEN SIDE flags=1023
+Starttest.log MONDHAIN Map=Traverse Habitat=1 Reference=0
+Starttest.log AUDIO TEST sliders=1 assets=1 loop=1
+Starttest.log MOON RESULT frame=96 x=0 flags=7 shots=0 hits=0 claimed=0

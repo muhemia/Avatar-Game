@@ -1,0 +1,28 @@
+# name x y z yaw pitch fov · g = above the floor · see Waldblicke.txt
+BSpiel spiel
+BStart -14900 500 g330 0 2 88
+BPfad -10900 -900 g300 -62 8 88
+BWand -9300 -4400 g720 -52 4 88
+BSeil -7500 -6600 g700 -40 6 88
+BNadel -5300 -9000 g700 -18 10 88
+BOst 6300 2300 g900 230 6 88
+BGipfel -900 -900 g520 40 -8 92
+BPanorama -15500 -9000 2600 32 -6 92
+BVogel 14000 -14000 9500 135 -28 80
+BKlamm -9950 13300 g420 62 6 88
+BKlamm2 1500 15650 g520 10 6 88
+BSee -6900 -9900 g320 212 0 88
+BHang 1200 -200 g500 2 -20 90
+BBock velis 60 -520 40
+BBock2 velis 420 -300 60
+BBueffel keiler 420 -480 70
+BBueffel2 keiler 300 620 90
+BGeier vogel 150 -330 -40
+BGeier2 vogel 260 -200 60
+BHerde 6300 -8200 g170 -45 -4 70
+BMurmel -12500 1850 g70 140 -6 60
+BLuchs -4250 11450 g130 138 -6 60
+BMurmel2 -12100 1500 g140 135 -14 50
+BMurmel3 -13600 2300 g90 0 -6 60
+BLuchs2 -4832 11300 g160 90 -10 60
+BLuchs3 -5600 12300 g200 -25 -10 60

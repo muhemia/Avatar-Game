@@ -1,0 +1,28 @@
+# name x y z yaw pitch fov · g = above the floor · spiel = the normal game camera at the start
+Spiel spiel
+Start -11500 -2300 g330 14 -3 88
+Uebersicht -11500 -5200 2600 26 -16 90
+Aquaedukt -4200 -3100 g200 62 6 88
+Wand -5000 -1250 560 8 -2 85
+Liane -2300 -950 640 5 10 88
+Turm 700 900 g300 -38 14 85
+Viadukt 4600 -5200 g320 168 10 88
+Oase -5900 2500 g230 24 -3 88
+OaseOben -700 6400 1500 224 -26 88
+Bogen -7300 6500 g220 132 8 85
+Bruecke 5000 5600 1650 -112 -10 88
+Nord 4700 8900 700 176 -6 88
+Sued -8800 -5600 800 -20 -10 88
+Salz 6700 -8300 g260 -38 -8 85
+Duene 9000 1500 g400 10 -4 88
+Boden -9300 -2600 g90 20 -14 75
+Busch -8000 5600 g140 40 -4 80
+Herde 400 2900 g220 60 -4 75
+Herde2 -9600 4300 g240 55 -6 80
+Fuchs -4500 -2250 g110 -42 -8 60
+Sahir1 velis 60 -520 40
+Sahir2 velis 420 -300 60
+Panzer1 keiler 420 -480 70
+Panzer2 keiler 300 620 90
+Geier1 vogel 150 -330 -40
+Geier2 vogel 260 -200 60
