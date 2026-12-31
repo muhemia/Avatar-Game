@@ -10,7 +10,7 @@
 Fertiges Spiel: `Avatar_Game\Mondhain_2.1\Mondhain.exe` (Shipping, 1.411 MB). Mondhain_2 bleibt daneben spielbar, beide benutzen dieselben Spielstände. Enthält Klettern der Violetten, Savanne mit Glutmähne und Kronengnus, Schleichen als Schalter und Spürsinn.
 
 - **Vorspann der Savanne:** Die Glutmähne stand hinter hohem Gras. Die Kamera sucht jetzt Seite und Höhe mit den wenigsten Halmen (GroveReise.cpp), dazu eine eigene Zeile im Bild.
-- **Sprung beim Klettern** (nachgereicht, Wunsch vom 31.12.2026): Leertaste springt an der Wand immer nach oben, auch ohne W, bei allen drei Ashen, und an der Kante hinüber. Nur S + Leertaste stößt ab. `Tests/Klettersprung.inl`, je 4 von 4 bei 60 Hz, danach `Gesamt.ps1 -Hz 60` 37 von 37. Die Vergleichskarten behalten den alten Abstoß.
+- **Sprung beim Klettern** (nachgereicht, Wunsch vom 31.12.2026): Leertaste springt an der Wand immer nach oben, auch ohne W, bei allen drei Ashen, und an der Kante hinüber. Nur S + Leertaste stößt ab. `Tests/Klettersprung.inl`, je 4 von 4 bei 60 Hz, danach `Gesamt.ps1 -Hz 60` 37 von 37. Klettern, Bergwege und Abläufe bei 30 und 120 Hz je 14 von 14, Vergleichsserie auf den alten Karten 39 von 39. Die Vergleichskarten behalten den alten Abstoß.
 - **Shipping** braucht in GroveGameMode.cpp den Include für PoseableMeshComponent außerhalb des Testblocks. Die Testversion fällt darauf nicht herein, deshalb nach neuen Includes immer auch Shipping bauen.
 
 | Prüfung in der gebauten Testversion | Ergebnis |
