@@ -2,7 +2,7 @@
 blender -b --factory-startup -P Tools/Leuchtwald/Huelle.py -> Art/Leuchtwald/Formen/Stammhuelle.fbx"""
 import bpy
 from pathlib import Path
-R=Path(__file__).resolve().parents[2]; bpy.ops.wm.open_mainfile(filepath=str(R.parent/'Spiel_v_alpha/Import/Lichtwald/Urwald.blend'))
+R=Path(__file__).resolve().parents[2]; bpy.ops.wm.open_mainfile(filepath=str(R/'Vorlagen/Spiel_v_alpha/Import/Lichtwald/Urwald.blend'))
 o=bpy.data.objects['tree_Urwald']; k=[s.name for s in o.material_slots].index('jacaranda_tree_trunk'); M=o.matrix_world; v=[M@x.co for x in o.data.vertices]
 f=[tuple(p.vertices) for p in o.data.polygons if p.material_index==k and v[p.vertices[0]].z<46]; use={i:n for n,i in enumerate(sorted({i for q in f for i in q}))}
 me=bpy.data.meshes.new('Stammhuelle'); me.from_pydata([v[i] for i in use],[],[[use[i] for i in q] for q in f]); h=bpy.data.objects.new('Stammhuelle',me); bpy.context.collection.objects.link(h)

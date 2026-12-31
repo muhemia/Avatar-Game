@@ -1,7 +1,7 @@
 """Imports the own textures and wood pieces and builds their materials. Tools/Leuchtwald/Unreal.ps1 Stoffe [-Extra '-nurstoffe' or '-teile=M1+M2']"""
 import unreal as u, json
 from pathlib import Path
-root=Path(__file__).resolve().parents[2]; assert root.name in ('Mondhain_V1_ClaudeKopie','Mondhain_V1_Wald')
+root=Path(__file__).resolve().parents[2]; assert root.name in ('Mondhain_V1_ClaudeKopie','Mondhain_V1_Wald','Mondhain_V1_Berge')
 E=u.EditorAssetLibrary; T=u.AssetToolsHelpers.get_asset_tools(); M=u.MaterialEditingLibrary; D='/Game/Leuchtwald'; src=root/'Art/Leuchtwald'; P=lambda *a:u.log('PROBE '+' '.join(map(str,a)))
 u.AssetRegistryHelpers.get_asset_registry().scan_paths_synchronous(['/Game'],True)
 def put(o,**k): [o.set_editor_property(a,b) for a,b in k.items()]; return o

@@ -2,7 +2,7 @@
 Must run without -TiereImport in effect for the meshes, they are only named by the classes and load in the game."""
 import unreal as u, json, math, random
 from pathlib import Path
-root=Path(__file__).resolve().parents[2]; assert root.name in ('Mondhain_V1_ClaudeKopie','Mondhain_V1_Wald'); P=lambda *a:u.log('PROBE '+' '.join(map(str,a))); V=u.Vector
+root=Path(__file__).resolve().parents[2]; assert root.name in ('Mondhain_V1_ClaudeKopie','Mondhain_V1_Wald','Mondhain_V1_Berge'); P=lambda *a:u.log('PROBE '+' '.join(map(str,a))); V=u.Vector
 K=json.loads((root/'Art/Leuchtwald/Karte.json').read_text()); N=K['size']; H=K['heights']; cell=K['cell']
 def hz(x,y):
     fx=x/cell+(N-1)/2; fy=y/cell+(N-1)/2; i,j=int(fx),int(fy); a,b=fx-i,fy-j; h=lambda i,j:H[j*N+i]; return (h(i,j)*(1-a)+h(i+1,j)*a)*(1-b)+(h(i,j+1)*(1-a)+h(i+1,j+1)*a)*b

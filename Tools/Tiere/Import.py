@@ -2,7 +2,7 @@
 Needs -TiereImport, otherwise the game mode holds the assets and the editor aborts."""
 import unreal as u
 from pathlib import Path
-root=Path(__file__).resolve().parents[2]; cl=u.SystemLibrary.get_command_line().lower(); assert root.name in ('Mondhain_V1_ClaudeKopie','Mondhain_V1_Wald') and '-tiereimport' in cl
+root=Path(__file__).resolve().parents[2]; cl=u.SystemLibrary.get_command_line().lower(); assert root.name in ('Mondhain_V1_ClaudeKopie','Mondhain_V1_Wald','Mondhain_V1_Berge') and '-tiereimport' in cl
 u.AssetRegistryHelpers.get_asset_registry().scan_paths_synchronous(['/Game'],True)
 E=u.EditorAssetLibrary; T=u.AssetToolsHelpers.get_asset_tools(); M=u.MaterialEditingLibrary; B=u.BlendMode; P=lambda *a:u.log('PROBE '+' '.join(map(str,a))); save=lambda o:E.save_loaded_asset(o,False)
 def tex(D,src,n,kind):

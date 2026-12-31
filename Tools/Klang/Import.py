@@ -1,7 +1,7 @@
 """Imports Saved/Klang as Sound Waves. Tools/Klang/Unreal.ps1. Strom and Vogelrufe keep their old place, the map refers to them."""
 import unreal as u
 from pathlib import Path
-root=Path(__file__).resolve().parents[2]; assert root.name in ('Mondhain_V1_ClaudeKopie','Mondhain_V1_Wald')
+root=Path(__file__).resolve().parents[2]; assert root.name in ('Mondhain_V1_ClaudeKopie','Mondhain_V1_Wald','Mondhain_V1_Berge')
 E=u.EditorAssetLibrary; T=u.AssetToolsHelpers.get_asset_tools(); import os; files=[f for f in sorted((root/'Saved/Klang').glob('*.wav')) if f.stem.startswith(tuple(os.environ.get('KLANG_NUR','').split(',')))]; # KLANG_NUR=Speer,Sichel imports only these
 LOOP={'Rutschen','Fahrtwind','Nachtwald','Strom','Vogelrufe','Musik_Thema','Musik_Jagd_Puls','Musik_Jagd_Trommel'}
 tasks=[]

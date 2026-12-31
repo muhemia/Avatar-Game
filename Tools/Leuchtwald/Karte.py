@@ -2,7 +2,7 @@
 Replaces the map. After manual edits in the editor use -Extra '-nurlicht', which only sets light and fog again."""
 import unreal as u, json
 from pathlib import Path
-root=Path(__file__).resolve().parents[2]; assert root.name in ('Mondhain_V1_ClaudeKopie','Mondhain_V1_Wald')
+root=Path(__file__).resolve().parents[2]; assert root.name in ('Mondhain_V1_ClaudeKopie','Mondhain_V1_Wald','Mondhain_V1_Berge')
 E=u.EditorAssetLibrary; T=u.AssetToolsHelpers.get_asset_tools(); V=u.Vector; D='/Game/Leuchtwald'; MAP='/Game/Maps/Leuchtwald'; P=lambda *a:u.log('PROBE '+' '.join(map(str,a)))
 u.AssetRegistryHelpers.get_asset_registry().scan_paths_synchronous(['/Game'],True)
 data=json.loads((root/'Art/Leuchtwald/Karte.json').read_text()); only='-nurlicht' in u.SystemLibrary.get_command_line().lower()

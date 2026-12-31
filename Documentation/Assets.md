@@ -2,14 +2,14 @@
 
 Die technische Karte Traverse besteht aus platzierten Unreal-Objekten. Das Würfelmesh aus /Engine/BasicShapes/Cube und die Standardschrift für TextRender stammen aus der installierten Unreal Engine 5.9. Für Engine-Inhalte gelten die Unreal-Bedingungen. Die sechs einfarbigen Materialien in Content/Materials, Anordnung, Markierungen und Beschriftung wurden für diese Messstrecke erstellt.
 
-Die Ausgangsdateien für das Laufzeitmodul, die Testdaten, Integration16, die sieben M_*-Materialien im Wurzelverzeichnis sowie Content/Sounds und Content/Atelier stammen aus dem lokalen Git-Stand gameplay-1.6 (abbbaf4dbc84b2d17ae336a744c2fc245f10fc6e). [Angaben zu Ashen und den früheren Blender-Quellen](../../SpielPrototyp_1.0/Blender/README.md). Die Quellprojekte bleiben unverändert.
+Die Ausgangsdateien für das Laufzeitmodul, die Testdaten, Integration16, die sieben M_*-Materialien im Wurzelverzeichnis sowie Content/Sounds und Content/Atelier stammen aus dem lokalen Git-Stand gameplay-1.6 (abbbaf4dbc84b2d17ae336a744c2fc245f10fc6e). [Angaben zu Ashen und den früheren Blender-Quellen](../Vorlagen/SpielPrototyp_1.0/Blender/README.md). Die Quellprojekte bleiben unverändert.
 
 In Phase 1 verwendeten Jäger, Tiere und Ausrüstung die Testdarstellung aus der Jagdwelt. Auf Traverse übernimmt seit Phase 2 BP_Ashen die Spielerrolle.
 
 ## Phase 2 · Ashen
 
-- Grundlage ist [Ashen Modell 02](../../Spiel_v_alpha/Charakter/Ashen/Modell02/Ashen.blend). Herkunft und Lizenzen der MakeHuman-Daten und des MPFB-Grundrigs sind in der [Quellenliste](../../Spiel_v_alpha/ASSETS.md) dokumentiert. [Lokale CC0-Lizenz](../Art/Ashen/CC0.md). Die Freigabe der Basis bezieht sich auf diese Daten.
-- Modell, Kleidungsstücke, Haarflächen, Pigmente und Detailtexturen stammen aus dem eigenen Ashen-Projekt und der Überarbeitung in [Art/Ashen](../Art/Ashen). [Materialzuordnung](../Art/Ashen/Slots.json). Bogen, Köcher und Pfeil verwenden die lokalen Modelle aus [Mondhain.blend](../../SpielPrototyp_1.0/Blender/Mondhain.blend), die Sehne stammt aus Modell 02.
+- Grundlage ist [Ashen Modell 02](../Vorlagen/Spiel_v_alpha/Charakter/Ashen/Modell02/Ashen.blend). Herkunft und Lizenzen der MakeHuman-Daten und des MPFB-Grundrigs sind in der [Quellenliste](../Vorlagen/Spiel_v_alpha/ASSETS.md) dokumentiert. [Lokale CC0-Lizenz](../Art/Ashen/CC0.md). Die Freigabe der Basis bezieht sich auf diese Daten.
+- Modell, Kleidungsstücke, Haarflächen, Pigmente und Detailtexturen stammen aus dem eigenen Ashen-Projekt und der Überarbeitung in [Art/Ashen](../Art/Ashen). [Materialzuordnung](../Art/Ashen/Slots.json). Bogen, Köcher und Pfeil verwenden die lokalen Modelle aus [Mondhain.blend](../Vorlagen/SpielPrototyp_1.0/Blender/Mondhain.blend), die Sehne stammt aus Modell 02.
 - Die Rigs, die Bindungen der Ausrüstung, die Materialien in Unreal und die Animationen sind Projektarbeit. Die neun Animationen wurden aus Bewegungen der spielbaren Figur aufgezeichnet. [Aufnahmen und Details](Ashen/README.md).
 - Kosten für diesen Schritt 0 €. Ausschließlich lokale Ressourcen und vorhandene Software. Keine Käufe, neuen Konten, externen Asset-Downloads oder zusätzlichen Installationen.
 
@@ -30,7 +30,7 @@ In Phase 1 verwendeten Jäger, Tiere und Ausrüstung die Testdarstellung aus der
 
 ## Leuchtwald · 31.12.2026
 
-- Bäume, Farne, Felsen, Wurzeln, Kelche, Wasser, Rinden- und Bodentexturen sowie die Klangkulisse stammen aus dem eigenen Projekt [Spiel_v_alpha](../../Spiel_v_alpha/ASSETS.md) und liegen als Kopie unter Content/Mondhain. Die Vorlagen sind Poly-Haven-Assets unter CC0, die Einzelnachweise stehen in der verlinkten Liste. Die Wasser-Normale stammt aus der installierten Unreal Engine.
+- Bäume, Farne, Felsen, Wurzeln, Kelche, Wasser, Rinden- und Bodentexturen sowie die Klangkulisse stammen aus dem eigenen Projekt [Spiel_v_alpha](../Vorlagen/Spiel_v_alpha/ASSETS.md) und liegen als Kopie unter Content/Mondhain. Die Vorlagen sind Poly-Haven-Assets unter CC0, die Einzelnachweise stehen in der verlinkten Liste. Die Wasser-Normale stammt aus der installierten Unreal Engine.
 - Alle bespielbaren Holzteile, die Pilzstufen, die Moostextur und die Bodenkarte sind eigene Projektarbeit aus Tools/Leuchtwald. Die Kollision der Riesenstämme ist eine vereinfachte Fassung des vorhandenen Baummodells.
 - Keine Downloads, keine neuen Programme, Kosten 0 €.
 

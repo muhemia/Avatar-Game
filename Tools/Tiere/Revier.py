@@ -3,7 +3,7 @@ Tools/Tiere/Unreal.ps1 Revier [-Extra '-formen'] Only touches the folder "Tiere"
 Run it again after Tools/Leuchtwald/Neu.ps1. Heights come from Plan.py, like the map itself."""
 import unreal as u, json, math, sys
 from pathlib import Path
-root=Path(__file__).resolve().parents[2]; assert root.name in ('Mondhain_V1_ClaudeKopie','Mondhain_V1_Wald')
+root=Path(__file__).resolve().parents[2]; assert root.name in ('Mondhain_V1_ClaudeKopie','Mondhain_V1_Wald','Mondhain_V1_Berge')
 E=u.EditorAssetLibrary; T=u.AssetToolsHelpers.get_asset_tools(); M=u.MaterialEditingLibrary; V=u.Vector; D='/Game/Tiere'; P=lambda *a:u.log('PROBE '+' '.join(map(str,a)))
 u.AssetRegistryHelpers.get_asset_registry().scan_paths_synchronous(['/Game'],True)
 def put(o,**k): [o.set_editor_property(a,b) for a,b in k.items()]; return o

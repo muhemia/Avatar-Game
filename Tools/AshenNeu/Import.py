@@ -3,7 +3,7 @@ import unreal as u,sys
 from pathlib import Path
 root=Path(__file__).resolve().parents[2]; sys.path.insert(0,str(Path(__file__).parent))
 import importlib,Held as H; importlib.reload(H) # HELD=Gelb or Violett builds the other two, needs -HeldImport
-assert Path(u.Paths.convert_relative_path_to_full(u.Paths.get_project_file_path())).resolve()==(root/'Mondhain_V1.uproject').resolve() and root.name=='Mondhain_V1_ClaudeKopie'
+assert Path(u.Paths.convert_relative_path_to_full(u.Paths.get_project_file_path())).resolve()==(root/'Mondhain_V1.uproject').resolve() and root.name in ('Mondhain_V1_ClaudeKopie','Mondhain_V1_Berge')
 u.AssetRegistryHelpers.get_asset_registry().scan_paths_synchronous(['/Game'],True)
 E=u.EditorAssetLibrary; T=u.AssetToolsHelpers.get_asset_tools(); M=u.MaterialEditingLibrary; D='/Game/Characters/Ashen/'+('Neu' if H.ROT else H.NAME); O='/Game/Characters/Ashen/'; src=H.art
 P=lambda *a:u.log('PROBE '+' '.join(map(str,a)))

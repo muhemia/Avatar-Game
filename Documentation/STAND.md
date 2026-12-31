@@ -1,6 +1,6 @@
-# Stand · Mondhain_V1_ClaudeKopie
+# Stand · Mondhain_V1_Berge
 
-31.12.2026 · Branch `claude/ashen-neubau`, nur lokal, nichts hochgeladen. Mondhain_V1 ist unverändert. Übergabestand ist der Tag `figuren-v1`, davor `mondhain-1.0`.
+31.12.2026 · Branch `claude/berge`. Alle früheren Zweige stecken in diesem Verlauf. Die öffentliche Kopie liegt auf https://github.com/muhemia/Avatar-Game und wird mit `Tools/GitHub.py` abgeglichen. Die Vorgeschichte steht in [ENTWICKLUNG.md](ENTWICKLUNG.md), übernommene Quellen der alten Ordner liegen in `Vorlagen` (nur lokal).
 
 **Fertiges Spiel:** `Avatar_Game/Mondhain_2.1/Mondhain.exe`, gebaut als `Windows/Mondhain/Mondhain.exe` doppelklicken (nicht im Git, mit `Tools/Paket.ps1` neu gebaut).
 

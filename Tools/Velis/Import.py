@@ -2,7 +2,7 @@
 -VelisImport is required, otherwise the game mode holds the assets and the editor aborts."""
 import unreal as u
 from pathlib import Path
-root=Path(__file__).resolve().parents[2]; assert root.name=='Mondhain_V1_ClaudeKopie' and '-velisimport' in u.SystemLibrary.get_command_line().lower()
+root=Path(__file__).resolve().parents[2]; assert root.name in ('Mondhain_V1_ClaudeKopie','Mondhain_V1_Berge') and '-velisimport' in u.SystemLibrary.get_command_line().lower()
 u.AssetRegistryHelpers.get_asset_registry().scan_paths_synchronous(['/Game'],True)
 E=u.EditorAssetLibrary; T=u.AssetToolsHelpers.get_asset_tools(); M=u.MaterialEditingLibrary; D='/Game/Characters/Velis'; src=root/'Art/Velis'; P=lambda *a:u.log('PROBE '+' '.join(map(str,a)))
 save=lambda o:E.save_loaded_asset(o,False)

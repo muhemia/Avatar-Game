@@ -57,3 +57,6 @@ __pycache__/
 
 # Vorschaubilder der Savannentiere
 /Art/Wueste/Tiere/Vorschau/
+
+# Uebernommene Quellen aus den alten Projektordnern (Konzept, Baeume, alter Ashen), nur lokal
+/Vorlagen/

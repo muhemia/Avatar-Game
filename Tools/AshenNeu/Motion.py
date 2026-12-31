@@ -1,7 +1,7 @@
 """Retarget the CC0 Quaternius takes from SK_Performer to Ashen's skeleton. In place, no root motion."""
 import unreal as u
 from pathlib import Path
-root=Path(__file__).resolve().parents[2]; assert root.name=='Mondhain_V1_ClaudeKopie'
+root=Path(__file__).resolve().parents[2]; assert root.name in ('Mondhain_V1_ClaudeKopie','Mondhain_V1_Berge')
 u.AssetRegistryHelpers.get_asset_registry().scan_paths_synchronous(['/Game'],True)
 E=u.EditorAssetLibrary; T=u.AssetToolsHelpers.get_asset_tools(); W='/Game/Wayfarer/Studio'; D='/Game/Characters/Ashen/Neu/Motion'; P=lambda *a:u.log('PROBE '+' '.join(map(str,a)))
 src=E.load_asset(W+'/SK_Performer'); dst=E.load_asset('/Game/Characters/Ashen/Neu/SK_AshenNeu')

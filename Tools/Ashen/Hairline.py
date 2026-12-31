@@ -7,7 +7,7 @@ rig=b.data.objects['Ashen']
 assert rig.get('costume_revision')==2
 rig['costume_revision']=3
 hair={ob.name:ob for ob in rig.children if ob.name.startswith(('Randhaar','Deckhaar'))}
-with b.data.libraries.load(str(base.parent/'Spiel_v_alpha/Charakter/Ashen/Modell02/Ashen.blend')) as (src,dst):
+with b.data.libraries.load(str(base/'Vorlagen/Spiel_v_alpha/Charakter/Ashen/Modell02/Ashen.blend')) as (src,dst):
  names=list(hair.keys());dst.objects=names.copy()
 def clamp(v):return max(0,min(1,v))
 for name,source in zip(names,dst.objects):

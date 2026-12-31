@@ -4,7 +4,7 @@ from math import sin,cos,pi,exp
 from mathutils import Vector as V, Matrix
 from pathlib import Path
 base=Path(__file__).resolve().parents[2]
-src=base.parent/'Spiel_v_alpha/Charakter/Ashen/Modell02'
+src=base/'Vorlagen/Spiel_v_alpha/Charakter/Ashen/Modell02'
 assert Path(b.data.filepath).resolve()==(src/'Ashen.blend').resolve()
 out=base/'Art/Ashen'
 out.mkdir(parents=True,exist_ok=True)
@@ -79,7 +79,7 @@ bs=tree.nodes.get('Principled BSDF')
 mul=tree.nodes.new('ShaderNodeMixRGB');mul.blend_type='MULTIPLY';mul.inputs[0].default_value=1
 tree.links.new(bs.inputs[0].links[0].from_socket,mul.inputs[1]);tree.links.new(attr.outputs[0],mul.inputs[2]);tree.links.new(mul.outputs[0],bs.inputs[0])
 # Reuse the game's actual gallery meshes. Bind the bow limbs, arrow and string separately.
-with b.data.libraries.load(str(base.parent/'SpielPrototyp_1.0/Blender/Mondhain.blend')) as (srcLib,dst):
+with b.data.libraries.load(str(base/'Vorlagen/SpielPrototyp_1.0/Blender/Mondhain.blend')) as (srcLib,dst):
  dst.objects=['Thornbow','Quiver','Briar']
 bow,quiver,arrow=dst.objects
 b.ops.object.select_all(action='DESELECT')

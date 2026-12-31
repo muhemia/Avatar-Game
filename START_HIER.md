@@ -45,4 +45,4 @@ Esc öffnet die Pause. Dort kannst du den Einstieg überspringen, die Lautstärk
 
 Bei einem gesperrten Build den Editor dieses Projekts schließen. Die Diagnose steht in Build-Windows.log. Der Starter verwendet UnrealEditor im Spielmodus und erfordert die lokale 5.9-Installation und C++-Build-Werkzeuge.
 
-[Ashen und aktuelle Prüfungen](Documentation/Ashen/README.md) · [Prüfbericht Phase 1](Documentation/Tests.md) · [Herkunft der Assets](Documentation/Assets.md) · [Spezifikation](../Spiel_v_alpha/Phase_0/START_HIER.md) · [Technische Regeln](AGENTS.md)
+[Ashen und aktuelle Prüfungen](Documentation/Ashen/README.md) · [Prüfbericht Phase 1](Documentation/Tests.md) · [Herkunft der Assets](Documentation/Assets.md) · [Spezifikation](Vorlagen/Spiel_v_alpha/Phase_0/START_HIER.md) · [Technische Regeln](AGENTS.md)
